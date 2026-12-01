@@ -8,6 +8,7 @@
   if (!N || !document.body.classList.contains('to')) return;
   var R = window.TOReis || null;   // verdienen (reiziger.js); zonder dat bestand werkt alles zoals vóór klus 771
   var Sp = window.TOSpraak || null; // luisterknop (spraak.js, klus 952); zonder stem of zonder bestand: geen knoppen
+  var C = window.TOChallenge || null; // december-challenge (challenge.js, klus 1343); zonder dat bestand: geen kaart en geen boom
 
   var TALEN = {
     frans: { naam: 'Frans', lang: 'fr', tekens: ['é', 'è', 'ê', 'à', 'ç', 'ô', 'û', 'î', 'ï', 'ë', 'œ', "'"] },
@@ -106,6 +107,7 @@
     var scherm = document.body.getAttribute('data-scherm');
     if (scherm === 'start' && P.themas.length) tekenStart();
     else if (scherm === 'thema' && P.thema) tekenThema();
+    else if (scherm === 'kerstboom' && kerstHerteken) kerstHerteken();
   }
   window.addEventListener('storage', function (e) {
     if (!geheugen || (e.key !== SLEUTEL && e.key !== null)) return;
@@ -399,6 +401,7 @@
     }
     stilleStempels(P.themas, P.taal);
     tekenTegels();
+    tekenDec();
     if (!opslagWerkt) {
       var v = $('.to-voetnoot');
       if (v) v.textContent = 'Deze browser kan je voortgang niet bewaren. Je kunt oefenen, maar na het sluiten ben je hem kwijt.';
@@ -406,6 +409,7 @@
   }
 
   function startPagina() {
+    tekenDec();   // de challengekaart staat er meteen, ook als de thema's (nog) niet laden
     var d = leesOpslag();
     /* Taal: die uit de terugweg van een thema (?taal=), anders de laatst gekozen, anders Frans. */
     var uitAdres = (/[?&]taal=([^&#]*)/.exec(location.search) || [])[1];   // elke waarde: ongeldig wordt genegeerd
@@ -558,9 +562,10 @@
   /* ---------------------------------------------------------------- sessie */
   var S = null;
 
-  function startSessie(modus, lijst, themas, bron) {
+  function startSessie(modus, lijst, themas, bron, extra) {
     S = { modus: modus, rij: lijst.slice(), alle: themas, totaal: lijst.length, gezien: {}, klaar: 0, eerste: {}, keer: {},
           naarVijf: 0, stappen: 0, nieuweSpullen: [], bron: bron, huidige: null, fase: 'vraag', leeg: false };
+    if (extra) Object.assign(S, extra);
     var pagina = $('[data-pagina]'), sessie = $('[data-sessie]');
     sessie.textContent = '';
     bouwSessie(sessie);
@@ -580,7 +585,8 @@
     $('[data-sessie]').textContent = '';
     $('[data-pagina]').hidden = false;
     if (!viaTerug) { try { if (history.state && history.state.toSessie) history.back(); } catch (e) {} }
-    if (document.body.getAttribute('data-scherm') === 'thema') tekenThema(); else tekenStart();
+    var sch = document.body.getAttribute('data-scherm');
+    if (sch === 'thema') tekenThema(); else if (sch === 'kerstboom') { if (kerstHerteken) kerstHerteken(); } else tekenStart();
     if (bron && !bron.disabled && !bron.closest('[hidden]')) bron.focus(); else { var m = $('main'); if (m) m.focus(); }
   }
   window.addEventListener('popstate', function () { if (S) stopSessie(true); });
@@ -603,13 +609,20 @@
     zetBalk(E.balk, deel);
     E.balk.parentNode.setAttribute('aria-valuenow', String(Math.round(deel * 100)));
     var n = Object.keys(S.gezien).length;
-    E.teller.textContent = Math.min(n, S.totaal) + ' / ' + S.totaal;
+    // Challenge, overhoren: de teller telt goede antwoorden, zodat hij alleen vooruit loopt (Bram).
+    E.teller.textContent = S.dec && S.modus === 'overhoren' ? S.klaar + ' goed' : Math.min(n, S.totaal) + ' / ' + S.totaal;
   }
 
   function etiket(o) {
     var T = TALEN[P.taal];
     var wat = S.modus === 'kaartjes' ? 'Oefenen' : S.modus === 'toets' ? 'Toetsronde' : 'Overhoren';
     var hoe = o.item.soort.indexOf('vervoeging') === 0 ? 'Vervoegen' : o.r === 'terug' ? T.naam + ' → NL' : 'NL → ' + T.naam;
+    if (S.dec) {
+      if (S.modus === 'kaartjes') return 'Dag ' + S.dec.d + ' · ' + (S.dec.gram ? 'grammatica' : 'kaartjes') + ' · ' + T.naam;
+      var nog = S.totaal - S.klaar;
+      if (nog <= 3) return 'Nog ' + nog + (S.keer[o.k] ? ' · nog een keer' : '') + ' · ' + (S.dec.gram ? 'vervoegen · ' + T.naam : hoe);
+      return 'Overhoren · ' + (S.dec.gram ? 'vervoegen · ' + T.naam : hoe);
+    }
     return wat + ' · ' + hoe;
   }
 
@@ -650,6 +663,7 @@
     if (!S.rij.length) { einde(); return; }
     var o = S.rij.shift();
     if (Sp) Sp.stop();
+    if (o.taal && isTaal(o.taal)) P.taal = o.taal;   // challenge: Duits en Frans in één ronde
     S.huidige = o;
     S.gezien[o.k] = true;
     S.fase = 'vraag';
@@ -657,7 +671,7 @@
     S.gat = null;
     zetVoortgang();
     var oud = E.inh.firstChild ? E.inh : null;
-    if (S.modus === 'kaartjes') { wissel(oud, eerst, function () { tekenKaartje(o); }); return; }
+    if (S.modus === 'kaartjes') { wissel(oud, eerst, function () { if (o.rijtjeKaart) tekenRijtjeKaartje(o); else tekenKaartje(o); }); return; }
     // Bij overhoren blijft het veld staan, zodat het toetsenbord van de telefoon niet in- en uitklapt.
     if (!E.veld || !E.inh.contains(E.veld)) {
       tekenOverhoorRaam();
@@ -706,6 +720,12 @@
     E.knop = maak('button', { type: 'button', klasse: 'knop knop-primair' });
     var knopRij = maak('div', { klasse: 'to-knop' }, [E.knop]);
     [E.vraag, E.voor, E.over, E.veld, E.tekens, E.hint, E.na, knopRij].forEach(function (x) { E.inh.appendChild(x); });
+    if (S && S.dec) {
+      // De challenge stopt pas als alles goed is; hier kun je altijd stoppen. De dag is dan nog niet af.
+      var stop = maak('button', { type: 'button', klasse: 'to-tekstlink to-dec-stop', tekst: 'Stop voor nu' });
+      stop.addEventListener('click', function () { stopSessie(false); });
+      E.inh.appendChild(stop);
+    }
     E.knop.addEventListener('click', knopGedrukt);
     E.veld.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); knopGedrukt(); }
@@ -749,7 +769,10 @@
     } else if (S.fase === 'klaar') volgende(false);
   }
 
+  function gevolgP(t) { return t ? maak('p', { klasse: 'to-gevolg', tekst: t }) : null; }
   function gevolgTekst(uitkomst, oud, nieuw, terug) {
+    if (S.dec && S.huidige && S.huidige.item.synth) return terug ? 'Komt aan het eind nog een keer.' : '';
+    if (S.dec && terug) return (uitkomst === 'fout' ? 'Terug naar bakje 1. ' : '') + 'Komt aan het eind nog een keer.';
     if (S.modus === 'toets') return 'Telt niet mee voor je bakjes.' + (terug ? ' Komt in deze ronde nog een keer.' : '');
     var wanneer = { 2: 'Komt morgen terug.', 3: 'Komt over 3 dagen terug.', 4: 'Komt over een week terug.', 5: 'Komt over twee weken terug.' };
     var b1 = terug ? 'Komt in deze ronde nog een keer.' : 'Komt de volgende keer terug.';
@@ -780,7 +803,7 @@
     var oud = d.stand[o.k] ? d.stand[o.k].b : 1;
     var nieuwB = oud;
     var verdien = null;
-    if (S.modus === 'overhoren') {
+    if (S.modus === 'overhoren' && !o.item.synth) {
       var dag = vandaag();
       var aanDeBeurt = !d.stand[o.k] || d.stand[o.k].v <= dag;
       var s = N.naUitkomst(d.stand[o.k], r.uitkomst, dag);
@@ -798,7 +821,11 @@
     var keer = S.keer[o.k] || 0;
     var moetTerug = r.uitkomst === 'fout' || (r.uitkomst === 'bijna' && (S.modus !== 'overhoren' ? false : nieuwB === 1));
     var terug = moetTerug && keer < MAX_HERHALEN;
-    if (terug) {
+    if (S.dec) terug = r.uitkomst === 'fout';   // challenge (Dide, regel 8): fout komt aan het eind terug, zonder plafond
+    if (terug && S.dec) {
+      S.keer[o.k] = keer + 1;
+      S.rij.push(o);
+    } else if (terug) {
       S.keer[o.k] = keer + 1;
       S.rij.splice(Math.min(S.rij.length, 3), 0, o);   // na een paar andere vragen nog een keer
     } else S.klaar++;
@@ -810,7 +837,7 @@
       ? maak('p', { klasse: 'to-stap' + (verdien.nieuw ? ' nieuw' : '') }, [R.voetstap(), verdien.nieuw ? 'Je reiziger heeft iets nieuws' : 'Een stap voor je reiziger'])
       : null;
     var uitkomst = maak('div', { klasse: 'to-uitkomst', role: 'status' }, [rondje(r.uitkomst),
-      maak('div', null, [maak('p', { klasse: 'to-wat', tekst: kop }), maak('p', { klasse: 'to-gevolg', tekst: gevolgTekst(r.uitkomst, oud, nieuwB, terug) }), stapRegel])]);
+      maak('div', null, [maak('p', { klasse: 'to-wat', tekst: kop }), gevolgP(gevolgTekst(r.uitkomst, oud, nieuwB, terug)), stapRegel])]);
     // Luisterknop bij het goede antwoord, alleen als dat Duits of Frans is (klus 952).
     var goedeVorm = r.goed || goedeAntwoorden(o)[0];
     function goedKnop() { return lang === 'nl' ? null : luister(uitspraakVan(o.item, goedeVorm), { houdFocus: true }); }
@@ -825,7 +852,7 @@
       E.veld.classList.add('af');
       E.tekens.hidden = true;
       E.na.appendChild(uitkomst);
-      zetKnop('Volgende', true);
+      zetKnop(S.dec && !S.rij.length ? 'Naar je boom' : 'Volgende', true);
       E.knop.focus();
       omhoog(uitkomst);
       return;
@@ -964,6 +991,7 @@
   function einde() {
     var s = S;
     zetBalk(E.balk, 1);
+    if (s.dec) { eindeDag(s); return; }
     var oefen = s.modus === 'kaartjes';
     var opDeze = document.body.getAttribute('data-scherm') === 'thema';
     var keys = Object.keys(s.eerste);
@@ -1107,9 +1135,10 @@
     return { kaarten: kaarten, route: route };
   }
   /** Nieuwe sessie vanaf het einde van een sessie: de geschiedenis heeft al een sessie-stap. */
-  function startSessieZonderGeschiedenis(modus, lijst, themas, bron) {
+  function startSessieZonderGeschiedenis(modus, lijst, themas, bron, extra) {
     S = { modus: modus, rij: lijst.slice(), alle: themas, totaal: lijst.length, gezien: {}, klaar: 0, eerste: {}, keer: {},
           naarVijf: 0, stappen: 0, nieuweSpullen: [], bron: bron, huidige: null, fase: 'vraag', leeg: false };
+    if (extra) Object.assign(S, extra);
     E.veld = null;
     volgende(false);
   }
@@ -1268,6 +1297,361 @@
     if (!R.opslagWerkt()) { var v = $('.to-voetnoot'); if (v) v.textContent = 'Deze browser kan je reiziger niet bewaren.'; }
   }
 
+  /* ---------------------------------------------------------------- december-challenge (klus 1343) */
+  /* Ontwerp Bram, keuzeregel Dide (challenge.js). Eén kaart op de start in december, daarna een tegel; de pagina
+     /kerstboom/ met boom en kalender, en met ?dag= één dag: lijst, kaartjes, overhoren tot alles goed, het moment. */
+  var kerstHerteken = null;
+  /** Vandaag voor de challenge. Alleen op een testserver (data-testdatum, uit apps-config.php) kan ?testdatum= dat
+      verzetten; die datum blijft in dit tabblad staan tot ?testdatum=uit. De bakjes gebruiken altijd de echte datum. */
+  function decVandaag() {
+    if (!document.body.hasAttribute('data-testdatum')) return vandaag();
+    var q = (/[?&]testdatum=([^&#]*)/.exec(location.search) || [])[1];
+    try {
+      if (q === 'uit') sessionStorage.removeItem('to-testdatum');
+      else if (q && C.deel(q)) sessionStorage.setItem('to-testdatum', q);
+      var b = sessionStorage.getItem('to-testdatum');
+      if (b && C.deel(b)) return b;
+    } catch (e) { if (q && C.deel(q)) return q; }
+    return vandaag();
+  }
+  function dagenTekst(n) { return n === 1 ? '1 dag' : n + ' dagen'; }
+  function decLink(datum) { return '/apps/taaloefenen/kerstboom/?dag=' + datum; }
+
+  /** De kaart op de start (december) of de tegel (daarna). */
+  function tekenDec() {
+    var kaart = $('[data-dec]'), tegel = $('[data-tegel-kerst]');
+    if (!C || !kaart) return;
+    var nu = decVandaag(), M = C.maand(nu), d = C.deel(nu).d;
+    var overhoor = $('[data-start="overhoren"]');
+    if (C.inDecember(nu)) {
+      var af = C.isAf(nu), gram = C.isGramDag(nu);
+      $('[data-dec-etiket]', kaart).textContent = 'December · dag ' + d;
+      $('[data-dec-kop]', kaart).textContent = af ? (d === 31 ? 'Je boom is af' : 'Dag ' + d + ' gehaald · morgen weer')
+        : d === 31 ? 'De laatste dag: de piek' : gram ? 'Eén werkwoord Duits en één Frans' : '5 woorden Duits en 5 woorden Frans';
+      var eerder = M.af.filter(function (x) { return x < d; }).length;
+      $('[data-dec-regel]', kaart).textContent = d === 1 ? (af ? 'De eerste dag hangt in je boom.' : 'Elke dag komt er iets in je boom.')
+        : eerder + ' van ' + (d - 1) + ' dagen gehaald' + (M.mis.length ? ', inhalen kan altijd' : '');
+      var begin = $('[data-dec-begin]', kaart);
+      begin.href = decLink(nu);
+      begin.textContent = 'Begin dag ' + d;
+      begin.parentNode.hidden = af;
+      var plek = $('[data-dec-boom]', kaart);
+      plek.textContent = '';
+      var b = C.boom({ jaar: M.jaar, af: M.af, leeg: M.mis });
+      b.setAttribute('aria-hidden', 'true');
+      plek.appendChild(b);
+      kaart.hidden = false;
+      if (tegel) tegel.hidden = true;
+      // Eén groene knop op het scherm: in december is Begin met overhoren een gewone knop (Bram).
+      if (overhoor) overhoor.className = 'knop ' + (af ? 'knop-primair' : 'knop-secundair');
+    } else {
+      kaart.hidden = true;
+      if (overhoor) overhoor.className = 'knop knop-primair';
+      if (!tegel) return;
+      tegel.hidden = !M.gestart;
+      if (!M.gestart) return;
+      var beeld = $('[data-tegel-boom]', tegel);
+      beeld.textContent = '';
+      var tb = C.boom({ jaar: M.jaar, af: M.af, leeg: M.mis });
+      tb.setAttribute('aria-hidden', 'true');
+      beeld.appendChild(tb);
+      $('[data-tegel-kerst-regel]', tegel).textContent = M.mis.length ? dagenTekst(M.mis.length) + ' in te halen' : 'december ' + M.jaar;
+    }
+  }
+
+  function dagStappen(stap) {
+    var namen = ['Kaartjes', 'Overhoren', 'In de boom'];
+    return maak('ol', { klasse: 'to-dagstappen' }, namen.map(function (n, i) {
+      var st = i + 1 < stap ? 'af' : i + 1 === stap ? 'nu' : null;
+      return maak('li', { klasse: st, 'aria-current': st === 'nu' ? 'step' : null }, [n, st === 'af' ? maak('span', { klasse: 'to-sr', tekst: ', klaar' }) : null]);
+    }));
+  }
+
+  function kalender(M) {
+    var wrap = maak('div', { klasse: 'to-kal' });
+    ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].forEach(function (w) { wrap.appendChild(maak('span', { klasse: 'wd', 'aria-hidden': 'true', tekst: w })); });
+    var eerste = (new Date(C.datumVan(M.jaar, 1) + 'T12:00:00').getDay() + 6) % 7;
+    for (var i = 0; i < eerste; i++) wrap.appendChild(maak('span', { klasse: 'dag leeg', 'aria-hidden': 'true' }));
+    M.dagen.forEach(function (x) {
+      var klasse = 'dag ' + (x.stand === 'nu' ? 'nu open' : x.stand) + (x.nu && x.stand === 'af' ? ' nu' : '') + (x.gram ? ' gr' : '');
+      var wat = x.stand === 'af' ? 'gehaald' : x.stand === 'mis' ? 'inhalen' : x.stand === 'nu' ? 'vandaag' : 'nog niet';
+      var label = 'Dag ' + x.d + (x.gram ? ', grammatica' : '') + ', ' + wat;
+      if (x.stand === 'later') wrap.appendChild(maak('span', { klasse: klasse }, [maak('span', { 'aria-hidden': 'true', tekst: String(x.d) }), maak('span', { klasse: 'to-sr', tekst: label })]));
+      else wrap.appendChild(maak('a', { klasse: klasse, href: decLink(x.datum), 'aria-label': label }, [String(x.d)]));
+    });
+    return wrap;
+  }
+
+  function boomScherm(houder, nu) {
+    var M = C.maand(nu);
+    houder.textContent = '';
+    houder.appendChild(maak('p', { klasse: 'label', tekst: 'December ' + M.jaar }));
+    houder.appendChild(maak('h1', { tekst: 'Je kerstboom' }));
+    var open = M.mis.length, inDec = C.inDecember(nu);
+    houder.appendChild(maak('p', { klasse: 'lede', tekst: M.af.length === 31 ? 'Je boom is af. Hij blijft hier staan.'
+      : open ? (open === 1 ? 'Er is nog 1 dag in te halen.' : 'Er zijn nog ' + open + ' dagen in te halen.') + ' Tik een dag met een stippelrand aan.'
+      : inDec ? 'Elke dag in december komt er iets in je boom.' : 'Zo ziet je boom van december eruit.' }));
+    houder.appendChild(maak('div', { klasse: 'to-boomvlak' }, [C.boom({ jaar: M.jaar, af: M.af, leeg: M.mis })]));
+    houder.appendChild(maak('h2', { tekst: 'December' }));
+    houder.appendChild(kalender(M));
+    houder.appendChild(maak('ul', { klasse: 'to-legenda' }, [
+      maak('li', null, [maak('i', { klasse: 'af', 'aria-hidden': 'true' }), 'gehaald']),
+      maak('li', null, [maak('i', { klasse: 'mis', 'aria-hidden': 'true' }), 'nog in te halen']),
+      maak('li', null, [maak('i', { klasse: 'gr', 'aria-hidden': 'true', tekst: 'G' }), 'grammatica'])]));
+    if (!C.opslagWerkt()) $('[data-kerst-voet]').textContent = 'Deze browser kan je kerstboom niet bewaren. Je kunt oefenen, maar na het sluiten ben je hem kwijt.';
+  }
+
+  /** Thema-stub voor de sessie: genoeg voor sleutels, genus en het rijtje bij een fout. */
+  function decThemas(stof) {
+    return stof.delen.map(function (dl) {
+      return { uid: dl.items[0] ? dl.items[0].uid : 'dec', naam: dl.bron || '', hoofdstuk: null, taal: dl.taal,
+               items: dl.items.map(function (x) { return x.item; }), rijtjes: dl.rijtje ? [dl.rijtje] : [] };
+    });
+  }
+  function decVragen(stof, themas) {
+    var uit = [];
+    stof.delen.forEach(function (dl, i) {
+      dl.items.forEach(function (x) { uit.push({ thema: themas[i], item: x.item, r: x.r, k: x.k, taal: dl.taal }); });
+    });
+    return uit;
+  }
+  function decKaartjes(stof, themas) {
+    var uit = [];
+    stof.delen.forEach(function (dl, i) {
+      if (dl.werkwoord) uit.push({ thema: themas[i], item: { soort: 'rijtje' }, r: 'heen', k: 'rijtje|' + dl.taal + '|' + dl.werkwoord, taal: dl.taal, rijtjeKaart: true, deel: dl });
+      else dl.items.forEach(function (x) { uit.push({ thema: themas[i], item: x.item, r: x.r, k: x.k, taal: dl.taal }); });
+    });
+    return uit;
+  }
+  function aantalTekst(n, gram) { return (n <= 12 ? getalWoord(n).toLowerCase() : String(n)) + (gram ? ' vormen' : n === 1 ? ' woord' : ' woorden'); }
+
+  function dagScherm(houder, datum, nu, gram) {
+    var p = C.deel(datum), d = p.d, isGram = C.isGramDag(datum);
+    var inhaal = datum !== nu;
+    var terug = $('[data-kerst-terug]');
+    if (inhaal) { terug.href = '/apps/taaloefenen/kerstboom/'; terug.textContent = 'Je kerstboom'; }
+    else { terug.href = '/apps/taaloefenen/'; terug.textContent = 'Start'; }
+    houder.textContent = '';
+    var kop = maak('h1', { tekst: 'Dag ' + d, tabindex: '-1' });
+    houder.appendChild(maak('p', { klasse: 'label', tekst: inhaal && !C.isAf(datum) ? 'Inhalen' : d + ' december' }));
+    houder.appendChild(kop);
+    var status = maak('p', { klasse: 'lede', tekst: 'De stof van vandaag wordt klaargezet…' });
+    houder.appendChild(status);
+    document.title = 'Dag ' + d + ' · Je kerstboom · Taaloefenen · AI-leerlab';
+
+    var x = C.dag(datum);
+    var klaar = x && x.stof ? Promise.resolve(x.stof) : Promise.all([laadTaal('duits'), laadTaal('frans')]).then(function (r) {
+      var o = leesOpslag();
+      var keuze = C.kiesDagstof(datum, { themas: { duits: r[0], frans: r[1] }, gram: gram, stand: o.stand, laatste: o.laatste });
+      return keuze ? C.legVast(datum, keuze) : null;   // legVast: staat er intussen stof van een ander tabblad, dan die
+    });
+    klaar.then(function (stof) {
+      if (!stof) { status.textContent = 'Er staat nog geen oefenstof klaar. Probeer het later nog eens.'; return; }
+      tekenDag(houder, datum, nu, stof);
+    }).catch(function () {
+      status.textContent = 'De woorden laden niet. Controleer je internet en probeer het opnieuw.';
+    });
+    /* Opnieuw tekenen na een sessie of als een ander tabblad schreef. Legde dat tabblad intussen andere stof vast
+       voor deze dag, dan neemt dit tabblad die over (Wouter, punt 6). */
+    kerstHerteken = function () {
+      var y = C.dag(datum);
+      if (!y || !y.stof || !houder._stof) return;
+      tekenDag(houder, datum, nu, y.stof);
+      if (!document.activeElement || document.activeElement === document.body) kop.focus();
+    };
+  }
+
+  function tekenDag(houder, datum, nu, stof) {
+    var p = C.deel(datum), d = p.d, isGram = stof.soort === 'grammatica', af = C.isAf(datum), inhaal = datum !== nu;
+    houder._stof = stof;
+    while (houder.children.length > 2) houder.removeChild(houder.lastChild);
+    houder.children[0].textContent = inhaal && !af ? 'Inhalen' : d + ' december';
+    houder.appendChild(dagStappen(1));
+    var uitleg = af ? 'Deze dag is gehaald. Je mag hem nog een keer doen; je boom blijft zoals hij is.'
+      : inhaal ? 'Deze dag heb je nog niet gedaan. Doe je hem alsnog, dan komt er ' + C.stukTekst(p.j, d) + (C.stukVan(p.j, d).soort === 'slinger' ? ' in je boom.' : ' op het lege haakje.')
+      : isGram ? 'Grammaticadag: één werkwoord per taal, alle vormen. Eerst het rijtje, dan overhoort de app je per persoon.'
+      : 'Eerst kijk je de woorden door met kaartjes, daarna overhoort de app je tot je ze allemaal goed hebt.';
+    houder.appendChild(maak('p', { tekst: uitleg }));
+    stof.delen.forEach(function (dl) {
+      var T = TALEN[dl.taal];
+      var ul = maak('ul', { klasse: 'to-daglijst' });
+      ul.appendChild(maak('li', { klasse: 'kop' }, [maak('span', { tekst: T.naam + (dl.bron ? ' uit ' : '') }), dl.bron ? maak('span', { lang: T.lang, tekst: dl.bron }) : null]));
+      if (dl.werkwoord) {
+        ul.appendChild(maak('li', null, [maak('span', { lang: T.lang, tekst: dl.werkwoord }), maak('span', { lang: T.lang, tekst: dl.rijtje.tijd })]));
+      } else {
+        dl.items.forEach(function (x) {
+          var it = x.item, oudeTaal = P.taal;
+          P.taal = dl.taal;
+          var vreemd = maak('span', { lang: T.lang, klasse: genusKlasse(it, it.antwoord), tekst: it.antwoord });
+          P.taal = oudeTaal;
+          ul.appendChild(maak('li', null, [vreemd, maak('span', { tekst: it.vraag })]));
+        });
+      }
+      houder.appendChild(ul);
+    });
+    var themas = decThemas(stof);
+    var extra = { dec: { datum: datum, d: d, jaar: p.j, gram: isGram, inhaal: inhaal, nu: nu, stof: stof } };
+    var kaartjes = maak('button', { type: 'button', klasse: 'knop knop-primair', tekst: 'Bekijk de kaartjes' });
+    var meteen = maak('button', { type: 'button', klasse: 'to-tekstlink', tekst: 'Meteen overhoren' });
+    kaartjes.addEventListener('click', function () { startSessie('kaartjes', decKaartjes(stof, themas), themas, kaartjes, extra); });
+    meteen.addEventListener('click', function () { startSessie('overhoren', decVragen(stof, themas), themas, meteen, extra); });
+    houder.appendChild(maak('div', { klasse: 'to-stapel to-dag-knoppen' }, [kaartjes, meteen]));
+  }
+
+  /* Grammaticadag: één kaartje per werkwoord, met het hele rijtje op de achterkant en de link naar de uitleg. */
+  function tekenRijtjeKaartje(o) {
+    var dl = o.deel, T = TALEN[dl.taal], rj = dl.rijtje;
+    var voor = maak('div', { klasse: 'to-kaartje to-kant-voor' }, [
+      maak('p', { klasse: 'boven', tekst: rj.tijd, lang: T.lang }),
+      maak('p', { klasse: 'to-woord', tekst: rj.werkwoord, lang: T.lang }),
+      maak('p', { klasse: 'onder', tekst: 'Ken je het rijtje? Draai het kaartje om.' })]);
+    var tb = maak('tbody');
+    Object.keys(rj.vormen).forEach(function (pp) { tb.appendChild(maak('tr', null, [maak('td', { tekst: pp.replace(/\//g, ', ') }), maak('td', { tekst: rj.vormen[pp] })])); });
+    var achter = maak('div', { klasse: 'to-kaartje to-kant-achter', 'aria-hidden': 'true' }, [
+      maak('p', { klasse: 'boven', tekst: rj.werkwoord + ' · ' + rj.tijd, lang: T.lang }),
+      maak('table', { klasse: 'to-dec-rijtje', lang: T.lang }, [tb])]);
+    var flip = maak('div', { klasse: 'to-flip', role: 'button', tabindex: '0', 'aria-label': 'Kaartje omdraaien: ' + rj.werkwoord + ', ' + rj.tijd }, [maak('div', { klasse: 'to-flip-in' }, [voor, achter])]);
+    var draaiKnop = maak('button', { type: 'button', klasse: 'knop knop-primair', tekst: 'Draai om' });
+    var voorKnop = maak('div', { klasse: 'to-knop' }, [draaiKnop]);
+    var nogNiet = maak('button', { type: 'button', klasse: 'knop knop-secundair', tekst: 'Nog niet' });
+    var wistIk = maak('button', { type: 'button', klasse: 'knop knop-secundair', tekst: 'Wist ik' });
+    var achterKnop = maak('div', { klasse: 'to-duo', hidden: true }, [nogNiet, wistIk]);
+    var link = dl.uitleg ? maak('a', { klasse: 'to-tekstlink', href: dl.uitleg.pad, tekst: 'Uitleg: ' + dl.uitleg.titel }) : null;
+    if (link) link.hidden = true;
+    var draait = false;
+    function draai() {
+      if (flip.classList.contains('om') || draait) return;
+      draait = true;
+      var binnenkant = flip.firstChild;
+      beweeg(binnenkant, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }], 210, IN).then(function () {
+        flip.classList.add('om');
+        return beweeg(binnenkant, [{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], 210, UIT);
+      }).then(function () { draait = false; });
+      if (rustig) flip.classList.add('om');
+      voor.setAttribute('aria-hidden', 'true'); achter.removeAttribute('aria-hidden');
+      flip.setAttribute('aria-label', rj.werkwoord + ', ' + rj.tijd + ': ' + Object.keys(rj.vormen).map(function (pp) { return pp + ' ' + rj.vormen[pp]; }).join(', '));
+      voorKnop.hidden = true; achterKnop.hidden = false;
+      if (link) link.hidden = false;
+      wistIk.focus();
+    }
+    flip.addEventListener('click', draai);
+    flip.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); draai(); } });
+    draaiKnop.addEventListener('click', draai);
+    nogNiet.addEventListener('click', function () {
+      var keer = S.keer[o.k] || 0;
+      if (keer < MAX_HERHALEN) { S.keer[o.k] = keer + 1; S.rij.push(o); } else S.klaar++;
+      volgende(false);
+    });
+    wistIk.addEventListener('click', function () { S.klaar++; volgende(false); });
+    E.inh.appendChild(maak('p', { klasse: 'to-etiket', tekst: etiket(o) }));
+    E.inh.appendChild(maak('div', { klasse: 'to-flip-houder to-dec-flip' }, [flip]));
+    E.inh.appendChild(voorKnop);
+    E.inh.appendChild(achterKnop);
+    if (link) E.inh.appendChild(link);
+    draaiKnop.focus();
+  }
+
+  /** Einde van een challenge-sessie: na de kaartjes de overgang naar overhoren, na overhoren het moment in de boom. */
+  function eindeDag(s) {
+    var dec = s.dec, stof = dec.stof, themas = s.alle;
+    var kinderen = [], h;
+    if (s.modus === 'kaartjes') {
+      var vragen = decVragen(stof, themas);
+      var n = aantalTekst(vragen.length, dec.gram);
+      kinderen.push(dagStappen(2));
+      h = maak('h1', { tekst: 'Kaartjes klaar', tabindex: '-1' });
+      kinderen.push(h);
+      kinderen.push(maak('p', { klasse: 'lede', tekst: 'Nu overhoort de app je, net zo lang tot je alle ' + n + ' goed hebt. Wat fout gaat, komt aan het eind nog een keer.' }));
+      var verder = maak('button', { type: 'button', klasse: 'knop knop-primair', tekst: 'Overhoor de ' + n });
+      var nogEens = maak('button', { type: 'button', klasse: 'knop knop-secundair', tekst: 'Kaartjes nog een keer' });
+      verder.addEventListener('click', function () { S = null; startSessieZonderGeschiedenis('overhoren', vragen, themas, s.bron, { dec: dec }); });
+      nogEens.addEventListener('click', function () { S = null; startSessieZonderGeschiedenis('kaartjes', decKaartjes(stof, themas), themas, s.bron, { dec: dec }); });
+      kinderen.push(maak('div', { klasse: 'to-stapel' }, [verder, nogEens]));
+      toonEinde(s, kinderen, h);
+      return;
+    }
+    // Overhoren: einde() komt alleen hier als alles goed is. Dan is de dag af (Dide, regel 8).
+    var wasAf = C.isAf(dec.datum);
+    C.zetAf(dec.datum);
+    var M = C.maand(decVandaag());
+    var d = dec.d, laatste = d === 31;
+    kinderen.push(dagStappen(4));
+    var vlak = maak('div', { klasse: 'to-boomvlak' + (laatste ? ' nacht' : '') });
+    function tekenBoomMoment() {
+      vlak.textContent = '';
+      var vuur = laatste ? C.vuurwerk() : null;
+      if (vuur) vlak.appendChild(vuur);
+      var b = C.boom({ jaar: dec.jaar, af: M.af, leeg: M.mis, nieuw: d });
+      vlak.appendChild(b);
+      var sl = b.querySelector('.slinger.nieuw');
+      if (sl && b._naInvoegen) {
+        b._naInvoegen();
+        var L = parseFloat(sl.style.strokeDasharray) || 240;
+        beweeg(sl, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], 1200, IN_UIT);
+      }
+      if (vuur && !rustig) setTimeout(function () { vuur.classList.add('speel'); }, 1300);
+    }
+    var etiketTekst = laatste ? '31 december · dag 31 ' + (dec.inhaal ? 'ingehaald' : 'gehaald') : null;
+    var kopTekst = laatste ? 'Je boom is af' : 'Dag ' + d + (dec.inhaal && !wasAf ? ' ingehaald' : ' gehaald');
+    var stuk = C.stukTekst(dec.jaar, d), slinger = C.stukVan(dec.jaar, d).soort === 'slinger';
+    var regel1, regel2;
+    if (laatste) {
+      var tel = C.telling(dec.jaar);
+      regel1 = M.mis.length ? 'Nog ' + M.mis.length + (M.mis.length === 1 ? ' haakje leeg' : ' haakjes leeg') + ', inhalen kan nog.'
+        : tel.woorden + ' woorden en ' + tel.werkwoorden + ' werkwoorden in één maand. Gelukkig nieuwjaar.';
+    } else if (dec.inhaal && !wasAf) {
+      regel1 = slinger ? 'De slinger hangt in je boom.' : 'Het lege haakje is gevuld.';
+      regel2 = M.mis.length ? 'Er staan nog ' + dagenTekst(M.mis.length) + ' open.' : 'Er staan nu geen dagen meer open.';
+    } else {
+      regel1 = 'Er hangt ' + stuk + ' bij.';
+      if (dec.gram) regel2 = stof.delen.map(function (dl) { return dl.werkwoord; }).join(' en ') + (stof.delen.length > 1 ? ' kun je nu helemaal.' : ' kun je nu helemaal.');
+      else if (C.inDecember(dec.nu) && C.deel(dec.nu).d < 31) regel2 = 'Morgen komt er weer iets bij.';
+    }
+    kinderen.push(vlak);
+    h = maak('h1', { tekst: kopTekst, tabindex: '-1' });
+    kinderen.push(maak('div', { klasse: 'to-moment', role: 'status' }, [etiketTekst ? maak('p', { klasse: 'to-etiket', tekst: etiketTekst }) : null, h,
+      maak('p', { tekst: regel1 }), regel2 ? maak('p', { klasse: 'to-zacht', tekst: regel2 }) : null]));
+    var klaarKnop = maak('a', { klasse: 'knop knop-primair', href: '/apps/taaloefenen/', tekst: 'Klaar' });
+    var maandLink = maak('a', { klasse: 'to-tekstlink', href: '/apps/taaloefenen/kerstboom/', tekst: 'Bekijk je hele maand' });
+    var opnieuw = rustig ? null : maak('button', { type: 'button', klasse: 'to-tekstlink', tekst: 'Speel nog eens af' });
+    if (opnieuw) opnieuw.addEventListener('click', tekenBoomMoment);
+    kinderen.push(maak('div', { klasse: 'to-stapel' }, [klaarKnop, maandLink, opnieuw]));
+    toonEinde(s, kinderen, h, tekenBoomMoment);
+  }
+  function toonEinde(s, kinderen, h, na) {
+    var blok = maak('div', { klasse: 'to-einde to-dec-einde' }, kinderen);
+    weg(E.inh).then(function () {
+      E.inh.textContent = '';
+      E.veld = null;
+      E.inh.appendChild(blok);
+      E.teller.textContent = s.dec && s.modus === 'overhoren' ? s.totaal + ' goed' : s.totaal + ' / ' + s.totaal;
+      binnen(E.inh);
+      h.focus();
+      if (na) na();
+    });
+  }
+
+  function kerstboomPagina() {
+    var houder = $('[data-kerst]');
+    var gram = {};
+    try { var g = JSON.parse(($('[data-gram]') || {}).textContent || '{}'); if (g && !Array.isArray(g)) gram = g; } catch (e) {}
+    var nu = decVandaag();
+    var q = (/[?&]dag=([^&#]*)/.exec(location.search) || [])[1];
+    if (q !== undefined) {
+      try { q = decodeURIComponent(q); } catch (e) { q = ''; }
+      if (C.isOpen(q, nu)) { dagScherm(houder, q, nu, gram); if (Sp) Sp.klaar('de'); return; }
+      if (history.replaceState) history.replaceState(null, '', location.pathname);   // foute of latere dag: de boom
+    }
+    boomScherm(houder, nu);
+    kerstHerteken = function () { boomScherm(houder, decVandaag()); };
+  }
+  if (C) C.bijWijziging(function () {
+    if (S) return;   // tijdens een sessie niets omgooien; na het stoppen wordt opnieuw getekend
+    var sch = document.body.getAttribute('data-scherm');
+    if (sch === 'start') tekenDec();
+    else if (sch === 'kerstboom' && kerstHerteken) kerstHerteken();
+  });
+
   /* ---------------------------------------------------------------- start */
   var scherm = document.body.getAttribute('data-scherm');
   if (scherm === 'start') startPagina();
@@ -1275,4 +1659,5 @@
   else if (scherm === 'paspoort' && R) paspoortPagina();
   else if (scherm === 'reiziger' && R) reizigerPagina();
   else if (scherm === 'grammatica' && Sp) Sp.zetAan();
+  else if (scherm === 'kerstboom' && C) kerstboomPagina();
 })();

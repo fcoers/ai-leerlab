@@ -37,6 +37,20 @@ to_kop(['titel' => TO_TITEL, 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/
       <picture class="to-avatar"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/avatars/donker/dide-rust.webp"><img src="/assets/img/avatars/dide-rust.webp" width="401" height="560" alt=""></picture>
     </div>
 
+<?php if (TO_CHALLENGE): ?>
+    <section class="to-kaart to-dec" aria-labelledby="kop-dec" data-dec hidden>
+      <div class="to-dec-tekst">
+        <p class="label" id="kop-dec" data-dec-etiket>December</p>
+        <h2 data-dec-kop>&nbsp;</h2>
+        <p class="to-zacht" data-dec-regel>&nbsp;</p>
+      </div>
+      <a class="to-dec-boom" href="/apps/taaloefenen/kerstboom/" data-dec-boom aria-label="Je kerstboom en de kalender"></a>
+      <div class="to-stapel to-dec-knoppen">
+        <a class="knop knop-primair" href="/apps/taaloefenen/kerstboom/" data-dec-begin>Begin</a>
+      </div>
+    </section>
+<?php endif; ?>
+
     <div class="to-taal" role="group" aria-label="Taal">
 <?php foreach (TO_TALEN as $code => $T): ?>
       <button type="button" data-kies-taal="<?= $code ?>" aria-pressed="<?= $code === $kies ? 'true' : 'false' ?>"><?= $T['naam'] ?></button>
@@ -57,6 +71,9 @@ to_kop(['titel' => TO_TITEL, 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/
       <div class="to-tegels" data-tegels hidden>
         <a class="to-tegel" href="/apps/taaloefenen/paspoort/"><span class="to-tegel-beeld" data-tegel-stempel></span><span><b>Paspoort</b><small data-tegel-paspoort>&nbsp;</small></span></a>
         <a class="to-tegel" href="/apps/taaloefenen/reiziger/"><span class="to-tegel-beeld" data-tegel-reiziger></span><span><b>Reiziger</b><small data-tegel-stappen>&nbsp;</small></span></a>
+<?php if (TO_CHALLENGE): ?>
+        <a class="to-tegel" href="/apps/taaloefenen/kerstboom/" data-tegel-kerst hidden><span class="to-tegel-beeld" data-tegel-boom></span><span><b>Kerstboom</b><small data-tegel-kerst-regel>&nbsp;</small></span></a>
+<?php endif; ?>
       </div>
 
       <section aria-label="Thema's">

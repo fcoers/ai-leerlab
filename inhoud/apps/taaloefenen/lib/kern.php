@@ -16,6 +16,8 @@ require dirname(__DIR__, 2) . '/postvak/lib/kern.php';
 
 /** Pas op true als Frits zegt dat de app in Google, het menu en de sitemap mag. Privé-thema's blijven altijd noindex. */
 const TO_INDEXEREN = false;
+/** December-challenge (klus 1343). Op false: geen kaart, geen tegel, geen script en de kerstboompagina geeft 404. */
+const TO_CHALLENGE = true;
 const TO_SCHEMA = '3';                // 2: tabel to_grammatica (klus 952); 3: kolom hoofdstuk (klus 1066)
 const TO_CODE_ALFABET = 'abcdefghijkmnpqrstuvwxyz23456789';
 const TO_CODE_LENGTE = 24;                     // 24 tekens uit 32 = 120 bits
@@ -754,4 +756,24 @@ function to_thema_op_namen(string $taal, array $namen): ?array
         }
     }
     return null;
+}
+
+/**
+ * Testdatum voor de december-challenge (klus 1343): alleen als apps-config.php 'testdatum' => true heeft. Dat staat
+ * alleen in de config van een kandidaat- of testserver, nooit live. Zonder config: false, zonder foutmelding.
+ */
+function to_testdatum_aan(): bool
+{
+    static $aan = null;
+    if ($aan !== null) {
+        return $aan;
+    }
+    $aan = false;
+    foreach (ap_config_plekken() as $pad) {
+        if (ap_binnen_basedir($pad) && @is_file($pad)) {
+            $aan = (ap_config()['testdatum'] ?? false) === true;
+            break;
+        }
+    }
+    return $aan;
 }

@@ -58,10 +58,13 @@ function to_kop(array $p): void
     $t = to_esc($p['titel']);
     $o = to_esc($p['omschrijving']);
     $data = '';
+    if (TO_CHALLENGE && to_testdatum_aan()) {
+        $p['data']['testdatum'] = '1';   // klus 1343: alleen op een testserver, zie to_testdatum_aan()
+    }
     foreach (($p['data'] ?? []) as $k => $v) {
         $data .= ' data-' . $k . '="' . to_esc($v) . '"';
     }
-    $v = '202611301628';
+    $v = '202612012129';
     ?><!doctype html>
 <html lang="nl">
 <head>
@@ -105,6 +108,9 @@ function to_kop(array $p): void
   <script src="/apps/taaloefenen/assets/nakijken.js?v=<?= $v ?>" defer></script>
   <script src="/apps/taaloefenen/assets/spraak.js?v=<?= $v ?>" defer></script>
   <script src="/apps/taaloefenen/assets/reiziger.js?v=<?= $v ?>" defer></script>
+<?php if (TO_CHALLENGE): ?>
+  <script src="/apps/taaloefenen/assets/challenge.js?v=<?= $v ?>" defer></script>
+<?php endif; ?>
   <script src="/apps/taaloefenen/assets/taaloefenen.js?v=<?= $v ?>" defer></script>
 <?php if (!empty($p['schema'])): ?>
   <script type="application/ld+json"><?= json_encode($p['schema'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>

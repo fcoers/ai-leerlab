@@ -342,6 +342,117 @@ main .label + h1 { margin-top: 8px; }
 .to-vv b { font: 700 17px/1.3 var(--sans); overflow-wrap: anywhere; }
 .to-vv-volgende { align-items: flex-end; text-align: right; }
 
+
+/* ---------- december-challenge (klus 1343, ontwerp Bram) ----------
+   Eén kaart boven de taalkeuze in december, daarna een tegel. De boom is het enige dat beweegt: een bal zakt in 1,4 s
+   naar zijn haakje en schommelt uit, een slinger tekent zich in 1,2 s, op 31 december vuurwerk, twee keer en dan stil.
+   Alles zacht in en zacht uit; bij minder beweging hangt alles er meteen. Gehaald, open en vandaag verschillen in vorm. */
+.to-dec { display: grid; grid-template-columns: 1fr 84px; gap: 8px 12px; align-items: start; margin: 0 0 20px; }
+.to-dec .label { margin: 0 0 6px; }
+.to-dec h2 { font: 700 22px/1.25 var(--sans); margin: 0 0 6px; }
+.to-dec p { margin: 0; }
+.to-dec-boom { display: block; border-radius: 8px; }
+.to-dec-boom .to-boom { width: 84px; }
+.to-dec-knoppen { grid-column: 1 / -1; margin-top: 8px; }
+.to-tegel-beeld .to-boom { width: 44px; }
+
+.to-boom { display: block; width: 100%; height: auto; overflow: visible; }
+.to-boom .stam { fill: #7A5A3A; stroke: var(--inkt); stroke-width: 2.5; }
+.to-boom .laag { fill: #1B6E4A; stroke: var(--inkt); stroke-width: 2.5; stroke-linejoin: round; }
+.to-boom .haakje { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-dasharray: 3 3; }
+.to-boom .slinger { fill: none; stroke: #E2A93B; stroke-width: 4; stroke-linecap: round; }
+.to-boom .draad { stroke: var(--inkt); stroke-width: 1.5; }
+.to-boom .bal { stroke: var(--inkt); stroke-width: 2; }
+.to-boom .bal.rood { fill: #B8322A; }
+.to-boom .bal.blauw { fill: #2D63B0; }
+.to-boom .bal.goud { fill: #E2A93B; }
+.to-boom .bal.mos { fill: #C5D94A; }
+.to-boom .lamp { fill: #F4D35E; stroke: var(--inkt); stroke-width: 1.5; }
+.to-boom .piek { fill: #E2A93B; stroke: var(--inkt); stroke-width: 2; stroke-linejoin: round; }
+.to-boom .orn { transform-box: fill-box; transform-origin: 50% 0; }
+.to-boom .orn.nieuw { animation: to-hang 1400ms var(--in-uit) both; }
+@keyframes to-hang {
+  0% { opacity: 0; transform: translateY(-14px) rotate(0); }
+  35% { opacity: 1; transform: translateY(0) rotate(7deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(2deg); }
+  100% { opacity: 1; transform: rotate(0); } }
+
+.to-boomvlak { position: relative; overflow: hidden; display: grid; justify-items: center; background: var(--vlak); border: 1px solid var(--lijn);
+  border-radius: 14px; padding: 16px 12px 8px; margin: 0 0 8px; }
+.to-boomvlak .to-boom { max-width: 300px; position: relative; }
+.to-boomvlak.nacht { background: #17211C; border-color: #17211C; }
+.to-boomvlak.nacht .to-boom .stam, .to-boomvlak.nacht .to-boom .laag, .to-boomvlak.nacht .to-boom .draad, .to-boomvlak.nacht .to-boom .bal,
+.to-boomvlak.nacht .to-boom .lamp, .to-boomvlak.nacht .to-boom .piek { stroke: #FFFFFF; }
+.to-vuur { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.to-vuur .burst { opacity: 0; transform-box: fill-box; transform-origin: center; stroke-width: 3; stroke-linecap: round; }
+.to-vuur .mos { stroke: #C5D94A; fill: #C5D94A; }
+.to-vuur .goud { stroke: #E2A93B; fill: #E2A93B; }
+.to-vuur .wit { stroke: #F7F8F4; fill: #F7F8F4; }
+.to-vuur .lucht { stroke: #8DB6EE; fill: #8DB6EE; }
+.to-vuur.speel .burst { animation: to-burst 2600ms var(--in-uit) 2 both; }
+.to-vuur.speel .b2 { animation-delay: 900ms; }
+.to-vuur.speel .b3 { animation-delay: 1700ms; }
+.to-vuur.speel .b4 { animation-delay: 2400ms; }
+@keyframes to-burst {
+  0% { opacity: 0; transform: scale(.2); }
+  25% { opacity: 1; }
+  60% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.08); } }
+
+/* drie stappen bovenaan een dag */
+.to-dagstappen { list-style: none; margin: 4px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.to-dagstappen li { font: 600 15px/1.25 var(--sans); color: var(--inkt-zacht); border-top: 4px solid var(--lijn); padding-top: 8px; }
+.to-dagstappen li.nu { color: var(--inkt); border-color: var(--inkt); }
+.to-dagstappen li.af { color: var(--inkt); border-color: var(--labgroen); }
+.to-dagstappen li.af::after { content: " \2713"; color: var(--labgroen); }
+
+/* de stof van de dag */
+.to-daglijst { list-style: none; margin: 16px 0 0; padding: 0; background: var(--vlak); border: 1px solid var(--lijn); border-radius: 8px; overflow: hidden; }
+.to-daglijst li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; min-height: 48px; padding: 6px 16px; font-size: 17px; }
+.to-daglijst li + li { border-top: 1px solid var(--lijn); }
+.to-daglijst li > span:first-child { font-weight: 600; }
+.to-daglijst li > span:last-child { color: var(--inkt-zacht); text-align: right; }
+.to-daglijst .kop { display: block; min-height: 0; padding: 10px 16px; font: 500 15px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--inkt-zacht); background: var(--papier); }
+.to-daglijst .kop span { font-weight: 500 !important; color: var(--inkt-zacht) !important; text-align: left !important; }
+.to-dag-knoppen { margin-top: 24px; }
+.to-dec-stop { margin-top: 8px; }
+
+/* kalender */
+.to-kal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+.to-kal .wd { font: 500 15px var(--mono); color: var(--inkt-zacht); text-align: center; padding-bottom: 2px; }
+.to-kal .dag { position: relative; min-height: 44px; border-radius: 8px; display: grid; place-items: center; font: 600 16px var(--sans);
+  font-variant-numeric: tabular-nums; color: var(--inkt); background: var(--vlak); border: 1px solid var(--lijn); text-decoration: none; }
+.to-kal a.dag:hover { border-color: var(--inkt-zacht); }
+.to-kal .dag.af::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--labgroen); }
+.to-kal .dag.gr::before { content: "G"; position: absolute; left: 4px; top: 2px; font: 700 13px var(--mono); color: var(--inkt-zacht); }
+.to-kal .dag.mis { background: transparent; border: 1.5px dashed var(--inkt); }
+.to-kal .dag.nu { border: 2.5px solid var(--inkt); }
+.to-kal .dag.later { background: transparent; border-color: transparent; color: var(--inkt-zacht); font-weight: 500; }
+.to-kal .dag.leeg { visibility: hidden; }
+.to-legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; padding: 0; font-size: 15px; color: var(--inkt-zacht); }
+.to-legenda li { display: inline-flex; align-items: center; gap: 6px; }
+.to-legenda i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font: 700 13px var(--mono); font-style: normal; }
+.to-legenda i.af { background: var(--vlak); border: 1px solid var(--lijn); position: relative; }
+.to-legenda i.af::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--labgroen); }
+.to-legenda i.mis { border: 1.5px dashed var(--inkt); }
+.to-legenda i.gr { color: var(--inkt-zacht); }
+
+/* het moment */
+.to-moment { text-align: center; margin-top: 16px; }
+.to-moment .to-etiket { margin: 0 0 4px; }
+.to-moment h1 { margin: 0 0 6px; }
+.to-moment p { margin: 0; font-size: 18px; }
+.to-dec-einde .to-stapel { margin-top: 24px; }
+
+/* rijtje op een kaartje (grammaticadag) */
+.to-dec-flip .to-flip-in { min-height: 340px; }
+.to-dec-rijtje { border-collapse: collapse; font-size: 20px; margin: 4px auto 0; text-align: left; }
+.to-dec-rijtje td { padding: 4px 10px; }
+.to-dec-rijtje td:first-child { color: var(--inkt-zacht); }
+.to-dec-rijtje td:last-child { font-weight: 700; }
+
 @media screen and (prefers-color-scheme: dark) {
   .to { --der: #8DB6EE; --die: #EC8E82; --das: #B3DA86; }
   .to-soort .v::after, .to-rond-vink { stroke: #17211C; }
@@ -351,4 +462,6 @@ main .label + h1 { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
   .to-balk > i, .knop, .to-fig .it, .to-luister { transition: none !important; }
   .to-stap, .to-land { animation: none !important; }
+  .to-boom .orn.nieuw { animation: none !important; }
+  .to-vuur .burst { opacity: .9 !important; animation: none !important; transform: none !important; }
 }

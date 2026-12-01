@@ -337,7 +337,7 @@
       };
     }
     var tekst = af.length ? 'Kerstboom met ' + af.length + (af.length === 1 ? ' stuk' : ' stukken') : 'Kerstboom, nog leeg';
-    if (leegD.length) tekst += ', ' + leegD.length + (leegD.length === 1 ? ' leeg haakje' : ' lege haakjes');
+    if (leegD.length) tekst += ', ' + leegD.length + (leegD.length === 1 ? ' dag nog in te halen' : ' dagen nog in te halen');
     svg.setAttribute('aria-label', tekst);
     return svg;
   }

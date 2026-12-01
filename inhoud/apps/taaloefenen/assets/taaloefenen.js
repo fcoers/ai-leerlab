@@ -1598,7 +1598,7 @@
     var regel1, regel2;
     if (laatste) {
       var tel = C.telling(dec.jaar);
-      regel1 = M.mis.length ? 'Nog ' + M.mis.length + (M.mis.length === 1 ? ' haakje leeg' : ' haakjes leeg') + ', inhalen kan nog.'
+      regel1 = M.mis.length ? 'Nog ' + dagenTekst(M.mis.length) + ' in te halen.'
         : tel.woorden + ' woorden en ' + tel.werkwoorden + ' werkwoorden in één maand. Gelukkig nieuwjaar.';
     } else if (dec.inhaal && !wasAf) {
       regel1 = slinger ? 'De slinger hangt in je boom.' : 'Het lege haakje is gevuld.';

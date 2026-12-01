@@ -62,6 +62,12 @@
     });
     return r;
   }
+  /* Schrijfproef bij het laden: een browser die setItem weigert (vol geheugen) leest wel, maar bewaart niets.
+     Zonder deze proef ziet de boompagina, die zelf niets schrijft, de waarschuwing nooit (k1343, Kurt). */
+  (function schrijfProef() {
+    var k = SLEUTEL + '-proef';
+    try { localStorage.setItem(k, '1'); localStorage.removeItem(k); } catch (e) { opslagWerkt = false; }
+  })();
   function lees() { if (!geheugen) geheugen = heel(leesSchijf()); return geheugen; }
   function ververs() {
     var nieuw = samenvoegen(lees(), leesSchijf());
@@ -241,16 +247,35 @@
   }
 
   /* ---------------------------------------------------------------- de boom (tekening van Bram) */
-  var RIJEN = [[66, 2], [100, 3], [146, 4], [178, 5], [214, 6], [242, 6]];
+  /* Rijen [y, aantal]: elke rij ligt binnen één zichtbare laag, de buitenste plekken houden 11 vrij van de rand en de
+     onderkant van de laag erboven (haakje r 7, bal r 8), plekken op een rij liggen minstens 23 uit elkaar (k1343). */
+  var RIJEN = [[66, 2], [100, 3], [148, 4], [174, 5], [216, 5], [242, 7]];
+  var RANDVRIJ = 11;
   var LAGEN = [[26, 120, 58], [70, 190, 78], [120, 254, 98]];
   var VOLGORDE = [6, 18, 1, 12, 23, 9, 15, 3, 20, 25, 7, 13, 0, 17, 10, 22, 4, 14, 19, 2, 11, 24, 8, 16, 5, 21];
   var KLEUREN = ['rood', 'blauw', 'goud', 'mos'];
   var KLEURNAAM = { rood: 'rode', blauw: 'blauwe', goud: 'gouden', mos: 'groene' };
   function halfOp(y) { var m = 0; LAGEN.forEach(function (l) { if (y >= l[0] && y <= l[1]) m = Math.max(m, (y - l[0]) / (l[1] - l[0]) * l[2]); }); return m; }
+  /** Kortste afstand van (x, y) tot de zichtbare lijnen: zijkanten per laag onder de laag erboven, plus de onderkanten. */
+  function randAfstand(x, y) {
+    var best = Infinity;
+    function lijn(ax, ay, bx, by) {
+      var dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+      best = Math.min(best, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+    }
+    [[26, 120], [120, 190], [190, 254]].forEach(function (z, k) {
+      var l = LAGEN[k], bx = function (yy) { return (yy - l[0]) / (l[1] - l[0]) * l[2]; };
+      lijn(120 - bx(z[0]), z[0], 120 - bx(z[1]), z[1]);
+      lijn(120 + bx(z[0]), z[0], 120 + bx(z[1]), z[1]);
+      lijn(120 - l[2], l[1], 120 + l[2], l[1]);
+    });
+    return best;
+  }
   var PLEKKEN = [];
   RIJEN.forEach(function (r) {
-    var y = r[0], n = r[1], hb = halfOp(y) * 0.72;
-    for (var i = 0; i < n; i++) PLEKKEN.push([120 - hb + (n === 1 ? hb : 2 * hb * i / (n - 1)), y + (i % 2 ? 5 : -2)]);
+    var y = r[0], n = r[1], hb = 0;
+    for (var h = 0; h <= halfOp(y); h += 0.1) if (randAfstand(120 + h, y) >= RANDVRIJ) hb = h;
+    for (var i = 0; i < n; i++) PLEKKEN.push([120 - hb + (n === 1 ? hb : 2 * hb * i / (n - 1)), y]);
   });
   /** Wat dag d in de boom krijgt: piek, slinger, bal of lampje, met plek en kleur. */
   function stukVan(jaar, d) {
@@ -280,7 +305,7 @@
     });
     leegD.forEach(function (d) {
       var s = stukVan(opt.jaar, d);
-      if (s.plek) svg.appendChild(el('circle', { cx: s.plek[0].toFixed(1), cy: s.plek[1], r: 8, class: 'haakje' }));
+      if (s.plek) svg.appendChild(el('circle', { cx: s.plek[0].toFixed(1), cy: s.plek[1], r: 7, class: 'haakje' }));
     });
     af.filter(function (d) { return stukVan(opt.jaar, d).soort === 'slinger'; }).forEach(function (d) {
       var p = el('path', { d: slingerPad(stukVan(opt.jaar, d).i), class: 'slinger' + (d === opt.nieuw ? ' nieuw' : '') });

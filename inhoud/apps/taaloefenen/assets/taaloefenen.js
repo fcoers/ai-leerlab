@@ -1326,7 +1326,7 @@
     if (C.inDecember(nu)) {
       var af = C.isAf(nu), gram = C.isGramDag(nu);
       $('[data-dec-etiket]', kaart).textContent = 'December · dag ' + d;
-      $('[data-dec-kop]', kaart).textContent = af ? (d === 31 ? 'Je boom is af' : 'Dag ' + d + ' gehaald · morgen weer')
+      $('[data-dec-kop]', kaart).textContent = af ? (d === 31 ? (M.af.length === 31 ? 'Je boom is af' : 'De piek hangt in je boom') : 'Dag ' + d + ' gehaald · morgen weer')
         : d === 31 ? 'De laatste dag: de piek' : gram ? 'Eén werkwoord Duits en één Frans' : '5 woorden Duits en 5 woorden Frans';
       var eerder = M.af.filter(function (x) { return x < d; }).length;
       $('[data-dec-regel]', kaart).textContent = d === 1 ? (af ? 'De eerste dag hangt in je boom.' : 'Elke dag komt er iets in je boom.')
@@ -1592,7 +1592,8 @@
       if (vuur && !rustig) setTimeout(function () { vuur.classList.add('speel'); }, 1300);
     }
     var etiketTekst = laatste ? '31 december · dag 31 ' + (dec.inhaal ? 'ingehaald' : 'gehaald') : null;
-    var kopTekst = laatste ? 'Je boom is af' : 'Dag ' + d + (dec.inhaal && !wasAf ? ' ingehaald' : ' gehaald');
+    // "Je boom is af" alleen als alle 31 dagen af zijn; anders een neutrale kop (k1343).
+    var kopTekst = laatste ? (M.af.length === 31 ? 'Je boom is af' : 'De piek hangt in je boom') : 'Dag ' + d + (dec.inhaal && !wasAf ? ' ingehaald' : ' gehaald');
     var stuk = C.stukTekst(dec.jaar, d), slinger = C.stukVan(dec.jaar, d).soort === 'slinger';
     var regel1, regel2;
     if (laatste) {

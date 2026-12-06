@@ -7,10 +7,14 @@ define('TAALOEFENEN', true);
 require __DIR__ . '/lib/kern.php';
 require __DIR__ . '/lib/pagina.php';
 
-$themas = ['frans' => [], 'duits' => []];
+$vakken = to_vakken();                              // klus 1430: Frans, Duits en (schakelaar) scheikunde
+$themas = array_fill_keys(array_keys($vakken), []);
 $grammatica = ['frans' => null, 'duits' => null];   // klus 952: één rij per taal onder de thema's
 try {
-    foreach (to_openbare_themas() as $t) {
+    if (TO_SCHEIKUNDE) {
+        to_sk_zaai();
+    }
+    foreach (to_openbare_vakthemas() as $t) {
         $themas[$t['taal']][] = $t;
     }
     foreach (array_keys(TO_TALEN) as $taal) {
@@ -21,12 +25,13 @@ try {
 }
 
 // Terug uit een thema: /apps/taaloefenen/?taal=duits toont meteen die taal (de canonical blijft zonder ?taal).
-$kies = isset($_GET['taal']) && is_string($_GET['taal']) && isset(TO_TALEN[$_GET['taal']]) ? $_GET['taal'] : 'frans';
+$kies = to_is_vak($_GET['taal'] ?? null) ? $_GET['taal'] : 'frans';
 
-$h1 = 'Frans en Duits oefenen';
-$lede = 'Woordjes, zinnen en werkwoorden. Jij typt wat je weet, de app kijkt na en onthoudt wat je nog lastig vindt.';
+$h1 = TO_SCHEIKUNDE ? 'Frans, Duits en scheikunde oefenen' : 'Frans en Duits oefenen';
+$lede = (TO_SCHEIKUNDE ? 'Woordjes, zinnen, werkwoorden en elementsymbolen.' : 'Woordjes, zinnen en werkwoorden.') .
+    ' Jij typt wat je weet, de app kijkt na en onthoudt wat je nog lastig vindt.';
 to_kop(['titel' => TO_TITEL, 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/taaloefenen/', 'indexeren' => true,
-        'ogtitel' => TO_TITEL, 'schema' => to_schema('Taaloefenen: Frans en Duits oefenen', TO_OMSCHRIJVING, '/apps/taaloefenen/'),
+        'ogtitel' => TO_TITEL, 'schema' => to_schema('Taaloefenen: ' . $h1, TO_OMSCHRIJVING, '/apps/taaloefenen/'),
         'klasse' => 'to-start', 'data' => ['scherm' => 'start']]);
 ?>
     <div class="to-intro">
@@ -51,8 +56,8 @@ to_kop(['titel' => TO_TITEL, 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/
     </section>
 <?php endif; ?>
 
-    <div class="to-taal" role="group" aria-label="Taal">
-<?php foreach (TO_TALEN as $code => $T): ?>
+    <div class="to-taal<?= count($vakken) === 3 ? ' drie' : '' ?>" role="group" aria-label="Vak">
+<?php foreach ($vakken as $code => $T): ?>
       <button type="button" data-kies-taal="<?= $code ?>" aria-pressed="<?= $code === $kies ? 'true' : 'false' ?>"><?= $T['naam'] ?></button>
 <?php endforeach; ?>
     </div>
@@ -77,7 +82,7 @@ to_kop(['titel' => TO_TITEL, 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/
       </div>
 
       <section aria-label="Thema's">
-<?php foreach (TO_TALEN as $code => $T):
+<?php foreach ($vakken as $code => $T):
     // Per hoofdstuk (klus 1066), nieuwste bovenaan. Geen enkel thema met een hoofdstuk: één lijst onder "Thema's".
     $groepen = to_per_hoofdstuk($themas[$code]);
     $per_hoofdstuk = (bool)array_filter($groepen, fn($g) => $g['hoofdstuk'] !== null);
@@ -87,11 +92,11 @@ to_kop(['titel' => TO_TITEL, 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/
           <h2>Thema's</h2>
 <?php endif; ?>
 <?php if (!$themas[$code]): ?>
-          <p class="to-zacht" data-geen-themas>Nog geen thema's in het <?= $T['naam'] ?>.</p>
+          <p class="to-zacht" data-geen-themas>Nog geen thema's <?= $T['in'] ?>.</p>
 <?php endif; ?>
 <?php foreach ($groepen as $g): ?>
 <?php if ($per_hoofdstuk): ?>
-          <h2 class="to-hoofdstuk"<?= $g['hoofdstuk'] !== null ? ' lang="' . $T['lang'] . '"' : '' ?>><?= to_esc($g['hoofdstuk'] ?? 'Overig') ?></h2>
+          <h2 class="to-hoofdstuk"<?= $g['hoofdstuk'] !== null && $T['lang'] ? ' lang="' . $T['lang'] . '"' : '' ?>><?= to_esc($g['hoofdstuk'] ?? 'Overig') ?></h2>
 <?php endif; ?>
           <ul class="to-themas" data-groep="<?= to_esc($g['hoofdstuk'] ?? '') ?>">
 <?php foreach ($g['themas'] as $t): ?>
@@ -108,7 +113,7 @@ to_kop(['titel' => TO_TITEL, 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/
           <h2 class="to-hoofdstuk" data-eigen-kop hidden>Via een link</h2>
 <?php endif; ?>
           <ul class="to-themas" data-eigen-themas hidden></ul>
-<?php if ($grammatica[$code]): $n = count($grammatica[$code]['onderdelen']); ?>
+<?php if ($grammatica[$code] ?? null): $n = count($grammatica[$code]['onderdelen']); ?>
           <h2>Grammatica</h2>
           <ul class="to-themas">
             <li><a class="to-thema" href="<?= to_esc(to_grammatica_pad($code)) ?>">

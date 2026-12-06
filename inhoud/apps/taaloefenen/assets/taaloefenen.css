@@ -42,6 +42,10 @@ main .label + h1 { margin-top: 8px; }
 .to-taal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 20px; }
 .to-taal button { min-height: 48px; border-radius: 8px; border: 1.5px solid var(--inkt); background: var(--vlak); color: var(--inkt); font: 600 18px var(--sans); cursor: pointer; }
 .to-taal button[aria-pressed="true"] { background: var(--inkt); color: var(--op-inkt); }
+/* Drie knoppen met scheikunde (klus 1430, Bram): smaller tussenruimte, het woord breekt nooit af. */
+.to-taal.drie { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.to-taal.drie button { padding: 0 4px; font-size: 16px; white-space: nowrap; }
+@media (min-width: 480px) { .to-taal.drie button { font-size: 18px; } }
 
 .to-kaart { background: var(--vlak); border: 1px solid var(--lijn); border-radius: 8px; padding: 20px; }
 .to-vandaag h2.label { margin: 0; }
@@ -465,3 +469,9 @@ main .label + h1 { margin-top: 8px; }
   .to-boom .orn.nieuw { animation: none !important; }
   .to-vuur .burst { opacity: .9 !important; animation: none !important; transform: none !important; }
 }
+
+/* Latijnse naam achter de Nederlandse naam, zoals op het blad (scheikunde, klus 1430). Rustiger dan de naam zelf. */
+.to-latijn { font-family: var(--sans); font-weight: 400; letter-spacing: 0; color: var(--inkt-zacht); }
+.to-vraag .to-latijn, .to-woord .to-latijn { font-size: .6em; }
+.to-vergelijk dd .to-latijn { font-size: .75em; }
+.to-lastig li span.to-latijn { font-weight: 400; text-align: left; }

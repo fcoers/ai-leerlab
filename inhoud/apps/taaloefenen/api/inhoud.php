@@ -1,7 +1,7 @@
 <?php
 /**
  * Inhoud voor de oefenpagina in de browser (koppelvlak taaloefenen, hoofdstuk 7). Geen sleutel.
- * GET ?taal=frans|duits  ->  de openbare thema's van die taal
+ * GET ?taal=frans|duits|scheikunde  ->  de openbare thema's van die taal (scheikunde alleen met TO_SCHEIKUNDE)
  * GET ?code=<24 tekens>  ->  alleen dat privé-thema
  * Er gaat nooit een privé-thema mee zonder zijn code, en geen code, volgorde of tijd.
  */
@@ -23,10 +23,13 @@ if (is_string($code)) {
     ap_json(['ok' => true, 'taal' => $t['taal'], 'themas' => [to_voor_browser($t)]]);
 }
 
-if (!is_string($taal) || !isset(TO_TALEN[$taal])) {
-    ap_fout(400, 'Kies een taal: frans of duits.', 'verzoek');
+if (!to_is_vak($taal)) {
+    ap_fout(400, 'Kies een taal: ' . implode(' of ', array_keys(to_vakken())) . '.', 'verzoek');
 }
-$uit = ['ok' => true, 'taal' => $taal, 'themas' => array_map('to_voor_browser', to_openbare_themas($taal))];
+if ($taal === 'scheikunde') {
+    to_sk_zaai();   // klus 1430
+}
+$uit = ['ok' => true, 'taal' => $taal, 'themas' => array_map('to_voor_browser', to_openbare_vakthemas($taal))];
 // Openbare inhoud mag kort in de browser blijven; ap_json zet no-store, dat overschrijven we hier.
 if (!headers_sent()) {
     http_response_code(200);

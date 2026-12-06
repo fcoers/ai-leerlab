@@ -18,6 +18,13 @@ require dirname(__DIR__, 2) . '/postvak/lib/kern.php';
 const TO_INDEXEREN = false;
 /** December-challenge (klus 1343). Op false: geen kaart, geen tegel, geen script en de kerstboompagina geeft 404. */
 const TO_CHALLENGE = true;
+/**
+ * Scheikunde (klus 1430): derde knop met één vast thema (elementsymbolen), dat de site zelf in de database zet.
+ * Op false: geen knop, niet zaaien, de themapagina geeft 404, inhoud.php 400 en niets in de sitemap.
+ * Terugdraaien van de database: DELETE FROM to_thema WHERE uid = 'sk-elementen';
+ */
+const TO_SCHEIKUNDE = true;
+const TO_SK_UID = 'sk-elementen';
 const TO_SCHEMA = '3';                // 2: tabel to_grammatica (klus 952); 3: kolom hoofdstuk (klus 1066)
 const TO_CODE_ALFABET = 'abcdefghijkmnpqrstuvwxyz23456789';
 const TO_CODE_LENGTE = 24;                     // 24 tekens uit 32 = 120 bits
@@ -756,6 +763,92 @@ function to_thema_op_namen(string $taal, array $namen): ?array
         }
     }
     return null;
+}
+
+// ---------------------------------------------------------------- vakken (klus 1430)
+
+/**
+ * De knoppen op de start: de talen (TO_TALEN, die de Mac kent) en, met de schakelaar aan, scheikunde.
+ * Scheikunde heeft geen lang (Bram: alleen de Latijnse termen krijgen lang="la"), geen stem en geen grammatica.
+ */
+function to_vakken(): array
+{
+    $v = [];
+    foreach (TO_TALEN as $code => $T) {
+        $v[$code] = ['naam' => $T['naam'], 'lang' => $T['lang'], 'in' => 'in het ' . $T['naam']];
+    }
+    if (TO_SCHEIKUNDE) {
+        $v['scheikunde'] = ['naam' => 'Scheikunde', 'lang' => null, 'in' => 'bij scheikunde'];
+    }
+    return $v;
+}
+
+function to_is_vak($v): bool
+{
+    return is_string($v) && isset(to_vakken()[$v]);
+}
+
+/** Openbare thema's van de vakken die aan staan; een rij van een uitgezet vak blijft zo onzichtbaar. */
+function to_openbare_vakthemas(?string $vak = null): array
+{
+    return array_values(array_filter(to_openbare_themas($vak), fn($t) => to_is_vak($t['taal'])));
+}
+
+/**
+ * Zet het vaste scheikundethema in de database (klus 1430, uit lib/scheikunde-elementen.json), of werkt het bij als
+ * het bestand een hoger versienummer heeft. Niet in de schemamigratie: alleen pagina's en API die scheikunde tonen
+ * roepen dit aan. Twee verzoeken tegelijk: INSERT OR IGNORE / INSERT IGNORE op de unieke uid, dus geen dubbele rij en
+ * geen fout. Bijwerken naar dezelfde versie is onschuldig. Fouten gaan naar het log; de pagina werkt dan zonder thema.
+ */
+function to_sk_zaai(): void
+{
+    static $klaar = false;
+    if ($klaar || !TO_SCHEIKUNDE) {
+        return;
+    }
+    $klaar = true;
+    $bestand = json_decode((string)@file_get_contents(__DIR__ . '/scheikunde-elementen.json'), true);
+    if (!is_array($bestand) || !is_int($bestand['versie'] ?? null) || empty($bestand['items'])) {
+        error_log('taaloefenen: scheikunde-elementen.json ontbreekt of klopt niet');
+        return;
+    }
+    $pdo = to_db();
+    $st = $pdo->prepare('SELECT inhoud FROM to_thema WHERE uid = ?');
+    $st->execute([TO_SK_UID]);
+    $oud = $st->fetchColumn();
+    if ($oud !== false) {
+        $oud_versie = json_decode((string)$oud, true)['versie'] ?? 0;
+        if ($oud_versie >= $bestand['versie']) {
+            return;
+        }
+    }
+    $items = [];
+    foreach ($bestand['items'] as $it) {
+        $x = ['id' => (string)$it['id'], 'soort' => 'woord', 'vraag' => (string)$it['vraag'], 'antwoord' => (string)$it['antwoord'],
+              'alt' => array_values($it['alt'] ?? []), 'alt_terug' => array_values($it['alt_terug'] ?? []),
+              'richtingen' => 'beide', 'groep' => (string)($it['groep'] ?? '')];
+        if (!empty($it['latijn'])) {
+            $x['latijn'] = (string)$it['latijn'];
+        }
+        $items[] = $x;
+    }
+    $inhoud = ['items' => $items, 'rijtjes' => [], 'versie' => $bestand['versie']];
+    if (!empty($bestand['opmerking'])) {
+        $inhoud['opmerking'] = (string)$bestand['opmerking'];
+    }
+    $n = count($items);
+    $aantallen = json_encode(['woord' => $n, 'zin' => 0, 'vervoeging-zin' => 0, 'vervoeging-kort' => 0, 'rijtjes' => 0, 'rijtjes_compleet' => 0]);
+    $json = json_encode($inhoud, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($oud === false) {
+        $sql = (ap_is_sqlite($pdo) ? 'INSERT OR IGNORE' : 'INSERT IGNORE') .
+            " INTO to_thema (uid, taal, naam, slug, zichtbaarheid, code, volgorde, hoofdstuk, inhoud, aantallen, bijgewerkt)
+              VALUES (?, 'scheikunde', ?, ?, 'openbaar', NULL, 0, NULL, ?, ?, ?)";
+        $pdo->prepare($sql)->execute([TO_SK_UID, (string)$bestand['naam'], (string)$bestand['slug'], $json, $aantallen, time()]);
+    } else {
+        $pdo->prepare("UPDATE to_thema SET taal = 'scheikunde', naam = ?, slug = ?, zichtbaarheid = 'openbaar', code = NULL,
+                       inhoud = ?, aantallen = ?, bijgewerkt = ? WHERE uid = ?")
+            ->execute([(string)$bestand['naam'], (string)$bestand['slug'], $json, $aantallen, time(), TO_SK_UID]);
+    }
 }
 
 /**

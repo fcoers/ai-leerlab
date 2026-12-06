@@ -1,0 +1,464 @@
+{
+ "_uitleg": "Vast thema scheikunde (klus 1430), van het blad 'Lijst der elementsymbolen'. De site zet het zelf in de database (to_sk_zaai). Verhoog versie na elke wijziging, dan komt die door.",
+ "versie": 1,
+ "uid": "sk-elementen",
+ "vak": "scheikunde",
+ "naam": "Elementsymbolen",
+ "slug": "elementsymbolen",
+ "opmerking": "Let op de hoofdletters: alleen Co is goed, co en CO tellen als fout.",
+ "items": [
+  {
+   "id": "sk-al",
+   "soort": "woord",
+   "vraag": "Aluminium",
+   "antwoord": "Al",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-ba",
+   "soort": "woord",
+   "vraag": "Barium",
+   "antwoord": "Ba",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-be",
+   "soort": "woord",
+   "vraag": "Beryllium",
+   "antwoord": "Be",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-cd",
+   "soort": "woord",
+   "vraag": "Cadmium",
+   "antwoord": "Cd",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-ca",
+   "soort": "woord",
+   "vraag": "Calcium",
+   "antwoord": "Ca",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-cr",
+   "soort": "woord",
+   "vraag": "Chroom",
+   "antwoord": "Cr",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-co",
+   "soort": "woord",
+   "vraag": "Cobalt",
+   "antwoord": "Co",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-au",
+   "soort": "woord",
+   "vraag": "Goud",
+   "antwoord": "Au",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal",
+   "latijn": "Aurum"
+  },
+  {
+   "id": "sk-fe",
+   "soort": "woord",
+   "vraag": "IJzer",
+   "antwoord": "Fe",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal",
+   "latijn": "Ferrum"
+  },
+  {
+   "id": "sk-k",
+   "soort": "woord",
+   "vraag": "Kalium",
+   "antwoord": "K",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-cu",
+   "soort": "woord",
+   "vraag": "Koper",
+   "antwoord": "Cu",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal",
+   "latijn": "Cuprum"
+  },
+  {
+   "id": "sk-hg",
+   "soort": "woord",
+   "vraag": "Kwik",
+   "antwoord": "Hg",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal",
+   "latijn": "Hydrargyrum"
+  },
+  {
+   "id": "sk-pb",
+   "soort": "woord",
+   "vraag": "Lood",
+   "antwoord": "Pb",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal",
+   "latijn": "Plumbum"
+  },
+  {
+   "id": "sk-li",
+   "soort": "woord",
+   "vraag": "Lithium",
+   "antwoord": "Li",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-mg",
+   "soort": "woord",
+   "vraag": "Magnesium",
+   "antwoord": "Mg",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-mn",
+   "soort": "woord",
+   "vraag": "Mangaan",
+   "antwoord": "Mn",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-na",
+   "soort": "woord",
+   "vraag": "Natrium",
+   "antwoord": "Na",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-ni",
+   "soort": "woord",
+   "vraag": "Nikkel",
+   "antwoord": "Ni",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-pt",
+   "soort": "woord",
+   "vraag": "Platina",
+   "antwoord": "Pt",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-pu",
+   "soort": "woord",
+   "vraag": "Plutonium",
+   "antwoord": "Pu",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-sn",
+   "soort": "woord",
+   "vraag": "Tin",
+   "antwoord": "Sn",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal",
+   "latijn": "Stannum"
+  },
+  {
+   "id": "sk-ti",
+   "soort": "woord",
+   "vraag": "Titaan",
+   "antwoord": "Ti",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-u",
+   "soort": "woord",
+   "vraag": "Uraan",
+   "antwoord": "U",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-w",
+   "soort": "woord",
+   "vraag": "Wolfraam",
+   "antwoord": "W",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-ag",
+   "soort": "woord",
+   "vraag": "Zilver",
+   "antwoord": "Ag",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal",
+   "latijn": "Argentum"
+  },
+  {
+   "id": "sk-zn",
+   "soort": "woord",
+   "vraag": "Zink",
+   "antwoord": "Zn",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "metaal"
+  },
+  {
+   "id": "sk-ar",
+   "soort": "woord",
+   "vraag": "Argon",
+   "antwoord": "Ar",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-br",
+   "soort": "woord",
+   "vraag": "Broom",
+   "antwoord": "Br",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-b",
+   "soort": "woord",
+   "vraag": "Boor",
+   "antwoord": "B",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-cl",
+   "soort": "woord",
+   "vraag": "Chloor",
+   "antwoord": "Cl",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-f",
+   "soort": "woord",
+   "vraag": "Fluor",
+   "antwoord": "F",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-p",
+   "soort": "woord",
+   "vraag": "Fosfor",
+   "antwoord": "P",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal",
+   "latijn": "Phosphorus"
+  },
+  {
+   "id": "sk-he",
+   "soort": "woord",
+   "vraag": "Helium",
+   "antwoord": "He",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-i",
+   "soort": "woord",
+   "vraag": "Jood",
+   "antwoord": "I",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-c",
+   "soort": "woord",
+   "vraag": "Koolstof",
+   "antwoord": "C",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal",
+   "latijn": "Carboneum"
+  },
+  {
+   "id": "sk-kr",
+   "soort": "woord",
+   "vraag": "Krypton",
+   "antwoord": "Kr",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-ne",
+   "soort": "woord",
+   "vraag": "Neon",
+   "antwoord": "Ne",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-rn",
+   "soort": "woord",
+   "vraag": "Radon",
+   "antwoord": "Rn",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-si",
+   "soort": "woord",
+   "vraag": "Silicium",
+   "antwoord": "Si",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-n",
+   "soort": "woord",
+   "vraag": "Stikstof",
+   "antwoord": "N",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal",
+   "latijn": "Nitrogenium"
+  },
+  {
+   "id": "sk-h",
+   "soort": "woord",
+   "vraag": "Waterstof",
+   "antwoord": "H",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal",
+   "latijn": "Hydrogenium"
+  },
+  {
+   "id": "sk-xe",
+   "soort": "woord",
+   "vraag": "Xenon",
+   "antwoord": "Xe",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal"
+  },
+  {
+   "id": "sk-o",
+   "soort": "woord",
+   "vraag": "Zuurstof",
+   "antwoord": "O",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal",
+   "latijn": "Oxygenium"
+  },
+  {
+   "id": "sk-s",
+   "soort": "woord",
+   "vraag": "Zwavel",
+   "antwoord": "S",
+   "alt": [],
+   "alt_terug": [],
+   "richtingen": "beide",
+   "groep": "niet-metaal",
+   "latijn": "Sulfur"
+  }
+ ]
+}

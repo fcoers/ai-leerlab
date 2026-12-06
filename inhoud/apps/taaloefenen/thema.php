@@ -16,13 +16,20 @@ $t = null;
 try {
     if ($code !== null) {
         $t = to_thema_op_code($code);
-    } elseif (isset(TO_TALEN[$taal]) && preg_match('/^[a-z0-9-]{1,90}$/', $slug)) {
+    } elseif (to_is_vak($taal) && preg_match('/^[a-z0-9-]{1,90}$/', $slug)) {
+        if ($taal === 'scheikunde') {
+            to_sk_zaai();   // klus 1430: het vaste thema staat er bij het eerste bezoek
+        }
         $t = to_thema_op_slug($taal, $slug);
     }
 } catch (Throwable $e) {
     error_log('taaloefenen: ' . $e->getMessage());
 }
 
+// Een rij van een vak dat uit staat (of dat deze code niet kent) bestaat voor de bezoeker niet.
+if ($t && !to_is_vak($t['taal'])) {
+    $t = null;
+}
 if (!$t) {
     http_response_code(404);
     to_kop(['titel' => 'Thema niet gevonden · AI-leerlab', 'omschrijving' => TO_OMSCHRIJVING, 'pad' => '/apps/taaloefenen/',
@@ -39,14 +46,18 @@ if (!$t) {
     exit;
 }
 
-$T = TO_TALEN[$t['taal']];
+$T = to_vakken()[$t['taal']];
+$vak = !isset(TO_TALEN[$t['taal']]);   // scheikunde (klus 1430): geen stem, geen lang, eigen titel en description
 $prive = $t['zichtbaarheid'] === 'prive';
 $a = to_aantallen($t);
 $soorten = [['woord', 'Woorden', $a['woord'] ?? 0], ['zin', 'Zinnen', $a['zin'] ?? 0],
             ['vervoeging', 'Vervoegen', ($a['vervoeging-zin'] ?? 0) + ($a['vervoeging-kort'] ?? 0)]];
 $soorten = array_values(array_filter($soorten, fn($s) => $s[2] > 0));
-$omschrijving = 'Oefen de woorden, zinnen en werkwoorden van ' . $t['naam'] . ' in het ' . $T['naam'] .
-    '. Je typt het antwoord, de app kijkt na en laat terugkomen wat je nog lastig vindt.';
+$omschrijving = $vak
+    ? 'Oefen de ' . mb_strtolower($t['naam']) . ' voor scheikunde: van naam naar symbool en terug, met de Latijnse namen erbij. Je typt het antwoord, de app kijkt na en laat terugkomen wat je nog lastig vindt.'
+    : 'Oefen de woorden, zinnen en werkwoorden van ' . $t['naam'] . ' in het ' . $T['naam'] .
+      '. Je typt het antwoord, de app kijkt na en laat terugkomen wat je nog lastig vindt.';
+$titel = $vak ? $t['naam'] . ' oefenen en overhoren' : $t['naam'] . ', ' . $T['naam'] . ' oefenen';
 $pad = to_pad($t);
 // Legenda bij de kleur van het lidwoord (klus 771): alleen Duits, alleen als er een woord met een genus in zit.
 // Zelfde toets als genusKlasse() in taaloefenen.js: genus uit de data, en het antwoord begint met het lidwoord dat
@@ -83,9 +94,9 @@ if (is_string($o_tekst) && $o_tekst !== '') {
     }
 }
 
-to_kop(['titel' => $t['naam'] . ', ' . $T['naam'] . ' oefenen · AI-leerlab', 'omschrijving' => $omschrijving,
+to_kop(['titel' => $titel . ' · AI-leerlab', 'omschrijving' => $omschrijving,
         'pad' => $pad, 'indexeren' => !$prive, 'prive' => $prive,
-        'schema' => $prive ? null : to_schema($t['naam'] . ', ' . $T['naam'] . ' oefenen', $omschrijving, $pad),
+        'schema' => $prive ? null : to_schema($titel, $omschrijving, $pad),
         'klasse' => 'to-themapagina',
         'data' => ['scherm' => 'thema', 'taal' => $t['taal'], 'thema' => $t['uid'], 'code' => $prive ? $t['code'] : '',
                    'naam' => $t['naam']]]);
@@ -114,7 +125,9 @@ to_kop(['titel' => $t['naam'] . ', ' . $T['naam'] . ' oefenen · AI-leerlab', 'o
     <p class="to-genus">Kleur bij het lidwoord: <span lang="de"><b class="to-g-der">der</b> · <b class="to-g-die">die</b> · <b class="to-g-das">das</b> ·</span> <span class="to-heel"><b class="to-g-mv" lang="de">die</b> (meervoud)</span></p>
 <?php endif; ?>
 
+<?php if (!$vak): ?>
     <p class="to-geen-stem" data-geen-stem hidden><?= to_esc(sprintf(TO_GEEN_STEM, $t['taal'] === 'duits' ? 'Duitse' : 'Franse')) ?></p>
+<?php endif; ?>
 
     <div class="to-stapel">
       <button type="button" class="knop knop-primair" data-start="overhoren">Overhoor wat klaarstaat <span data-klaar-aantal></span></button>

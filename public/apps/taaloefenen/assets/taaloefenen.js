@@ -11,11 +11,27 @@
   var C = window.TOChallenge || null; // december-challenge (challenge.js, klus 1343); zonder dat bestand: geen kaart en geen boom
 
   var TALEN = {
-    frans: { naam: 'Frans', lang: 'fr', tekens: ['é', 'è', 'ê', 'à', 'ç', 'ô', 'û', 'î', 'ï', 'ë', 'œ', "'"] },
-    duits: { naam: 'Duits', lang: 'de', tekens: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'] }
+    frans: { naam: 'Frans', lang: 'fr', in: 'in het Frans', tekens: ['é', 'è', 'ê', 'à', 'ç', 'ô', 'û', 'î', 'ï', 'ë', 'œ', "'"] },
+    duits: { naam: 'Duits', lang: 'de', in: 'in het Duits', tekens: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'] },
+    /* Scheikunde (klus 1430): een vak, geen taal. Geen lang en geen stem (Bram), symbolen streng op hoofdletters
+       (nakijken 'sym'), en het telt niet mee voor stempels, reiziger of de december-challenge. */
+    scheikunde: { naam: 'Scheikunde', lang: null, nakijk: 'sym', vak: true, in: 'bij scheikunde', tekens: [] }
   };
-  /* Alleen eigen sleutels tellen: TALEN['constructor'] of TALEN['toString'] is geërfd en geen taal (klus 771, ronde 4). */
-  function isTaal(t) { return typeof t === 'string' && Object.prototype.hasOwnProperty.call(TALEN, t); }
+  /* Welke knoppen de server aan heeft staan (data-vakken, uit TO_SCHEIKUNDE). Zonder attribuut: alleen de talen. */
+  var AAN = (document.body.getAttribute('data-vakken') || 'frans duits').split(' ');
+  /* Alleen eigen sleutels tellen: TALEN['constructor'] of TALEN['toString'] is geërfd en geen taal (klus 771, ronde 4).
+     Een vak dat de server uit heeft staan, bestaat hier ook niet: een opgeslagen "scheikunde" valt dan terug op Frans. */
+  function isTaal(t) { return typeof t === 'string' && Object.prototype.hasOwnProperty.call(TALEN, t) && AAN.indexOf(t) >= 0; }
+  /** Stempels, reizigerstappen en het verdienen gelden alleen voor de talen, niet voor een vak (klus 1430). */
+  function beloont(taal) { return !!TALEN[taal] && !TALEN[taal].vak; }
+  /** Latijnse naam achter de Nederlandse naam, zoals op het blad (scheikunde): " (Aurum)" met lang="la". */
+  function metLatijn(el, it) {
+    if (el && it && typeof it.latijn === 'string' && it.latijn) {
+      el.appendChild(document.createTextNode(' '));
+      el.appendChild(maak('span', { klasse: 'to-latijn', lang: 'la', tekst: '(' + it.latijn + ')' }));
+    }
+    return el;
+  }
   var MAX_NIEUW = 10;
   var MAX_HERHALEN = 3;      // zo vaak komt een item hooguit terug in één sessie
   var MAX_SESSIE = 40;       // herhalingen per sessie; de rest komt de volgende keer
@@ -191,7 +207,7 @@
     if (o.r === 'terug') return [it.vraag].concat(it.alt_terug || []);
     return [it.antwoord].concat(it.alt || []);
   }
-  function taalVan(o, taal) { return o.r === 'terug' ? 'nl' : TALEN[taal].lang; }
+  function taalVan(o, taal) { return o.r === 'terug' ? 'nl' : (TALEN[taal].nakijk || TALEN[taal].lang); }
   function rijtjeBij(o, themas) {
     var it = o.item;
     if (it.soort.indexOf('vervoeging') !== 0) return null;
@@ -234,7 +250,7 @@
 
   /* ---------------------------------------------------------------- luisteren (klus 952) */
   /** Kan dit apparaat de taal van deze pagina uitspreken? Pas waar na TOSpraak.klaar(). */
-  function kanSpreken() { return !!(Sp && Sp.heeft(TALEN[P.taal].lang)); }
+  function kanSpreken() { return !!(Sp && TALEN[P.taal].lang && Sp.heeft(TALEN[P.taal].lang)); }
   /** Knop die de tekst in de taal van de pagina uitspreekt, of null zonder stem. */
   function luister(tekst, opt) { return kanSpreken() ? Sp.knop(tekst, TALEN[P.taal].lang, opt) : null; }
   /** Het hele goede antwoord als zin: bij vervoeging-zin de zin met de vorm ingevuld, bij vervoeging-kort persoon en vorm. */
@@ -312,7 +328,7 @@
     veld.setAttribute('autocomplete', 'off');
     veld.setAttribute('spellcheck', 'false');
     veld.setAttribute('enterkeyhint', 'go');
-    veld.setAttribute('lang', lang);
+    if (lang) veld.setAttribute('lang', lang); else veld.removeAttribute('lang');   // symbolen: geen lang (klus 1430)
   }
 
   /* ---------------------------------------------------------------- pagina's */
@@ -384,7 +400,7 @@
     var getal = $('[data-vandaag-getal]'), tekst = $('[data-vandaag-tekst]'), knoppen = $('[data-vandaag-knoppen]');
     if (!P.themas.length) {
       getal.textContent = ' ';
-      tekst.textContent = 'Nog geen thema\'s in het ' + TALEN[P.taal].naam + '.';
+      tekst.textContent = 'Nog geen thema\'s ' + TALEN[P.taal].in + '.';
       knoppen.hidden = true;
     } else if (!n) {
       getal.textContent = '0 klaar';
@@ -401,6 +417,8 @@
     }
     stilleStempels(P.themas, P.taal);
     tekenTegels();
+    var tg = $('[data-tegels]');
+    if (tg && !beloont(P.taal)) tg.hidden = true;   // paspoort en reiziger horen bij de talen (klus 1430)
     tekenDec();
     if (!opslagWerkt) {
       var v = $('.to-voetnoot');
@@ -491,7 +509,7 @@
           return [t].concat(r[1].filter(function (x) { return x.uid !== t.uid; }));
         })
       : laadTaal(taal);
-    var stemKlaar = Sp ? Sp.klaar(TALEN[taal].lang) : Promise.resolve(false);
+    var stemKlaar = Sp && TALEN[taal].lang ? Sp.klaar(TALEN[taal].lang) : Promise.resolve(false);
     stemKlaar.then(function (ok) {
       var regel = $('[data-geen-stem]');
       if (regel) regel.hidden = ok;
@@ -546,6 +564,7 @@
     var vervoeging = it.soort.indexOf('vervoeging') === 0;
     var links = maak('span', { tekst: v, lang: o.r === 'terug' || vervoeging ? l : null });
     var rechts = maak('span', { tekst: a, lang: o.r === 'terug' ? null : l });
+    metLatijn(o.r === 'terug' ? rechts : links, it);   // bij de Nederlandse naam (scheikunde)
     var knop = metKnop ? luister(o.r === 'terug' ? it.antwoord : uitspraakVan(it, it.antwoord)) : null;
     if (!knop) return maak('li', null, [links, rechts]);
     // vreemde kant links (terug) of rechts (heen en vervoeging): de knop staat er direct rechts naast
@@ -616,7 +635,9 @@
   function etiket(o) {
     var T = TALEN[P.taal];
     var wat = S.modus === 'kaartjes' ? 'Oefenen' : S.modus === 'toets' ? 'Toetsronde' : 'Overhoren';
-    var hoe = o.item.soort.indexOf('vervoeging') === 0 ? 'Vervoegen' : o.r === 'terug' ? T.naam + ' → NL' : 'NL → ' + T.naam;
+    var hoe = o.item.soort.indexOf('vervoeging') === 0 ? 'Vervoegen'
+      : T.vak ? (o.r === 'terug' ? 'Symbool → naam' : 'Naam → symbool')
+      : o.r === 'terug' ? T.naam + ' → NL' : 'NL → ' + T.naam;
     if (S.dec) {
       if (S.modus === 'kaartjes') return 'Dag ' + S.dec.d + ' · ' + (S.dec.gram ? 'grammatica' : 'kaartjes') + ' · ' + T.naam;
       var nog = S.totaal - S.klaar;
@@ -650,6 +671,7 @@
       var tekst = o.r === 'terug' ? it.antwoord : it.vraag;
       var vk = it.soort === 'zin' ? 'to-zin' : 'to-vraag';
       var vraagP = maak('p', { klasse: o.r === 'terug' ? metGenus(vk, it, tekst) : vk, tekst: tekst, lang: o.r === 'terug' ? T.lang : 'nl' });
+      if (o.r !== 'terug') metLatijn(vraagP, it);
       // Vreemde taal naar NL: luisterknop rechts naast de vraag. Nooit bij een Nederlandse vraag (verklapt het antwoord).
       var lk = o.r === 'terug' ? luister(tekst, { houdFocus: true }) : null;
       blok.appendChild(lk ? maak('div', { klasse: 'to-met-luister' }, [vraagP, lk]) : vraagP);
@@ -684,10 +706,10 @@
     E.veld.placeholder = o.item.soort.indexOf('vervoeging') === 0 ? 'Typ de vorm' : o.item.soort === 'zin' ? 'Typ de zin' : 'Typ je antwoord';
     E.veld.setAttribute('aria-label', 'Je antwoord');
     E.veld.removeAttribute('aria-describedby');
-    veldAttributen(E.veld, lang === 'nl' ? 'nl' : lang);
+    veldAttributen(E.veld, lang === 'sym' ? null : lang);
     E.tekens.textContent = '';
     if (lang !== 'nl') { var rij = tekenrij(P.taal, E.veld); while (rij.firstChild) E.tekens.appendChild(rij.firstChild); E.tekens.className = rij.className; }
-    E.tekens.hidden = lang === 'nl';
+    E.tekens.hidden = lang === 'nl' || !T.tekens.length;
     E.voor.textContent = ''; E.na.textContent = ''; E.over.hidden = true;
     zetKnop('Nakijken', true);
     E.veld.focus();
@@ -804,6 +826,7 @@
     var nieuwB = oud;
     var verdien = null;
     if (S.modus === 'overhoren' && !o.item.synth) {
+      var beloning = beloont(P.taal);   // scheikunde: wel bakjes, geen reizigerstap (klus 1430)
       var dag = vandaag();
       var aanDeBeurt = !d.stand[o.k] || d.stand[o.k].v <= dag;
       var s = N.naUitkomst(d.stand[o.k], r.uitkomst, dag);
@@ -811,7 +834,7 @@
       d.stand[o.k] = s; bewaar();
       nieuwB = s.b;
       if (nieuwB === 5 && oud < 5) S.naarVijf++;
-      if (R) {
+      if (R && beloning) {
         verdien = R.poging(R.ververs(), { k: o.k, dag: dag, aanDeBeurt: aanDeBeurt, eerste: eerstePoging, goed: r.uitkomst === 'goed' });
         R.bewaar();
         if (verdien.stap) S.stappen++;
@@ -862,14 +885,15 @@
     S.getoond = r.goed;
     var v = N.verschil(E.veld.value, r.goed);
     function dd(stukken, klasse) {
-      var el = maak('dd', klasse ? { lang: lang, klasse: klasse } : { lang: lang });
+      var hl = lang === 'sym' ? null : lang;
+      var el = maak('dd', klasse ? { lang: hl, klasse: klasse } : { lang: hl });
       stukken.forEach(function (s) { el.appendChild(s.af ? maak('u', { tekst: s.t }) : document.createTextNode(s.t)); });
       return el;
     }
     var gk2 = goedKnop();
     var dl = maak('dl', { klasse: 'to-vergelijk' + (gk2 ? ' met-luister' : '') }, [
       maak('div', { klasse: 'jij' }, [maak('dt', { tekst: 'Jij' }), dd(v.jij), gk2 ? maak('span', { 'aria-hidden': 'true' }) : null]),
-      maak('div', null, [maak('dt', { tekst: 'Goed' }), dd(v.goed, lang === 'de' ? genusKlasse(o.item, r.goed) : null), gk2])]);
+      maak('div', null, [maak('dt', { tekst: 'Goed' }), lang === 'nl' ? metLatijn(dd(v.goed), o.item) : dd(v.goed, lang === 'de' ? genusKlasse(o.item, r.goed) : null), gk2])]);
     var voor = maak('div', null, [uitkomst, dl]);
     var rj = rijtjeBij(o, S.alle);
     if (rj) voor.appendChild(rijtjeTabel(rj, o));
@@ -926,12 +950,12 @@
     var lang = vraag.length > 24 || antw.length > 24;
     var voor = maak('div', { klasse: 'to-kaartje to-kant-voor' }, [
       it.soort.indexOf('vervoeging') === 0 ? maak('p', { klasse: 'boven', tekst: it.tijd, lang: T.lang }) : null,
-      maak('p', { klasse: (terug ? metGenus : function (k) { return k; })('to-woord' + (lang ? ' to-lang' : ''), it, vraag), tekst: vraag, lang: vLang }),
+      metLatijn(maak('p', { klasse: (terug ? metGenus : function (k) { return k; })('to-woord' + (lang ? ' to-lang' : ''), it, vraag), tekst: vraag, lang: vLang }), terug ? null : it),
       maak('p', { klasse: 'onder', tekst: 'Weet je het? Draai het kaartje om.' })]);
     var g = geslacht(it, P.taal);
     var achter = maak('div', { klasse: 'to-kaartje to-kant-achter', 'aria-hidden': 'true' }, [
-      maak('p', { klasse: terug ? metGenus('boven', it, vraag) : 'boven', tekst: vraag, lang: vLang }),
-      maak('p', { klasse: (terug ? function (k) { return k; } : metGenus)('to-woord' + (lang ? ' to-lang' : ''), it, antw), tekst: antw, lang: aLang }),
+      metLatijn(maak('p', { klasse: terug ? metGenus('boven', it, vraag) : 'boven', tekst: vraag, lang: vLang }), terug ? null : it),
+      metLatijn(maak('p', { klasse: (terug ? function (k) { return k; } : metGenus)('to-woord' + (lang ? ' to-lang' : ''), it, antw), tekst: antw, lang: aLang }), terug ? it : null),
       g && !terug ? maak('p', { klasse: 'onder', tekst: g }) : null]);
     var flip = maak('div', { klasse: 'to-flip', role: 'button', tabindex: '0', 'aria-label': 'Kaartje omdraaien: ' + vraag }, [maak('div', { klasse: 'to-flip-in' }, [voor, achter])]);
     /* Luisterknop (klus 952): rechtsboven aan de kant met Duits of Frans, als buur van .to-flip (die is role=button).
@@ -1014,7 +1038,7 @@
         : s.naarVijf ? getalWoord(s.naarVijf) + (s.naarVijf === 1 ? ' item zit nu in bakje 5. Die ken je.' : ' items zitten nu in bakje 5. Die ken je.')
         : 'Wat goed ging, komt over een paar dagen terug.';
       kinderen.push(maak('p', { klasse: 'lede', tekst: zin }));
-      var verdiend = s.modus === 'overhoren' && R ? eindeVerdiend(s) : null;
+      var verdiend = s.modus === 'overhoren' && R && beloont(P.taal) ? eindeVerdiend(s) : null;
       if (verdiend) verdiend.kaarten.forEach(function (k) { kinderen.push(k); });
       kinderen.push(maak('ul', { klasse: 'to-telling' }, [
         maak('li', null, [rondje('goed'), maak('span', { tekst: 'Goed' }), maak('b', { tekst: String(tel.goed) })]),
@@ -1146,7 +1170,7 @@
   /* ---------------------------------------------------------------- paspoort en reiziger */
   /** Een thema dat al helemaal in bakje 5 zat (ook van vóór het verdienen) krijgt zijn stempel zonder moment. */
   function stilleStempels(themas, taal) {
-    if (!R || !themas.length) return;
+    if (!R || !themas.length || !beloont(taal)) return;
     if (R.kijkStempels(R.lees(), themas, taal, kentItem, vandaag()).length) R.bewaar();
   }
   function stempelAantal(n) { return n === 1 ? '1 stempel' : n + ' stempels'; }

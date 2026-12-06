@@ -1,7 +1,8 @@
 /* Taaloefenen: nakijken en bakjes, zonder DOM. Didactische basis (Dide), hoofdstuk 2 en 3.
    Goed: precies gelijk aan het antwoord of een alternatief, na gelijkmaken (spaties, apostrof, leesteken aan het eind).
    Bijna goed: alleen fout in accent, hoofdletter (alleen Duitse zelfstandige naamwoorden), umlaut of ß, of lidwoord vergeten.
-   Fout: al het andere. Ook in node te laden voor de tests (module.exports). */
+   Fout: al het andere. Symbolen (taal 'sym', scheikunde, klus 1430): alleen precies gelijk is goed, ook de hoofdletters
+   (co en CO zijn fout bij Co); er is geen bijna goed. Ook in node te laden voor de tests (module.exports). */
 (function (wereld) {
   'use strict';
 
@@ -114,6 +115,7 @@
   function vergelijk(invoer, goed, taal, soort) {
     var u = gelijkmaken(invoer), e = gelijkmaken(goed);
     if (!u) return { uitkomst: 'fout', redenen: [] };
+    if (taal === 'sym') return { uitkomst: u === e ? 'goed' : 'fout', redenen: [] };
     var uit = vergelijkKaal(u, e, taal, soort);
     if (uit.uitkomst !== 'fout' || soort !== 'woord') return uit;
     // Lidwoord vergeten: het antwoord heeft er een, de leerling niet, en de rest klopt (bijna).

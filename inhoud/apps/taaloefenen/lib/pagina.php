@@ -11,7 +11,12 @@ if (!defined('TAALOEFENEN')) {
 
 const TO_SITE = 'https://ai-leerlab.nl';
 const TO_TITEL = 'Franse en Duitse woordjes oefenen en overhoren · AI-leerlab';
-const TO_OMSCHRIJVING = 'Oefen Franse en Duitse woordjes, zinnen en werkwoorden. Je typt het antwoord, de app kijkt na en laat terugkomen wat je nog lastig vindt. Gratis.';
+const TO_OMSCHRIJVING = TO_SCHEIKUNDE   // klus 1430: met scheikunde aan noemt de description het ook
+    ? 'Oefen Franse en Duitse woordjes, zinnen en werkwoorden en de elementsymbolen van scheikunde. Je typt het antwoord, de app kijkt na en laat terugkomen wat je nog lastig vindt. Gratis.'
+    : 'Oefen Franse en Duitse woordjes, zinnen en werkwoorden. Je typt het antwoord, de app kijkt na en laat terugkomen wat je nog lastig vindt. Gratis.';
+const TO_DEELBEELD_ALT = TO_SCHEIKUNDE
+    ? 'Frans, Duits en scheikunde oefenen: een kaartje met de keuken en la cuisine'
+    : 'Frans en Duits oefenen: een kaartje met de keuken en la cuisine';
 const TO_DEELBEELD = TO_SITE . '/assets/img/deel/taaloefenen.png';
 
 /* Titels van de grammaticapagina's (klus 952, gekozen door Frits). Hier aanpassen, nergens anders.
@@ -61,6 +66,7 @@ function to_kop(array $p): void
     if (TO_CHALLENGE && to_testdatum_aan()) {
         $p['data']['testdatum'] = '1';   // klus 1343: alleen op een testserver, zie to_testdatum_aan()
     }
+    $p['data']['vakken'] = implode(' ', array_keys(to_vakken()));   // klus 1430: welke knoppen de JS mag kennen
     foreach (($p['data'] ?? []) as $k => $v) {
         $data .= ' data-' . $k . '="' . to_esc($v) . '"';
     }
@@ -88,7 +94,7 @@ function to_kop(array $p): void
   <meta property="og:image" content="<?= TO_DEELBEELD ?>">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Frans en Duits oefenen: een kaartje met de keuken en la cuisine">
+  <meta property="og:image:alt" content="<?= to_esc(TO_DEELBEELD_ALT) ?>">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<?= to_esc($p['ogtitel'] ?? $p['titel']) ?>">
   <meta name="twitter:description" content="<?= $o ?>">

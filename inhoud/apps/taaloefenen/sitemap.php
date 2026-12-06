@@ -11,7 +11,8 @@ if (TO_INDEXEREN) {
     try {
         $adres = 'https://ai-leerlab.nl';
         $regels[] = [$adres . '/apps/taaloefenen/', null];
-        foreach (to_openbare_themas() as $t) {
+        to_sk_zaai();
+        foreach (to_openbare_vakthemas() as $t) {   // een uitgezet vak (scheikunde) staat er niet in
             $regels[] = [$adres . to_pad($t), (int)$t['bijgewerkt']];
         }
         foreach (array_keys(TO_TALEN) as $taal) {

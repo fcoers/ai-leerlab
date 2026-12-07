@@ -1317,7 +1317,7 @@ def auteursregel(item):
             f'<span class="door-rol">{esc(a.get("functie", ""))}</span></span></p>')
 
 
-def auteursblok(item, wit=False, a=None):
+def auteursblok(item, wit=False, a=None, al_in_tekst=""):
     """Onder een artikel: Geschreven door, naam, twee tot drie regels en links (DESIGN.md, Auteursblok).
     Op de Over-pagina wit met een rand, met de auteur als a."""
     a = a or (auteur_van(item) if item is not None else AUTEURS[AUTEUR_STANDAARD])
@@ -1329,7 +1329,7 @@ def auteursblok(item, wit=False, a=None):
       <div>
         <span class="ab-lab">{"Auteur" if wit else "Geschreven door"}</span>
         <p class="ab-naam"><a href="{auteur_url(a)}">{esc(a["naam"])}</a></p>
-        <p>{esc(a.get("kort", ""))}</p>
+        <p>{esc(a.get("functie", "") if a.get("kort", "") and a.get("kort", "") in al_in_tekst else a.get("kort", ""))}</p>
         <p class="ab-links">{" ".join(links)}</p>
       </div>
     </aside>"""
@@ -3034,7 +3034,9 @@ def bouw_losse_paginas(items):
         # de figuur in de kop vervallen; het portret staat in de auteurskaart.
         auteurs = ""
         if portret:
-            kaarten = "".join(auteursblok(None, wit=True, a=a) for a in AUTEURS.values())
+            # Staat de korte tekst van een auteur al letterlijk in de pagina (Over: "Van Frits"), dan toont de
+            # kaart de functie, zodat dezelfde tekst niet twee keer op de pagina staat (klus 1473).
+            kaarten = "".join(auteursblok(None, wit=True, a=a, al_in_tekst=tekst) for a in AUTEURS.values())
             kop_wie = "Wie er schrijven" if len(AUTEURS) > 1 else "Wie er schrijft"
             auteurs = f'<section class="wie" aria-labelledby="wie-titel"><h2 id="wie-titel">{kop_wie}</h2><div class="auteurs">{kaarten}</div></section>'
         inhoud = f"""{paginakop(titel, meta.get("lede", ""))}

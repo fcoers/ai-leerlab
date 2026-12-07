@@ -1244,3 +1244,6 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 .lijst[data-auteurfilter] > .filters { padding: 16px clamp(10px, 3.4vw, 48px) 0; }
 .fp { cursor: pointer; }
 .rooster > [hidden] { display: none; }
+
+/* Zonder JavaScript blijft de filterrij weg (hidden wint van display:grid). */
+.filters[hidden] { display: none; }

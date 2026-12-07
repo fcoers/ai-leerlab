@@ -26,11 +26,11 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#18201C" media="(prefers-color-scheme: dark)">
-  <link rel="preload" href="/assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v={{versie}}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fris.css?v={{versie}}">
   <script>document.documentElement.className = 'js';</script>
   {{schema}}{{statistieken}}
 </head>
@@ -38,15 +38,12 @@
   <a class="skiplink" href="#inhoud">Naar de inhoud</a>
 
   <header class="kop">
-    <div class="wrap">
-      <a class="merk" href="/" aria-label="AI-leerlab, naar de beginpagina">
-        <picture class="per-stand"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/logo-op-donker.svg"><img class="logo" src="/assets/img/logo.svg" width="211" height="52" alt=""></picture>
-      </a>
-      <nav class="nav" aria-label="Hoofdmenu">
-        <a href="/leren/"{{menu_leren}}>Leren</a>{{menu_tools}}{{menu_apps}}{{menu_series}}
-        <a href="/over/"{{menu_over}}>Over</a>
-      </nav>
-    </div>
+    <a class="merk" href="/" aria-label="ai-leerlab, naar de beginpagina">{{beeldmerk}}<span aria-hidden="true">ai-leerlab</span></a>
+    <button class="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdmenu" hidden>Menu</button>
+    <nav class="nav" id="hoofdmenu" aria-label="Hoofdmenu">
+      <a href="/leren/"{{menu_leren}}>Leren</a>{{menu_apps}}{{menu_tools}}
+      <a href="/over/"{{menu_over}}>Over</a>
+    </nav>
   </header>
 
   <main id="inhoud" tabindex="-1">
@@ -54,22 +51,19 @@
   </main>
 
   <footer class="voet">
-    <div class="wrap">
-      <div>
-        <a class="merk" href="/" aria-label="AI-leerlab, naar de beginpagina">
-          <img class="logo" src="/assets/img/logo-op-donker.svg" width="211" height="52" alt="">
-        </a>
-        <p>Een persoonlijke site van Frits Coers, docent bij Windesheim. Geen uitgave van Windesheim.</p>
-        <p>Met je toestemming telt Google Analytics hoeveel bezoekers er komen. Zonder toestemming geen cookies. © {{jaar}} Frits Coers.</p>
-      </div>
-      <nav aria-label="Onderaan">
-        <a href="/leren/">Leren</a>{{voet_tools}}{{voet_apps}}{{voet_series}}
-        <a href="/over/">Over</a>
-        <a href="/over/#colofon">Privacy en colofon</a>{{voet_cookies}}
-        <a href="/feed.xml" type="application/rss+xml">RSS-feed</a>{{voet_profielen}}
-      </nav>
+    <div class="voet-tekst">
+      <p><b>ai-leerlab</b>, door {{voet_auteurs}}</p>
+      <p>Een persoonlijke site van Frits Coers, docent bij Windesheim. Geen uitgave van Windesheim.</p>
+      <p>Met je toestemming telt Google Analytics hoeveel bezoekers er komen. Zonder toestemming geen cookies. © {{jaar}} Frits Coers.</p>
     </div>
+    <nav aria-label="Onderaan">
+      <a href="/leren/">Leren</a>{{voet_apps}}{{voet_tools}}{{voet_series}}
+      <a href="/over/">Over</a>
+      <a href="/over/#colofon">Privacy en colofon</a>{{voet_cookies}}
+      <a href="/feed.xml" type="application/rss+xml">RSS-feed</a>{{voet_profielen}}
+    </nav>
   </footer>
+  <script src="/assets/menu.js?v={{versie}}" defer></script>
   {{extra_voet}}
 </body>
 </html>

@@ -1078,19 +1078,31 @@ def titel_html(item):
     return esc(item.titel)
 
 
-def kaart(item, nieuw=False, tag="li", kop=3, uitleg=True):
-    """Een kaart: de cover bovenaan (klus 559), labelregel met de datum als pill rechts, titel, uitleg, en onderaan
-    de serienaam of voor wie met de leestijd, met rechts het Nieuw-icoon (Frits, 01-10-2026). Op de plank is de
-    kaart een article in een li. uitleg=False: zonder de twee regels uitleg (plank en Verder in het lab, Bram)."""
-    voet, klasse = voet_van(item, nieuw)
-    cover = cover_html(item, "kaart")
-    tekst = f'\n  <p class="uitleg">{esc(item.kaarttekst)}</p>' if uitleg else ""
-    return f"""<{tag} class="kaart{' met-cover' if cover else ''}{klasse}">
-  {cover}
-  <p class="label"><span class="soort">{kaart_label(item)}</span>{datum_pill(item)}</p>
-  <h{kop}><a href="{item.url}">{titel_html(item)}</a></h{kop}>{tekst}
-  {voet}
-</{tag}>"""
+def tegel_etiket(item):
+    """Het etiket op een tegel: één woord of twee, de categorie of de soort (DESIGN.md, Etiket)."""
+    if item.is_stap:
+        return f"Cursus · stap {item.deel}"
+    if item.is_deel:
+        return f"Serie · deel {item.deel}"
+    return item.kaartlabel
+
+
+def kaart(item, nieuw=False, tag="li", kop=3, uitleg=True, breed=False, auteur=True, attr=""):
+    """Een tegel (Fris licht, klus 1473). Met eigen beeld: wit met dunne rand, het beeld binnen 12px. Zonder:
+    lichtgroen met de figuur op de onderrand. Daaronder etiket, titel en datum met auteur. De hele tegel is één
+    link; de titel is geen kop (DESIGN.md, Vindbaarheid). breed: twee kolommen in het mozaïek van de beginpagina,
+    dan staat ook de korte tekst erbij. auteur=False op de auteurspagina."""
+    c = item.cover
+    foto = bool(c and c.soort in ("vol", "plaat"))
+    if foto:
+        beeld = cover_html(item, "kaart").replace('class="cover ', 'class="tg-beeld cover ', 1)
+    else:
+        naam = item.avatar or (item.categorie_info or {}).get("avatar", "")
+        beeld = f'<div class="tg-beeld tg-fig">{avatar_img(naam, "") if naam else ""}</div>'
+    kort = f'<span class="tg-kort">{esc(item.kaarttekst)}</span>' if (breed and uitleg and item.kaarttekst) else ""
+    wie = f" · {esc(auteur_van(item)['naam'])}" if auteur else ""
+    klasse = f"tg {'tg-w' if foto else 'tg-m'}{' breed' if breed else ''}"
+    return f"""<{tag} class="{klasse}"{attr}><a class="tg-a" href="{item.url}">{beeld}<div class="tg-tekst"><span class="etiket">{esc(tegel_etiket(item))}</span><span class="tg-titel"><span>{titel_html(item)}</span></span>{kort}<span class="tg-meta"><time datetime="{item.datum.isoformat()}">{datum_nl(item.datum)}</time>{wie}</span></div></a></{tag}>"""
 
 
 def raster(items, nieuw=False, kop="", niveau=3):
@@ -1099,7 +1111,7 @@ def raster(items, nieuw=False, kop="", niveau=3):
     van de kaarttitels: 2 op een lijstpagina die direct onder de h1 begint, anders slaat de pagina een niveau
     over (axe-core, expertscan 11-10-2026)."""
     attr = f' aria-labelledby="{kop}"' if kop else ""
-    return f'<ul class="raster"{attr}>\n' + "\n".join(kaart(x, nieuw and is_nieuw(x), kop=niveau) for x in items) + "\n</ul>"
+    return f'<ul class="rooster"{attr}>\n' + "\n".join(kaart(x, nieuw and is_nieuw(x), kop=niveau) for x in items) + "\n</ul>"
 
 
 def figuur(naam):
@@ -1120,12 +1132,13 @@ def avatar_schaal(naam, h):
 
 
 def avatar_donker(naam, voor_bel=False):
-    """Het figuur met lichte lijnen voor de donkere stand (Anouk, 08-10-2026): zelfde naam en maat in
+    """Fris licht (klus 1473): de site is alleen licht, er is geen donkere versie meer. Blijft als lege functie,
+    zodat oude aanroepen niets doen.
+    Was: Het figuur met lichte lijnen voor de donkere stand (Anouk, 08-10-2026): zelfde naam en maat in
     statisch/assets/img/avatars/donker/. Een figuur dat voor een bel in mos staat (kop van de beginpagina,
     categoriekaarten) houdt in donker zijn inktlijnen, want lichte lijnen op mos hebben weinig contrast (Frits,
     08-10-2026). Omzetten kan met één vlag in site.json: "donker_lichte_lijnen_voor_bel": true."""
-    if not naam or (voor_bel and not SITE.get("donker_lichte_lijnen_voor_bel", False)):
-        return None
+    return None
     p = os.path.join(STATISCH, "assets", "img", "avatars", "donker", f"{naam}.webp")
     if not os.path.exists(p):
         let_op(f"avatar '{naam}' heeft geen versie voor donker in statisch/assets/img/avatars/donker/")
@@ -1257,9 +1270,89 @@ def transparantie_html(item):
 
 
 # ---------------------------------------------------------------- schema.org
+# ---------------------------------------------------------------- auteurs (Fris licht, klus 1473)
+# De auteurs staan in site.json onder "auteurs"; de eerste is de standaard. Een artikel kiest een andere met
+# 'auteur: <slug>' in het kopje. Een tweede auteur komt er pas bij als zijn gegevens compleet zijn: niets live
+# met een plekhouder (Frits, 07-12-2026).
+AUTEURS = {a["slug"]: a for a in SITE.get("auteurs", [])} or {
+    "frits-coers": {"slug": "frits-coers", "naam": SITE["auteur"], "functie": SITE["functie"],
+                    "portret": "/assets/img/frits-portret.webp", "kort": SITE.get("over_kort", "")}}
+AUTEUR_STANDAARD = next(iter(AUTEURS))
+
+
+def auteur_van(item):
+    """De auteur van een item uit 'auteur:' in het kopje, anders de eerste uit site.json."""
+    slug = (item.meta.get("auteur", "") or "").strip() if hasattr(item, "meta") else ""
+    if slug and slug not in AUTEURS:
+        let_op(f"{os.path.basename(item.pad)}: onbekende auteur '{slug}' (kies uit {', '.join(AUTEURS)}); het wordt {AUTEUR_STANDAARD}")
+        slug = ""
+    return AUTEURS[slug or AUTEUR_STANDAARD]
+
+
+def auteur_url(a):
+    return f"/auteurs/{a['slug']}/"
+
+
+def auteur_id(a):
+    """Het @id van een auteur in schema.org. Frits houdt zijn oude id, zodat bestaande verwijzingen kloppen."""
+    return f"{ADRES}/#frits" if a["slug"] == "frits-coers" else f"{ADRES}{auteur_url(a)}#persoon"
+
+
+def initialen(naam):
+    delen = [d for d in naam.split() if d[:1].isupper()]
+    return (delen[0][0] + delen[-1][0]) if len(delen) > 1 else naam[:2].upper()
+
+
+def portret_html(a, klasse="portret"):
+    """Portret als cirkel; zonder foto de initialen in een limoen cirkel (DESIGN.md, Auteursregel)."""
+    if a.get("portret"):
+        return f'<img class="{klasse}" src="{esc(a["portret"])}" width="96" height="96" alt="" loading="lazy">'
+    return f'<span class="{klasse} init" aria-hidden="true">{esc(initialen(a["naam"]))}</span>'
+
+
+def auteursregel(item):
+    """In het kopvlak: portret van 48px, de naam als link naar de auteurspagina, daaronder de functie."""
+    a = auteur_van(item)
+    return (f'<p class="door">{portret_html(a)}<span><a class="naam" href="{auteur_url(a)}">{esc(a["naam"])}</a>'
+            f'<span class="door-rol">{esc(a.get("functie", ""))}</span></span></p>')
+
+
+def auteursblok(item, wit=False, a=None):
+    """Onder een artikel: Geschreven door, naam, twee tot drie regels en links (DESIGN.md, Auteursblok).
+    Op de Over-pagina wit met een rand, met de auteur als a."""
+    a = a or (auteur_van(item) if item is not None else AUTEURS[AUTEUR_STANDAARD])
+    links = [f'<a class="stil" href="{auteur_url(a)}">Alle artikelen van {esc(a["naam"].split()[0])}</a>']
+    if a.get("linkedin"):
+        links.append(f'<a class="stil" href="{esc(a["linkedin"])}" rel="noopener">LinkedIn</a>')
+    return f"""<aside class="ablok{' wit' if wit else ''}" aria-label="Over de auteur">
+      {portret_html(a, "portret groot")}
+      <div>
+        <span class="ab-lab">{"Auteur" if wit else "Geschreven door"}</span>
+        <p class="ab-naam"><a href="{auteur_url(a)}">{esc(a["naam"])}</a></p>
+        <p>{esc(a.get("kort", ""))}</p>
+        <p class="ab-links">{" ".join(links)}</p>
+      </div>
+    </aside>"""
+
+
+def beeldmerk(klasse="bm"):
+    """De kolf en de reageerbuis met twee belletjes (A en i). Lijnen in currentColor, vloeistof limoen."""
+    s = 'stroke="currentColor"'
+    f = 'fill="#9FE870"'
+    return (f'<svg class="{klasse}" viewBox="5 8 54 47" aria-hidden="true" focusable="false"><g transform="translate(2.5 0)">'
+            f'<polygon points="11.27,37 28.73,37 32.61,50.5 7.39,50.5" {f}/>'
+            f'<path d="M17 14 V17 L7.39 50.5 H32.61 L23 17 V14" fill="none" {s} stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M13.5 14 H26.5" {s} stroke-width="4.5" stroke-linecap="round"/>'
+            f'<path d="M11.27 37 H28.73" {s} stroke-width="4.5"/>'
+            f'<path d="M40.5 40 H49.5 V46 A4.5 4.5 0 0 1 40.5 46 Z" {f}/>'
+            f'<path d="M40.5 32 V46 A4.5 4.5 0 0 0 49.5 46 V32" fill="none" {s} stroke-width="4.5" stroke-linejoin="round"/>'
+            f'<path d="M38.5 32 H51.5" {s} stroke-width="4.5" stroke-linecap="round"/>'
+            f'<circle cx="45" cy="22.5" r="4.6" fill="currentColor"/><circle cx="50" cy="12.5" r="2.4" fill="currentColor"/></g></svg>')
+
+
 PERSOON = {
     "@type": "Person", "@id": f"{ADRES}/#frits", "name": SITE["auteur"],
-    "url": f"{ADRES}/over/", "jobTitle": SITE["functie"],
+    "url": f"{ADRES}/auteurs/frits-coers/", "jobTitle": SITE["functie"],
 }
 if SITE.get("sameAs"):
     PERSOON["sameAs"] = SITE["sameAs"]
@@ -1268,6 +1361,24 @@ if SITE.get("werkgever"):
                            "url": SITE["werkgever"]["url"]}
 WEBSITE = {"@type": "WebSite", "@id": f"{ADRES}/#site", "name": SITE["naam"], "url": f"{ADRES}/",
            "inLanguage": "nl", "publisher": {"@id": f"{ADRES}/#frits"}}
+
+
+def persoon_schema(a):
+    """Person voor schema.org; Frits is PERSOON, een andere auteur krijgt een eigen knoop."""
+    if a["slug"] == "frits-coers":
+        return PERSOON
+    p = {"@type": "Person", "@id": auteur_id(a), "name": a["naam"], "url": ADRES + auteur_url(a)}
+    if a.get("functie"):
+        p["jobTitle"] = a["functie"]
+    if a.get("linkedin"):
+        p["sameAs"] = [a["linkedin"]]
+    return p
+
+
+def persoon_schemas(item):
+    """PERSOON (uitgever) en, als die iemand anders is, de auteur van dit item."""
+    a = auteur_van(item)
+    return [PERSOON] if a["slug"] == "frits-coers" else [PERSOON, persoon_schema(a)]
 
 
 def kruimelpad(*stappen):
@@ -1302,8 +1413,8 @@ def voet_profielen():
     for domein, naam, label in PROFIELEN:
         url = next((u for u in SITE.get("sameAs", []) if domein in u), "")
         if url:
-            links.append(f'<a class="profiel" href="{esc(url)}" aria-label="{label}">{icoon(naam)}</a>')
-    return ("\n        " + "".join(links)) if links else ""
+            links.append(f'<a href="{esc(url)}" rel="noopener">{"LinkedIn" if naam == "linkedin" else "Instagram"}</a>')
+    return ("\n      " + "\n      ".join(links)) if links else ""
 
 
 def pagina(pad, *, titel, beschrijving, inhoud, url, menu="", ogtype="website", deel="/assets/img/deel/ai-leerlab.png",
@@ -1344,6 +1455,8 @@ def pagina(pad, *, titel, beschrijving, inhoud, url, menu="", ogtype="website", 
         "voet_apps": voet_apps,
         "voet_series": voet_series,
         "voet_profielen": voet_profielen(),
+        "beeldmerk": beeldmerk(),
+        "voet_auteurs": " en ".join(f'<a href="{auteur_url(a)}">{esc(a["naam"])}</a>' for a in AUTEURS.values()),
         "menu_over": ' aria-current="page"' if menu == "over" else "",
         "jaar": str(datetime.date.today().year),
         "versie": VERSIE,
@@ -1416,45 +1529,46 @@ def kop_label(item):
     return f'<p class="label">{soort_label(item)}</p>'
 
 
+def terug_html(item):
+    """Eén link terug in plaats van het kruimelpad (DESIGN.md, Layout). Het kruimelpad blijft in de gegevens."""
+    stappen = item_stappen(item)
+    naam, url = (stappen[-1][0], stappen[-1][1]) if stappen else ("Leren", "/leren/")
+    return f'<a class="terug" href="{url}"><span aria-hidden="true">←</span> {esc(naam)}</a>'
+
+
+def kop_beeld(item):
+    """Het eigen beeld van een artikel (cover in het kopje) staat als eerste beeld in de leeskolom, direct onder
+    het kopvlak; in het kopvlak zelf blijft de figuur (DESIGN.md, Figuren). Laadt meteen."""
+    if not kop_cover(item):
+        return ""
+    return f'<figure class="kop-beeld">{cover_html(item, "kop", lui=False)}{kop_onderschrift(item)}</figure>'
+
+
 def item_kop(item, lede_html="", feiten_extra=()):
-    feiten = []
-    if item.voor:
-        feiten.append(f'<li>{icoon("voor")}{esc(voor_tekst(item.voor))}</li>')
-    for icon, tekst in feiten_extra:
-        feiten.append(f"<li>{icoon(icon)}{esc(tekst)}</li>")
+    """Het kopvlak (Fris licht, klus 1473): lichtgroen, hoek 32px. Links terug, etiket met datum, titel,
+    inleiding en de auteursregel. Rechts de figuur van het teamlid dat meewerkte."""
     datumtekst = (f"Bijgewerkt {datum_nl(item.bijgewerkt)}" if item.bijgewerkt != item.datum
                   else datum_nl(item.datum))
-    feiten.append(f'<li>{icoon("klok")}<time datetime="{item.bijgewerkt.isoformat()}">{datumtekst}</time></li>')
-    if kop_cover(item):
-        # Met een cover vervalt de avatar: één beeld per kop (Bram, klus 559). Volgorde: kruimelpad, label, titel,
-        # lede, feiten, dan de cover, zodat titel en lede eerst gelezen worden. Geen lazy loading op dit beeld.
-        return f"""<section class="item-kop met-cover" aria-labelledby="titel">
-  <div class="wrap">
-    <div class="tekst">
-      {kruimel_html(*item_stappen(item))}
-      {kop_label(item)}
+    extra = "".join(f'<span class="sep" aria-hidden="true">·</span><span>{esc(tekst)}</span>' for _, tekst in feiten_extra if tekst)
+    if item.is_stap and not item.concept:
+        boven = kop_label(item)
+        meta = f'<p class="meta"><time datetime="{item.bijgewerkt.isoformat()}">{datumtekst}</time>{extra}</p>'
+    else:
+        boven = ""
+        meta = (f'<p class="meta"><span class="etiket">{esc(tegel_etiket(item))}</span>'
+                f'<time datetime="{item.bijgewerkt.isoformat()}">{datumtekst}</time>{extra}</p>')
+    a = avatar_img(item.avatar, "kop-fig")
+    return f"""<section class="kopvlak{' met-fig' if a else ''}" aria-labelledby="titel">
+    <div class="kv-tekst">
+      {terug_html(item)}
+      {boven}
+      {meta}
       <h1 id="titel">{esc(item.titel)}</h1>
       {lede_html}
-      <ul class="feiten">{"".join(feiten)}</ul>
+      {auteursregel(item)}
       {serie_plek_html(item)}
     </div>
-    <div class="kop-cover">{cover_html(item, "kop", lui=False)}{kop_onderschrift(item)}</div>
-  </div>
-</section>"""
-    a = avatar_img(item.avatar, "")
-    klasse = "item-kop met-avatar labpapier" if a else "item-kop labpapier"
-    return f"""<section class="{klasse}" aria-labelledby="titel">
-  <div class="wrap">
-    <div class="tekst">
-      {kruimel_html(*item_stappen(item))}
-      {kop_label(item)}
-      <h1 id="titel">{esc(item.titel)}</h1>
-      {lede_html}
-      <ul class="feiten">{"".join(feiten)}</ul>
-      {serie_plek_html(item)}
-    </div>
-    <div class="kop-avatar">{a}</div>
-  </div>
+    {a}
 </section>"""
 
 
@@ -1949,10 +2063,10 @@ def verder(item, alle):
     kaarten = "\n".join(kaart(x, uitleg=False) for x in anderen)
     return f"""<section class="verder sectie" aria-labelledby="verder-titel">
   <div class="sectie-kop">
-    <h2 id="verder-titel">Verder in het lab</h2>
+    <h2 id="verder-titel">Lees verder</h2>
     {alles}
   </div>
-  <ul class="raster">
+  <ul class="rooster">
 {kaarten}
   </ul>
 </section>"""
@@ -1992,11 +2106,13 @@ def bouw_artikel(item, alle):
 <div class="wrap">
   <article class="artikel">
     {stapkop}
+    {kop_beeld(item)}
     {lijf}
     {onderwerpen_html(item)}
     {delen_html(item)}
-    {serie_nav_html(item)}
+    {auteursblok(item)}
     {transparantie_html(item)}
+    {serie_nav_html(item)}
   </article>
   {verder(item, alle)}
 </div>{cursus_gegevens(STAAT["series"][item.serie]) if stapkop else ""}"""
@@ -2004,10 +2120,10 @@ def bouw_artikel(item, alle):
     schema = jsonld(
         {"@type": ["Article", "LearningResource"] if stapkop else "Article", "headline": item.titel, "description": item.beschrijving,
          "inLanguage": "nl", "datePublished": item.datum.isoformat(), "dateModified": item.bijgewerkt.isoformat(),
-         "author": {"@id": f"{ADRES}/#frits"}, "publisher": {"@id": f"{ADRES}/#frits"},
+         "author": {"@id": auteur_id(auteur_van(item))}, "publisher": {"@id": f"{ADRES}/#frits"},
          "image": schema_beeld(item), "mainEntityOfPage": ADRES + item.url,
          **schema_extra(item)},
-        PERSOON, WEBSITE,
+        *persoon_schemas(item), WEBSITE,
         item_kruimelpad_schema(item))
     pagina(item.url, titel=item.seotitel, beschrijving=item.beschrijving, inhoud=inhoud, url=item.url,
            menu="series" if item.is_deel else "leren", ogtype="article", deel=deelbeeld(item.slug), schema=schema,
@@ -2064,7 +2180,7 @@ def bouw_html_item(item, alle):
              "learningResourceType": item.soortlabel, "url": ADRES + item.url,
              "datePublished": item.datum.isoformat(), "dateModified": item.bijgewerkt.isoformat(),
              "image": schema_beeld(item),
-             "author": {"@id": f"{ADRES}/#frits"},
+             "author": {"@id": auteur_id(auteur_van(item))},
              "audience": [{"@type": "EducationalAudience",
                            "educationalRole": "student" if v.startswith("student") else "teacher"} for v in item.voor]}
     extra = schema_extra(item)
@@ -2077,7 +2193,7 @@ def bouw_html_item(item, alle):
     hulp = [h.strip() for h in item.meta.get("hulpmiddelen", "").split("|") if h.strip()]
     if stappen and hulp:
         hoofd["tool"] = [{"@type": "HowToTool", "name": h} for h in hulp]
-    schema = jsonld(hoofd, PERSOON, WEBSITE, item_kruimelpad_schema(item))
+    schema = jsonld(hoofd, *persoon_schemas(item), WEBSITE, item_kruimelpad_schema(item))
     script = item.meta.get("script", "")
     pagina(item.url, titel=item.seotitel, beschrijving=item.beschrijving, inhoud=inhoud, url=item.url,
            menu="tools" if item.map == "tools" else "leren", deel=deelbeeld(item.slug), schema=schema,
@@ -2308,35 +2424,54 @@ def filter_attr(item):
 
 
 def uitgelicht_html(uit, attr=""):
-    """Het grote item bovenaan de beginpagina, Leren en een categoriepagina. Met een cover: beeld links, tekst
-    rechts, op een wit vlak (Bram, klus 559). Zonder beeld de oude vorm met het figuur op munt."""
-    if uit.is_deel:
-        s = STAAT["series"][uit.serie]
-        voet, klasse = voet_html(uit, s.titel, s.kaartnaam, vet=True, nieuw=is_nieuw(uit), tijd=uit.leestijd)
-    else:
-        voet, klasse = voet_html(uit, voor_tekst(uit.voor), voor_kort(uit.voor), nieuw=is_nieuw(uit), tijd=uit.leestijd)
-    tekst = f"""<div class="tekst">
-    <p class="label"><span class="soort">{kaart_label(uit)}</span>{datum_pill(uit)}</p>
-    <h2><a href="{uit.url}">{titel_html(uit)}</a></h2>
+    """Het uitgelichte item op de beginpagina (Fris licht, klus 1473): een lichtgroen vlak met links het etiket
+    Nieuw (alleen in de eerste week), soort, datum en auteur, de titel, de korte tekst en één primaire knop. Rechts
+    het eigen beeld, of zonder beeld de figuur op de onderrand. Niet lui laden: het staat bovenaan in beeld."""
+    c = uit.cover
+    foto = bool(c and c.soort in ("vol", "plaat"))
+    nieuw = '<span class="etiket">Nieuw</span>' if is_nieuw(uit) else ""
+    soort = SOORTEN.get(uit.soort, ("", "", ""))[0] or uit.kaartlabel
+    meta = (f'<p class="meta">{nieuw}<span>{esc(soort)}</span><span class="sep" aria-hidden="true">·</span>'
+            f'<time datetime="{uit.datum.isoformat()}">{datum_nl(uit.datum)}</time><span class="sep" aria-hidden="true">·</span>'
+            f'<span>{esc(auteur_van(uit)["naam"])}</span></p>')
+    actie = SOORTEN.get(uit.soort, ("", "", "Lees verder"))[2]
+    tekst = f"""<div class="uit-tekst">
+    {meta}
+    <h2 id="uitgelicht-titel">{titel_html(uit)}</h2>
     <p>{esc(uit.kaarttekst)}</p>
-    {voet}"""
-    # Het uitgelichte item staat bovenaan in beeld: niet lui laden (Kurt, klus 559).
-    cover = cover_html(uit, "uitgelicht", lui=False)
-    if cover:
-        return f"""<article class="uitgelicht met-cover{klasse}"{attr}>
-  {cover}
-  {tekst}
-  </div>
-</article>"""
-    return f"""<article class="uitgelicht{klasse}"{attr}>
-  {tekst}
-    <div class="knoppen"><a class="knop knop-primair" href="{uit.url}" tabindex="-1" aria-hidden="true">{esc(SOORTEN.get(uit.soort, ('', '', 'Bekijk'))[2])}{icoon("pijl")}</a></div>
-  </div>
-  <div class="uitgelicht-avatar">{avatar_img(uit.avatar, "")}</div>
-</article>"""
+    <a class="knop knop-primair" href="{uit.url}" aria-describedby="uitgelicht-titel">{esc(actie)}</a>
+  </div>"""
+    if foto:
+        beeld = cover_html(uit, "uitgelicht", lui=False)
+        return f'<section class="uit" aria-labelledby="uitgelicht-titel"{attr}>\n  {tekst}\n  {beeld}\n</section>'
+    fig = avatar_img(uit.avatar, "uit-fig")
+    return f'<section class="uit los" aria-labelledby="uitgelicht-titel"{attr}>\n  {tekst}\n  {fig}\n</section>'
+
+
+def mozaiek(items):
+    """Tegels in het mozaïek van de beginpagina: een tegel met eigen beeld twee kolommen, een met figuur één.
+    Elke rij is drie kolommen vol: breed + smal of drie smal, in de volgorde van de datum. Past een brede tegel
+    niet meer in de rij, dan wordt hij smal. Een laatste rij die niet vol is, valt weg (de rest staat op Leren),
+    zodat er nooit een gat in het mozaïek staat."""
+    rijen, rij, vrij = [], [], 3
+    for x in items:
+        foto = bool(x.cover and x.cover.soort in ("vol", "plaat"))
+        breed = foto and vrij >= 2
+        rij.append((x, breed))
+        vrij -= 2 if breed else 1
+        if vrij == 0:
+            rijen.append(rij)
+            rij, vrij = [], 3
+    if rij and not rijen:
+        rijen.append(rij)
+    regels = [kaart(x, breed=b) for r in rijen for x, b in r]
+    return '<ul class="rooster mozaiek" aria-labelledby="nieuwste">\n' + "\n".join(regels) + "\n</ul>"
 
 
 def bouw_home(items):
+    """De beginpagina (Fris licht, klus 1473): kop met markeerstift, het uitgelichte item, de nieuwste artikelen
+    als mozaïek en de lopende cursussen. De plank, de categorieblokken en de serieblokken van de vorige stijl
+    vervallen (DESIGN.md, Layout)."""
     live = [x for x in items if not x.concept]
     live.sort(key=lambda x: x.datum, reverse=True)
     gemarkeerd = [x for x in live if x.uitgelicht]
@@ -2345,130 +2480,61 @@ def bouw_home(items):
                + f"); de beginpagina neemt de nieuwste: {os.path.basename(gemarkeerd[0].pad)}")
     uit = gemarkeerd[0] if gemarkeerd else (live[0] if live else None)
     h = SITE["home"]
-    uitgelicht = uitgelicht_html(uit) if uit else ""
-    # Drie lagen onder het uitgelichte item, elk met één vraag (Bram, 08-10-2026): wat is er bijgekomen (de plank
-    # Nieuw), wat lees ik op volgorde (de lopende series), wat is er per vak (de categorieblokken). Elke laag opent
-    # met dezelfde dikke lijn in inkt.
-    # Categorieblokken in de vaste volgorde van site.json (Frits, 02-10-2026). Een categorie zonder artikelen, of
-    # met alleen het uitgelichte item, krijgt geen blok.
-    # Elk item staat hooguit één keer op de pagina (expertscan 11-10-2026, klus 316: 17 kaarten voor 10 items).
-    # Een seriedeel staat in zijn serieblok, want die lijn moet compleet blijven; daarom niet op de plank Nieuw.
-    # Uitzondering (Frits, klus 820): een los artikel of tool staat altijd op de plank Nieuw, ook als het elders
-    # groot staat, zodat de plank alles laat zien wat er nieuw is. Delen van een serie of cursus niet.
-    # De plank van een categorie laat weg wat al op de plank Nieuw staat.
-    # Lopende series, hooguit drie, de serie met het nieuwste deel bovenaan. Een afgeronde serie staat op Series.
+    alle_leren = leren_items(items)
+    nieuwste = [x for x in alle_leren if x is not uit][:NIEUW_MAX]
     lopend = sorted((s for s in STAAT["series"].values() if s.lopend), key=lambda s: s.nieuwste.datum, reverse=True)
-    series = lopend[:SERIES_HOME_MAX]
-    in_serieblok = {id(d) for s in series for d in s.delen}
-    keuzes = []
-    for slug in CATEGORIEEN:
-        if slug not in STAAT["categorieen"]:
-            continue
-        groot, totaal, rest = categorie_keuze(slug, live, uit, in_serieblok)
-        if groot:
-            keuzes.append((slug, groot, totaal, rest))
-    # De plank: het nieuwste eerst. Losse artikelen en tools altijd (klus 820); een seriedeel alleen als het niet
-    # al groot op de pagina staat (het uitgelichte item of de grote kaart van een categorie) en niet in een serieblok.
-    groot_ids = {id(g) for _, g, _, _ in keuzes} | ({id(uit)} if uit else set())
-    op_plank = [x for x in leren_items(items)
-                if not x.is_deel or (id(x) not in groot_ids and id(x) not in in_serieblok)][:NIEUW_MAX]
-    op_plank_ids = {id(x) for x in op_plank}
-    blokken, groot_getoond, cat_plank = [], [], []
-    for slug, groot, totaal, rest in keuzes:
-        rest = [x for x in rest if id(x) not in op_plank_ids and id(x) not in in_serieblok]
-        blokken.append(categorie_blok(slug, groot, totaal, rest))
-        groot_getoond.append(groot)
-        cat_plank += [groot] + (rest if CATEGORIEEN[slug].get("plank") else [])
-    # Een cursus staat in de laag van de lopende series als cursusrij, en telt mee voor de drie. De laag
-    # heet dan "Cursussen en series" (DESIGN.md, Cursusrij).
-    cursussen = [s for s in series if s.cursus]
+    cursussen = [s for s in lopend[:SERIES_HOME_MAX] if s.cursus]
     cursuslaag = ""
     if cursussen:
         rijen = "\n  ".join(cursus_rij(s) for s in cursussen)
         cursuslaag = f"""<section class="sectie c-laag" aria-labelledby="cursussen-titel">
-    <div class="sectie-kop">
-      <h2 id="cursussen-titel">Cursussen en series</h2>
-      <a class="serie-alle" href="/series/">Alle series{icoon("pijl")}</a>
+    <div class="lk">
+      <h2 id="cursussen-titel">Cursussen</h2>
+      <a class="alle" href="/series/">Alle series</a>
     </div>
     <div class="c-rijen">
   {rijen}
     </div>
   </section>{"".join(cursus_gegevens(s) for s in cursussen)}"""
-    lagen = "\n  ".join(x for x in [plank_nieuw(op_plank, leren_items(items)), cursuslaag]
-                        + [serie_blok(s) for s in series if not s.cursus] + blokken if x)
-    inhoud = f"""{held_html(h)}
-<div class="wrap" id="items">
-  {uitgelicht}
-  {lagen}
-</div>
-<section class="wrap" aria-labelledby="over-titel">
-  <div class="van-frits">
-    <img src="/assets/img/frits-portret.webp" width="440" height="542" alt="Getekend portret van Frits Coers">
-    <div>
-      <h2 id="over-titel">Van Frits</h2>
-      <p>{esc(SITE["over_kort"])}</p>
-      <p><a href="/over/">Meer over mij en hoe dit lab werkt</a></p>
+    wat = "artikelen" if not STAAT["tools"] else "artikelen en tools"
+    tegels = ""
+    if nieuwste:
+        tegels = f"""<section class="tegels" aria-labelledby="nieuwste">
+    <div class="lk">
+      <h2 id="nieuwste">Nieuwste artikelen</h2>
+      <a class="alle" href="/leren/">Alle {len(alle_leren)} {wat}</a>
     </div>
-  </div>
-</section>"""
-    # Het schema volgt wat er op de pagina staat, in die volgorde en elk item één keer. Geplande delen staan
-    # er niet in: die hebben nog geen adres.
-    getoond = []
-    for x in ([uit] if uit else []) + op_plank + [d for s in series for d in s.delen] + cat_plank:
-        if x not in getoond:
-            getoond.append(x)
+    {mozaiek(nieuwste)}
+  </section>"""
+    inhoud = f"""{held_html(h)}
+{uitgelicht_html(uit) if uit else ""}
+{tegels}
+{cursuslaag}"""
+    getoond = ([uit] if uit else []) + nieuwste + [d for s in cursussen for d in s.delen]
+    gezien = []
+    for x in getoond:
+        if x not in gezien:
+            gezien.append(x)
     lijst = {"@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": n + 1, "url": ADRES + x.url, "name": x.titel} for n, x in enumerate(getoond)]}
-    # Zonder defer: onderaan de body draait het vóór de eerste weergave, zodat de ballon niet eerst even stil staat
-    # en dan pas wegvalt om binnen te komen.
-    spreker_js = f'<script src="/assets/spreker.js?v={VERSIE}"></script>' if h.get("spreker") else ""
-    # plank.js bedient de pijlknoppen van de plank en de series; zonder script werkt alles ook.
-    plank_js = f'<script src="/assets/plank.js?v={VERSIE}" defer></script>' if (op_plank or series or len(cat_plank) > len(groot_getoond)) else ""
+        {"@type": "ListItem", "position": n + 1, "url": ADRES + x.url, "name": x.titel} for n, x in enumerate(gezien)]}
     c_kop, c_voet = cursus_extra([s.slug for s in cursussen])
     pagina("/", titel=h["seotitel"], beschrijving=h["beschrijving"], inhoud=inhoud, url="/",
            schema=jsonld(WEBSITE, PERSOON, lijst), hoofd_titel=h["seotitel"],
-           extra_kop="\n  ".join(x for x in (beweging_html()[0], c_kop) if x),
-           extra_voet="\n  ".join(x for x in (spreker_js, plank_js, beweging_html()[1], c_voet) if x))
+           extra_kop=c_kop or "", extra_voet=c_voet or "")
 
 
 def held_html(h):
-    """De kop van de beginpagina. Met een zin in home.spreker (site.json) stelt de avatar zich voor in een
-    tekstballon: component Spreker, ontwerp Bram 05-10-2026 (Styleguides/AI-leerlab/DESIGN.md). De zin staat
-    als gewone HTML in de pagina, dus ook zonder JavaScript en voor Google. Alleen de beginpagina krijgt een
-    ballon en er staat er hooguit één (Frits, 05-10-2026); andere pagina's roepen deze functie niet aan.
-    Zonder zin: de oude kop met de avatar rechtsonder."""
-    zin = (h.get("spreker") or "").strip()
-    if not zin:
-        return f"""<section class="held labpapier" aria-labelledby="titel">
-  <div class="bel groot" aria-hidden="true"></div><div class="bel klein" aria-hidden="true"></div>
-  {avatar_img(h["avatar"], "held-avatar", voor_bel=True)}
-  <div class="wrap">
-    <h1 id="titel">{esc(h["kop"])}</h1>
-    <p class="lede">{esc(h["lede"])}</p>
-  </div>
-</section>"""
-    if len(zin) > 70 or zin.count(".") > 1:
-        let_op("home.spreker in site.json: hooguit één korte zin in de ballon")
-    wie = h["avatar"].split("-")[0]
-    return f"""<section class="held labpapier met-spreker" aria-labelledby="titel">
-  <div class="wrap">
-    <div class="held-raster">
-      <div class="held-tekst">
-        <h1 id="titel">{esc(h["kop"])}</h1>
-        <p class="lede">{esc(h["lede"])}</p>
-      </div>
-      <figure class="spreker" data-spreker="{esc(wie)}" data-beweegt>
-        <div class="ballon">
-          <figcaption class="spreker-wie"><span class="ai">AI-teamlid</span></figcaption>
-          <blockquote><p><span class="zin">{esc(zin)}</span></p></blockquote>
-        </div>
-        <div class="spreker-beeld">
-          <div class="bel groot" aria-hidden="true"></div><div class="bel klein" aria-hidden="true"></div>
-          {avatar_img(h["avatar"], "", voor_bel=True)}
-        </div>
-      </figure>
-    </div>
-  </div>
+    """De kop van de beginpagina: één zware kop met de markeerstift achter een paar woorden (home.kop_markering
+    in site.json), en de inleiding. Geen figuur, geen belletjes (DESIGN.md, Layout)."""
+    kop = esc(h["kop"])
+    markering = (h.get("kop_markering") or "").strip()
+    if markering and esc(markering) in kop:
+        kop = kop.replace(esc(markering), f"<mark>{esc(markering)}</mark>", 1)
+    elif markering:
+        let_op("home.kop_markering in site.json staat niet letterlijk in home.kop")
+    return f"""<section class="held" aria-labelledby="titel">
+  <h1 id="titel">{kop}</h1>
+  <p class="lede">{esc(h["lede"])}</p>
 </section>"""
 
 
@@ -2604,21 +2670,54 @@ def grote_keuze(leden, veld):
 FILTER_JS = "/assets/filter.js"
 
 
+def filters_html(items, actief=""):
+    """De filters boven een overzicht (Fris licht, klus 1473): een rij Categorie met het aantal, als echte links
+    naar de categoriepagina's (vindbaar, werkt zonder JavaScript). Een rij Auteur komt er pas bij als er meer dan
+    één auteur is. Een categorie zonder artikelen krijgt geen filter."""
+    if not STAAT["categorieen"]:
+        return ""
+    def fp(naam, url, n, aan, beeld=""):
+        huidig = ' aria-current="page"' if aan else ""
+        tel = f' <small>{n}</small>' if n is not None else ""
+        return f'<a class="fp" href="{url}"{huidig}>{beeld}{esc(naam)}{tel}</a>'
+    cats = [fp("Alles", "/leren/", len(leren_items(items)), not actief)]
+    for slug, c in CATEGORIEEN.items():
+        if slug in STAAT["categorieen"]:
+            cats.append(fp(c.get("label", c["naam"]), f"/leren/{slug}/", len(STAAT["categorieen"][slug]), actief == slug))
+    rijen = [f'<div class="frij"><span class="fl">Categorie</span>{"".join(cats)}</div>']
+    if len(AUTEURS) > 1:
+        auts = [fp(a["naam"], auteur_url(a), None, actief == a["slug"], portret_html(a, "portret mini"))
+                for a in AUTEURS.values()]
+        rijen.append(f'<div class="frij"><span class="fl">Auteur</span>{"".join(auts)}</div>')
+    return f'<nav class="filters" aria-label="Filter op categorie">{"".join(rijen)}</nav>'
+
+
+def paginakop(titel, lede="", terug=None):
+    """De kop van een overzicht, Over, Apps of Tools: zware h1 op wit, met de inleiding eronder."""
+    t_ = f'<a class="terug" href="{terug[1]}"><span aria-hidden="true">←</span> {esc(terug[0])}</a>' if terug else ""
+    l_ = f'<p class="lede">{esc(lede)}</p>' if lede else ""
+    return f"""<section class="lijst-kop" aria-labelledby="titel">
+  {t_}
+  <h1 id="titel">{esc(titel)}</h1>
+  {l_}
+</section>"""
+
+
 def bouw_leren(items):
+    """Leren (Fris licht, klus 1473): paginakop, filter Categorie, het aantal en gelijke tegels, nieuwste eerst.
+    De lijst per maand, de rail en het filter op soort en voor wie vervallen (DESIGN.md)."""
     live = leren_items(items)
-    uit = grote_keuze(live, "uitgelicht")
-    inhoud = f"""<section class="lijst-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <h1 id="titel">Leren</h1>
-    <p class="lede">{esc(SITE["leren"]["lede"])}</p>
-  </div>
-</section>
-{archief_html(items, live, "", uit)}"""
+    n = len(live)
+    inhoud = f"""{paginakop("Leren", SITE["leren"]["lede"])}
+<div class="lijst">
+  {filters_html(items)}
+  <p class="telling">{n} {"artikel" if n == 1 else "artikelen"}, het nieuwste eerst</p>
+  {raster(live, niveau=2)}
+</div>"""
     pagina("/leren/", titel=SITE["leren"]["seotitel"], beschrijving=SITE["leren"]["beschrijving"], inhoud=inhoud,
            url="/leren/", menu="leren",
            schema=lijst_schema("Leren", "/leren/", SITE["leren"]["beschrijving"], live,
-                               ("AI-leerlab", "/"), ("Leren", None)),
-           extra_voet=f'<script src="{FILTER_JS}?v={VERSIE}" defer></script>')
+                               ("AI-leerlab", "/"), ("Leren", None)))
 
 
 def bouw_tools(items):
@@ -2626,13 +2725,8 @@ def bouw_tools(items):
     if not STAAT["tools"]:
         return
     t = SITE["tools"]
-    inhoud = f"""<section class="lijst-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <h1 id="titel">Tools</h1>
-    <p class="lede">{esc(t["lede"])}</p>
-  </div>
-</section>
-<div class="wrap lijst">
+    inhoud = f"""{paginakop("Tools", t["lede"])}
+<div class="lijst">
   {raster(STAAT["tools"], niveau=2)}
 </div>"""
     pagina("/tools/", titel=t["seotitel"], beschrijving=t["beschrijving"], inhoud=inhoud, url="/tools/", menu="tools",
@@ -2660,24 +2754,59 @@ def bouw_categorieen(items):
         # (DESIGN.md, klus 559: de lijst per maand is alleen voor Leren).
         leden = sorted(leden, key=lambda x: not x.uitgelicht_categorie)
         url = f"/leren/{slug}/"
-        inhoud = f"""<section class="item-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <div class="tekst">
-      {kruimel_html(("Leren", "/leren/"))}
-      <h1 id="titel">{esc(c["naam"])}</h1>
-      <p class="lede">{esc(c["lede"])}</p>
-    </div>
-    <div class="kop-avatar">{avatar_img(c.get("avatar", ""), "")}</div>
-  </div>
-</section>
-<div class="wrap lijst">
-  <div class="filter">{tabrij(items, slug)}</div>
+        n = len(leden)
+        inhoud = f"""{paginakop(c["naam"], c["lede"], ("Leren", "/leren/"))}
+<div class="lijst">
+  {filters_html(items, slug)}
+  <p class="telling">{n} {"artikel" if n == 1 else "artikelen"} in {esc(c["naam"])}</p>
   {raster(leden, niveau=2)}
 </div>"""
         pagina(url, titel=c["seotitel"], beschrijving=c["beschrijving"], inhoud=inhoud, url=url, menu="leren",
                schema=lijst_schema(c["naam"], url, c["beschrijving"], leden,
                                    ("AI-leerlab", "/"), ("Leren", "/leren/"), (c["naam"], None)))
         EXTRA.append((url, max(x.bijgewerkt for x in leden)))
+
+
+def bouw_auteurs(items):
+    """Een pagina per auteur: /auteurs/<slug>/ (Fris licht, klus 1473). Lichtgroen vlak met groot portret, het
+    woord Auteur, de naam als h1, functie, korte tekst en links; daaronder het aantal en de tegels zonder naam.
+    Titel in Google: "Artikelen van <naam> over leren werken met AI" (Frits, 07-12-2026). ProfilePage."""
+    live = leren_items(items)
+    for a in AUTEURS.values():
+        leden = [x for x in live if auteur_van(x)["slug"] == a["slug"]]
+        url = auteur_url(a)
+        n = len(leden)
+        links = []
+        if a.get("linkedin"):
+            links.append(f'<a class="stil" href="{esc(a["linkedin"])}" rel="noopener">LinkedIn</a>')
+        links.append('<a class="stil" href="/over/">Over AI-leerlab</a>')
+        groot = (f'<img class="portret groot-xl" src="{esc(a["portret"])}" width="440" height="542" alt="Getekend portret van {esc(a["naam"])}">'
+                 if a.get("portret") else portret_html(a, "portret groot-xl"))
+        inhoud = f"""<section class="akop" aria-labelledby="titel">
+  {groot}
+  <div>
+    <span class="etiket">Auteur</span>
+    <h1 id="titel">{esc(a["naam"])}</h1>
+    <p class="rol">{esc(a.get("functie", ""))}</p>
+    <p class="bio">{esc(a.get("kort", ""))}</p>
+    <p class="ab-links">{" ".join(links)}</p>
+  </div>
+</section>
+<div class="lijst">
+  <p class="telling">{n} {"artikel" if n == 1 else "artikelen"} van {esc(a["naam"].split()[0])}, het nieuwste eerst</p>
+  <ul class="rooster">
+{chr(10).join(kaart(x, auteur=False) for x in leden)}
+  </ul>
+</div>"""
+        seotitel = a.get("seotitel") or f"Artikelen van {a['naam']} over leren werken met AI"
+        beschrijving = a.get("beschrijving") or f"Alle artikelen en tutorials van {a['naam']} over werken met AI in het hoger onderwijs."
+        schema = jsonld({"@type": "ProfilePage", "url": ADRES + url, "name": seotitel,
+                         "mainEntity": {"@id": auteur_id(a)}, "isPartOf": {"@id": f"{ADRES}/#site"}},
+                        persoon_schema(a), WEBSITE,
+                        kruimelpad(("AI-leerlab", "/"), (a["naam"], None)))
+        pagina(url, titel=seotitel, beschrijving=beschrijving, inhoud=inhoud, url=url, schema=schema,
+               hoofd_titel=seotitel, ogtype="profile")
+        EXTRA.append((url, max((x.bijgewerkt for x in leden), default=datetime.date.today())))
 
 
 def bouw_onderwerpen():
@@ -2688,15 +2817,8 @@ def bouw_onderwerpen():
         seotitel = f"{naam} en AI: artikelen en tutorials"
         beschrijving = (f"Alle artikelen en tutorials van AI-leerlab over {tag}, "
                         "voor studenten en docenten in het hoger onderwijs.")
-        inhoud = f"""<section class="lijst-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    {kruimel_html(("Leren", "/leren/"))}
-    <p class="label">Onderwerp</p>
-    <h1 id="titel">{esc(naam)}</h1>
-    <p class="lede">Alles in het lab over {esc(tag)}. Het nieuwste staat bovenaan.</p>
-  </div>
-</section>
-<div class="wrap lijst">
+        inhoud = f"""{paginakop(naam, f"Alles in het lab over {tag}. Het nieuwste staat bovenaan.", ("Leren", "/leren/"))}
+<div class="lijst">
   {raster(leden, niveau=2)}
 </div>"""
         pagina(url, titel=seotitel, beschrijving=beschrijving, inhoud=inhoud, url=url, menu="leren",
@@ -2750,11 +2872,11 @@ def bouw_series():
         <h2 id="over-serie">Over deze serie</h2>
         {markdown(s.over)}
       </section>"""
-        inhoud = f"""<section class="item-kop serie-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <div class="tekst">
-      {kruimel_html(("Series", "/series/"))}
-      <p class="label">{icoon("serie")}{esc(s.label)}</p>
+        a_ = avatar_img(s.avatar, "kop-fig")
+        inhoud = f"""<section class="kopvlak serie-kop{' met-fig' if a_ else ''}" aria-labelledby="titel">
+    <div class="kv-tekst">
+      <a class="terug" href="/series/"><span aria-hidden="true">←</span> Series</a>
+      <p class="meta"><span class="etiket">{esc(s.label)}</span></p>
       <h1 id="titel">{esc(s.titel)}</h1>
       <p class="lede">{esc(s.lede)}</p>
       {serie_feiten(s)}
@@ -2762,8 +2884,7 @@ def bouw_series():
         {knoppen}
       </div>
     </div>
-    <div class="kop-avatar">{avatar_img(s.avatar, "")}</div>
-  </div>
+    {a_}
 </section>
 <div class="wrap lijst">
   <h2 class="sr">Alle delen</h2>
@@ -2810,15 +2931,10 @@ def bouw_series():
 </li>""" for s in alle if not s.cursus)
     t = SITE.get("series", {})
     beschrijving = t.get("beschrijving", "")
-    inhoud = f"""<section class="lijst-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <h1 id="titel">Series</h1>
-    <p class="lede">{esc(t.get("lede", ""))}</p>
-  </div>
-</section>
-<div class="wrap lijst">
+    inhoud = f"""{paginakop("Series", t.get("lede", ""))}
+<div class="lijst">
   {rijen}
-  {f'<ul class="raster">{chr(10)}{kaarten}{chr(10)}  </ul>' if kaarten else ""}
+  {f'<ul class="rooster">{chr(10)}{kaarten}{chr(10)}  </ul>' if kaarten else ""}
 </div>{"".join(cursus_gegevens(s) for s in cursussen)}"""
     c_kop, c_voet = cursus_extra([s.slug for s in cursussen])
     schema = jsonld({"@type": "CollectionPage", "name": "Series", "url": f"{ADRES}/series/", "description": beschrijving,
@@ -2914,24 +3030,24 @@ def bouw_losse_paginas(items):
         if meta.get("portret", "").lower() == "ja":
             portret = '<img class="portret" src="/assets/img/frits-portret.webp" width="440" height="542" alt="Getekend portret van Frits Coers">'
         kop_avatar = f'<div class="kop-avatar">{avatar_img(meta["avatar"], "")}</div>' if meta.get("avatar") else ""
-        inhoud = f"""<section class="item-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <div class="tekst">
-      <h1 id="titel">{esc(titel)}</h1>
-      {f'<p class="lede">{esc(meta["lede"])}</p>' if meta.get("lede") else ""}
-    </div>
-    {kop_avatar}
-  </div>
-</section>
+        # Fris licht (klus 1473): paginakop, de auteurs als witte kaarten, daarna de leeskolom. Het portret en
+        # de figuur in de kop vervallen; het portret staat in de auteurskaart.
+        auteurs = ""
+        if portret:
+            kaarten = "".join(auteursblok(None, wit=True, a=a) for a in AUTEURS.values())
+            kop_wie = "Wie er schrijven" if len(AUTEURS) > 1 else "Wie er schrijft"
+            auteurs = f'<section class="wie" aria-labelledby="wie-titel"><h2 id="wie-titel">{kop_wie}</h2><div class="auteurs">{kaarten}</div></section>'
+        inhoud = f"""{paginakop(titel, meta.get("lede", ""))}
+{auteurs}
 <div class="wrap">
   <article class="artikel losse-pagina">
-    {portret}
     {markdown(tekst)}
   </article>
 </div>"""
         schema = ""
-        if meta.get("schema") == "ProfilePage":
-            schema = jsonld({"@type": "ProfilePage", "url": ADRES + url, "mainEntity": {"@id": f"{ADRES}/#frits"},
+        if meta.get("schema") in ("ProfilePage", "AboutPage"):
+            # De ProfilePage is sinds klus 1473 de auteurspagina; Over is een AboutPage over de site.
+            schema = jsonld({"@type": "AboutPage", "url": ADRES + url, "about": {"@id": f"{ADRES}/#site"},
                              "isPartOf": {"@id": f"{ADRES}/#site"}}, PERSOON, WEBSITE)
         pagina(url, titel=meta.get("seotitel", titel), beschrijving=meta.get("beschrijving", ""), inhoud=inhoud,
                url=url, menu=meta.get("menu", ""), schema=schema)
@@ -2941,16 +3057,13 @@ def bouw_losse_paginas(items):
 def bouw_404():
     """Onno in oeps, groter dan in een gewone kop en ook op mobiel zichtbaar: het vergrootglas valt, de pagina
     is zoek. Onze misser, niet die van de lezer (Bram en Frits, 03-10-2026)."""
-    inhoud = f"""<section class="item-kop niet-gevonden labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <div class="tekst">
-      <p class="label">Pagina niet gevonden</p>
-      <h1 id="titel">Deze pagina is zoek</h1>
-      <p class="lede">Misschien is het adres veranderd. Op de beginpagina vind je alles wat er in het lab staat.</p>
-      <div class="knoppen"><a class="knop knop-primair" href="/">Naar de beginpagina{icoon("pijl")}</a></div>
-    </div>
-    <div class="kop-avatar">{avatar_img("onno-oeps", "")}</div>
+    inhoud = f"""<section class="nf" aria-labelledby="titel">
+  <div>
+    <h1 id="titel">Deze pagina is zoek</h1>
+    <p class="lede">Misschien is het adres veranderd, en dat ligt aan ons. Op de beginpagina vind je alles wat er in het lab staat.</p>
+    <p class="rij"><a class="knop knop-primair" href="/">Naar de beginpagina</a><a class="stil" href="/leren/">Alle artikelen</a></p>
   </div>
+  {avatar_img("onno-oeps", "nf-fig")}
 </section>"""
     pagina("/404.html", titel="Pagina niet gevonden", beschrijving="Deze pagina bestaat niet (meer).", inhoud=inhoud,
            url="/404.html", noindex=True)
@@ -3046,13 +3159,8 @@ def bouw_apps(apps):
         gemaakt = transparantie_html(types.SimpleNamespace(transparantie=t["transparantie"], url="/apps/",
                                                            pad="site.json (apps)"))
         gemaakt = gemaakt.replace("Geschreven met hulp van AI", "Gebouwd met hulp van AI")
-    inhoud = f"""<section class="lijst-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <h1 id="titel">Apps</h1>
-    <p class="lede">{esc(t.get("lede", ""))}</p>
-  </div>
-</section>
-<div class="wrap lijst">
+    inhoud = f"""{paginakop("Apps", t.get("lede", ""))}
+<div class="lijst">
   {lijst}
   {gemaakt}
 </div>"""
@@ -3114,6 +3222,7 @@ def bouw():
     bouw_apps(apps)
     bouw_leren(items)
     bouw_categorieen(items)
+    bouw_auteurs(items)
     bouw_series()
     bouw_onderwerpen()
     bouw_losse_paginas(items)

@@ -2,7 +2,7 @@
   "name": "AI-leerlab",
   "short_name": "AI-leerlab",
   "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
-  "theme_color": "#17211C",
-  "background_color": "#F7F8F4",
+  "theme_color": "#163300",
+  "background_color": "#FFFFFF",
   "display": "browser"
 }

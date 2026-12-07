@@ -10,8 +10,10 @@ Options -Indexes
   RewriteRule ^(frans|duits)/grammatica/([a-z0-9-]{1,80})/?$ grammatica.php?taal=$1&slug=$2 [L,QSA]
   # Sitemap van de app: leeg zolang TO_INDEXEREN false is
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  # Oud adres na de splitsing in Metalen en Niet-metalen (klus 1430): vast doorsturen naar Metalen
+  RewriteRule ^scheikunde/elementsymbolen/?$ /apps/taaloefenen/scheikunde/metalen/ [R=301,L]
   # Openbaar thema: /apps/taaloefenen/frans/h3-wonen/
-  # Scheikunde (klus 1430): /apps/taaloefenen/scheikunde/elementsymbolen/; met TO_SCHEIKUNDE op false geeft thema.php 404
+  # Scheikunde (klus 1430): /apps/taaloefenen/scheikunde/metalen/; met TO_SCHEIKUNDE op false geeft thema.php 404
   RewriteRule ^(frans|duits|scheikunde)/([a-z0-9-]{1,80})/?$ thema.php?taal=$1&slug=$2 [L,QSA]
   # Paspoort, reiziger en kerstboom (klus 1343): /apps/taaloefenen/paspoort/ enz. (altijd noindex)
   RewriteRule ^(paspoort|reiziger|kerstboom)/?$ $1.php [L,QSA]

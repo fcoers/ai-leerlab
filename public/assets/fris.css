@@ -1222,3 +1222,25 @@ a.terug { display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
 .tutorial, .zelftest, .eigen { max-width: var(--tekst); margin-left: auto; margin-right: auto; padding-top: clamp(28px, 4.4vw, 52px); }
 .wrap > .onderwerpen, .wrap > .deelrij, .wrap > .gemaakt { max-width: var(--tekst); margin-left: auto; margin-right: auto; }
 .tutorial h2, .zelftest h2 { font: 900 clamp(24px, 3vw, 32px)/1.12 var(--kop); letter-spacing: -.01em; }
+
+/* ---------- herstel na keuring ronde 1 (klus 1473) ---------- */
+/* De eerste alinea is gewone lopende tekst: 18px, op een telefoon 17px (DESIGN.md, Typography). */
+.artikel > p:first-child { font-size: 18px; line-height: 1.7; }
+@media (max-width: 640px) { .artikel > p:first-child { font-size: 17px; } }
+/* Losse links halen 44px hoogte. */
+a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-height: 44px; }
+.serie-nav .label a { color: var(--diepgroen); font-weight: 600; text-decoration: underline; text-decoration-color: var(--limoen);
+  text-decoration-thickness: .17em; text-underline-offset: .2em; transition: text-decoration-color .2s var(--rustig); }
+.serie-nav .label a:hover { text-decoration-color: var(--diepgroen); }
+/* Deelknoppen zijn cirkels (Shapes). */
+.deelrij .deelknop { border-radius: 50%; }
+/* Verwijsblok: het etiket Tutorial of Tool. */
+.verwijs .meta { margin: 0; }
+.artikel .verwijs h3 { margin-top: 10px; }
+/* Lege staat: lichtgroen vlak op de lijn van de pagina. */
+.leeg-staat { margin: 12px 0 0; padding: clamp(28px, 5vw, 56px) calc(var(--zij) - var(--rand)); border-radius: var(--r-vlak); background: var(--lichtgroen); }
+.leeg-staat p { margin: 0; max-width: 52ch; font-size: 17px; color: var(--diepgroen); }
+/* Filter op de auteurspagina */
+.lijst[data-auteurfilter] > .filters { padding: 16px clamp(10px, 3.4vw, 48px) 0; }
+.fp { cursor: pointer; }
+.rooster > [hidden] { display: none; }

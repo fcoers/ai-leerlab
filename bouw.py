@@ -1217,7 +1217,7 @@ def maak_verwijzing(pagina, alle):
         return f"""<aside class="verwijs" aria-label="{esc(label)}">
   {teken}
   <div>
-    <p class="label">{esc(label)}{extra}</p>
+    <p class="meta"><span class="etiket">{esc(label)}</span>{f'<span>{esc(extra.lstrip(" ·"))}</span>' if extra else ""}</p>
     <h3><a href="{esc(url)}">{inline(titel)}</a></h3>
     {uitleg_html}
     <span class="actie" aria-hidden="true">{esc(actie)}{icoon("pijl")}</span>
@@ -2767,6 +2767,25 @@ def bouw_categorieen(items):
         EXTRA.append((url, max(x.bijgewerkt for x in leden)))
 
 
+def auteur_filter(leden):
+    """Het categoriefilter op een auteurspagina (DESIGN.md, Auteurspagina): knoppen met aria-pressed die de tegels
+    in de pagina filteren (auteurfilter.js). Alle tegels staan in de HTML; zonder JavaScript is de rij verborgen,
+    want dan doen de knoppen niets. Een categorie zonder artikelen van deze auteur krijgt geen knop."""
+    tel = {}
+    for x in leden:
+        if x.categorie in CATEGORIEEN:
+            tel[x.categorie] = tel.get(x.categorie, 0) + 1
+    if len(tel) < 2:
+        return ""
+    knoppen = [f'<button class="fp" type="button" aria-pressed="true" data-cat="">Alles <small>{len(leden)}</small></button>']
+    for slug, c in CATEGORIEEN.items():
+        if slug in tel:
+            knoppen.append(f'<button class="fp" type="button" aria-pressed="false" data-cat="{slug}">'
+                           f'{esc(c.get("label", c["naam"]))} <small>{tel[slug]}</small></button>')
+    return (f'<div class="filters" data-filter hidden><div class="frij" role="group" aria-label="Filter op categorie">'
+            f'<span class="fl" aria-hidden="true">Categorie</span>{"".join(knoppen)}</div></div>')
+
+
 def bouw_auteurs(items):
     """Een pagina per auteur: /auteurs/<slug>/ (Fris licht, klus 1473). Lichtgroen vlak met groot portret, het
     woord Auteur, de naam als h1, functie, korte tekst en links; daaronder het aantal en de tegels zonder naam.
@@ -2792,10 +2811,11 @@ def bouw_auteurs(items):
     <p class="ab-links">{" ".join(links)}</p>
   </div>
 </section>
-<div class="lijst">
-  <p class="telling">{n} {"artikel" if n == 1 else "artikelen"} van {esc(a["naam"].split()[0])}, het nieuwste eerst</p>
+<div class="lijst" data-auteurfilter>
+  <p class="telling" aria-live="polite"><span data-telling>{n}</span> {"artikel" if n == 1 else "artikelen"} van {esc(a["naam"].split()[0])}, het nieuwste eerst</p>
+  {auteur_filter(leden)}
   <ul class="rooster">
-{chr(10).join(kaart(x, auteur=False) for x in leden)}
+{chr(10).join(kaart(x, auteur=False, attr=f' data-cat="{esc(x.categorie or "")}"') for x in leden)}
   </ul>
 </div>"""
         seotitel = a.get("seotitel") or f"Artikelen van {a['naam']} over leren werken met AI"
@@ -2805,7 +2825,8 @@ def bouw_auteurs(items):
                         persoon_schema(a), WEBSITE,
                         kruimelpad(("AI-leerlab", "/"), (a["naam"], None)))
         pagina(url, titel=seotitel, beschrijving=beschrijving, inhoud=inhoud, url=url, schema=schema,
-               hoofd_titel=seotitel, ogtype="profile")
+               hoofd_titel=seotitel, ogtype="profile",
+               extra_voet=f'<script src="/assets/auteurfilter.js?v={VERSIE}" defer></script>')
         EXTRA.append((url, max((x.bijgewerkt for x in leden), default=datetime.date.today())))
 
 
@@ -3155,9 +3176,11 @@ def bouw_apps(apps):
       <p class="app-links">{"".join(links)}</p>
     </li>""")
     lijst = (f'<ul class="app-kaarten">\n    ' + "\n    ".join(kaarten) + "\n  </ul>") if kaarten else \
-        f'<p>{esc(t.get("leeg", "Hier komen kleine apps die je in je les of studie gebruikt."))}</p>'
+        f'<div class="leeg-staat"><p>{esc(t.get("leeg", "Hier komen kleine apps die je in je les of studie gebruikt."))}</p></div>'
+    # Fris licht (klus 1473): de GenAI-vermelding staat alleen onder een artikel, niet op Apps (DESIGN.md,
+    # GenAI-vermelding). Elke app heeft zijn eigen verklaring; site.json apps.transparantie blijft als bron staan.
     gemaakt = ""
-    if t.get("transparantie"):
+    if False and t.get("transparantie"):
         gemaakt = transparantie_html(types.SimpleNamespace(transparantie=t["transparantie"], url="/apps/",
                                                            pad="site.json (apps)"))
         gemaakt = gemaakt.replace("Geschreven met hulp van AI", "Gebouwd met hulp van AI")

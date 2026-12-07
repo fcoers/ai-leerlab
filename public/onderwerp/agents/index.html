@@ -26,11 +26,11 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#18201C" media="(prefers-color-scheme: dark)">
-  <link rel="preload" href="/assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=202612071927">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fris.css?v=202612072218">
   <script>document.documentElement.className = 'js';</script>
   <script type="application/ld+json">
 {
@@ -124,7 +124,7 @@
    "@type": "Person",
    "@id": "https://ai-leerlab.nl/#frits",
    "name": "Frits Coers",
-   "url": "https://ai-leerlab.nl/over/",
+   "url": "https://ai-leerlab.nl/auteurs/frits-coers/",
    "jobTitle": "Docent bij Hogeschool Windesheim",
    "sameAs": [
     "https://www.linkedin.com/in/fritscoers/",
@@ -161,131 +161,62 @@
  ]
 }
 </script>
-  <script src="/assets/toestemming.js?v=202612071927" data-meet-id="G-EYCDGPX6LG" defer></script>
+  <script src="/assets/toestemming.js?v=202612072218" data-meet-id="G-EYCDGPX6LG" defer></script>
 </head>
 <body>
   <a class="skiplink" href="#inhoud">Naar de inhoud</a>
 
   <header class="kop">
-    <div class="wrap">
-      <a class="merk" href="/" aria-label="AI-leerlab, naar de beginpagina">
-        <picture class="per-stand"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/logo-op-donker.svg"><img class="logo" src="/assets/img/logo.svg" width="211" height="52" alt=""></picture>
-      </a>
-      <nav class="nav" aria-label="Hoofdmenu">
-        <a href="/leren/" aria-current="page">Leren</a>
+    <a class="merk" href="/" aria-label="ai-leerlab, naar de beginpagina"><svg class="bm" viewBox="5 8 54 47" aria-hidden="true" focusable="false"><g transform="translate(2.5 0)"><polygon points="11.27,37 28.73,37 32.61,50.5 7.39,50.5" fill="#9FE870"/><path d="M17 14 V17 L7.39 50.5 H32.61 L23 17 V14" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M13.5 14 H26.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M11.27 37 H28.73" stroke="currentColor" stroke-width="4.5"/><path d="M40.5 40 H49.5 V46 A4.5 4.5 0 0 1 40.5 46 Z" fill="#9FE870"/><path d="M40.5 32 V46 A4.5 4.5 0 0 0 49.5 46 V32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M38.5 32 H51.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="45" cy="22.5" r="4.6" fill="currentColor"/><circle cx="50" cy="12.5" r="2.4" fill="currentColor"/></g></svg><span aria-hidden="true">ai-leerlab</span></a>
+    <button class="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdmenu" hidden>Menu</button>
+    <nav class="nav" id="hoofdmenu" aria-label="Hoofdmenu">
+      <a href="/leren/" aria-current="page">Leren</a>
         <a href="/tools/">Tools</a>
-        <a href="/series/">Series</a>
-        <a href="/over/">Over</a>
-      </nav>
-    </div>
+      <a href="/over/">Over</a>
+    </nav>
   </header>
 
   <main id="inhoud" tabindex="-1">
-<section class="lijst-kop labpapier" aria-labelledby="titel">
-  <div class="wrap">
-    <nav aria-label="Kruimelpad"><p class="kruimel"><a href="/leren/">Leren</a></p></nav>
-    <p class="label">Onderwerp</p>
-    <h1 id="titel">Agents</h1>
-    <p class="lede">Alles in het lab over agents. Het nieuwste staat bovenaan.</p>
-  </div>
+<section class="lijst-kop" aria-labelledby="titel">
+  <a class="terug" href="/leren/"><span aria-hidden="true">←</span> Leren</a>
+  <h1 id="titel">Agents</h1>
+  <p class="lede">Alles in het lab over agents. Het nieuwste staat bovenaan.</p>
 </section>
-<div class="wrap lijst">
-  <ul class="raster">
-<li class="kaart met-cover past-360">
-  <div class="cover figuur"><picture class="per-stand"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/avatars/donker/james-sint.webp"><img src="/assets/img/avatars/james-sint.webp" width="384" height="648" alt="" loading="lazy" decoding="async" style="--schaal: 1.157"></picture></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-8l-4 4v-4H5z"/></svg>Praktijk</span><time class="datum-pill" datetime="2026-11-25">25 nov 2026</time></p>
-  <h2><a href="/leren/een-eigen-sinterklaasspel-ontwerpen-met-ai/">Een eigen Sinterklaasspel ontwerpen met AI</a></h2>
-  <p class="uitleg">Hoe ik met mijn AI-team spelregels, kaarten, tokens en een doos voor pakjesavond heb ontworpen. Met alle bestanden om het na te maken.</p>
-  <p class="voor met-tijd"><span class="v-tekst"><span class="v-lang">Voor docenten en studenten</span><span class="v-kort">Docenten en studenten</span></span><span class="v-tijd">9 min lezen</span></p>
-</li>
-<li class="kaart met-cover">
-  <div class="cover vol" style="--focus: 55% 50%"><img src="/assets/img/nakijkapp-power-bi.webp" srcset="/assets/img/cover/een-eigen-onderwijsapp-bouwen-mijn-nakijkapp-voor-power-bi-800w-1d9376d2ea.webp 800w, /assets/img/nakijkapp-power-bi.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h6z"/></svg>Techniek</span><time class="datum-pill" datetime="2026-11-11">11 nov 2026</time></p>
-  <h2><a href="/leren/een-eigen-onderwijsapp-bouwen-mijn-nakijkapp-voor-power-bi/">Een eigen onderwijsapp bouwen: mijn nakijkapp voor Power BI</a></h2>
-  <p class="uitleg">Een app die getallen nakijkt en hints geeft zonder het antwoord voor te zeggen. Wat hij me in de les oplevert en hoe je er zelf een maakt.</p>
-  <p class="voor met-tijd"><span class="v-tekst">Voor docenten</span><span class="v-tijd">7 min lezen</span></p>
-</li>
-<li class="kaart met-cover altijd-kort">
-  <div class="cover plaat"><img src="/assets/img/cover/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop-1600w-3598f91c59.webp" srcset="/assets/img/cover/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop-800w-890353ebb4.webp 800w, /assets/img/cover/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop-1600w-3598f91c59.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14M5 6h12v15H5z"/></svg>Cursus<span aria-hidden="true">· stap 5</span></span><time class="datum-pill" datetime="2026-10-16">16 okt 2026</time></p>
-  <h2><a href="/leren/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop/"><span class="nr"><span class="sr">Deel </span>5<span class="sr">: </span></span><span class="nr-titel">Laat opnames uitschrijven zonder cloud</span></a></h2>
-  <p class="uitleg">Opnames uitschrijven en samenvatten op je eigen laptop, zodat niets naar een clouddienst gaat.</p>
-  <p class="voor met-tijd"><span class="v-tekst serie-voet"><span class="v-lang">Bouw je eigen productiviteitsapp, zonder te programmeren</span><span class="v-kort">Productiviteitsapp</span></span><span class="v-tijd">8 min lezen</span></p>
-</li>
-<li class="kaart met-cover altijd-kort">
-  <div class="cover plaat"><img src="/assets/img/cover/journal-projecten-kennisbank-en-documenten-in-een-database-1600w-2273a6dece.webp" srcset="/assets/img/cover/journal-projecten-kennisbank-en-documenten-in-een-database-800w-b9e9f2449a.webp 800w, /assets/img/cover/journal-projecten-kennisbank-en-documenten-in-een-database-1600w-2273a6dece.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14M5 6h12v15H5z"/></svg>Cursus<span aria-hidden="true">· stap 4</span></span><time class="datum-pill" datetime="2026-10-09">9 okt 2026</time></p>
-  <h2><a href="/leren/journal-projecten-kennisbank-en-documenten-in-een-database/"><span class="nr"><span class="sr">Deel </span>4<span class="sr">: </span></span><span class="nr-titel">Koppel aantekeningen en bronnen aan projecten</span></a></h2>
-  <p class="uitleg">Aantekeningen, bronnen en documenten die aan je projecten en taken hangen, en één zoekveld dat alles terugvindt.</p>
-  <p class="voor met-tijd"><span class="v-tekst serie-voet"><span class="v-lang">Bouw je eigen productiviteitsapp, zonder te programmeren</span><span class="v-kort">Productiviteitsapp</span></span><span class="v-tijd">8 min lezen</span></p>
-</li>
-<li class="kaart met-cover altijd-kort">
-  <div class="cover plaat"><img src="/assets/img/cover/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt-1600w-d7061b6a33.webp" srcset="/assets/img/cover/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt-800w-dae506e046.webp 800w, /assets/img/cover/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt-1600w-d7061b6a33.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14M5 6h12v15H5z"/></svg>Cursus<span aria-hidden="true">· stap 3</span></span><time class="datum-pill" datetime="2026-10-05">5 okt 2026</time></p>
-  <h2><a href="/leren/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt/"><span class="nr"><span class="sr">Deel </span>3<span class="sr">: </span></span><span class="nr-titel">Bouw een taakbord met jouw kolommen</span></a></h2>
-  <p class="uitleg">Een bord met jouw eigen kolommen, dat elke ochtend vanzelf klaarstaat en dat je ook weer uit kunt zetten.</p>
-  <p class="voor met-tijd"><span class="v-tekst serie-voet"><span class="v-lang">Bouw je eigen productiviteitsapp, zonder te programmeren</span><span class="v-kort">Productiviteitsapp</span></span><span class="v-tijd">7 min lezen</span></p>
-</li>
-<li class="kaart met-cover">
-  <div class="cover figuur"><picture class="per-stand"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/avatars/donker/dide-uitleggen.webp"><img src="/assets/img/avatars/dide-uitleggen.webp" width="976" height="604" alt="" loading="lazy" decoding="async" style="--schaal: 1.079"></picture></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h6z"/></svg>Didactiek</span><time class="datum-pill" datetime="2026-10-03">3 okt 2026</time></p>
-  <h2><a href="/leren/verantwoord-je-ai-gebruik-als-docent/">Vraag je studenten om een AI-verklaring? Schrijf er dan zelf ook een</a></h2>
-  <p class="uitleg">Wie studenten om een AI-verklaring vraagt, schrijft er zelf ook een. Zo doe ik dat onder alles wat ik met AI maak.</p>
-  <p class="voor met-tijd"><span class="v-tekst">Voor docenten</span><span class="v-tijd">4 min lezen</span></p>
-</li>
-<li class="kaart met-cover altijd-kort">
-  <div class="cover plaat"><img src="/assets/img/cover/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows-1600w-98ecb82128.webp" srcset="/assets/img/cover/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows-800w-2ee4b4ed22.webp 800w, /assets/img/cover/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows-1600w-98ecb82128.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="600" alt="" loading="lazy" decoding="async"></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14M5 6h12v15H5z"/></svg>Cursus<span aria-hidden="true">· stap 2</span></span><time class="datum-pill" datetime="2026-10-03">3 okt 2026</time></p>
-  <h2><a href="/leren/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows/"><span class="nr"><span class="sr">Deel </span>2<span class="sr">: </span></span><span class="nr-titel">Start je app met één opdracht</span></a></h2>
-  <p class="uitleg">Een lege app in je browser die je volgende week net zo makkelijk weer start: wat je zelf installeert en wat je je AI-assistent vraagt.</p>
-  <p class="voor met-tijd"><span class="v-tekst serie-voet"><span class="v-lang">Bouw je eigen productiviteitsapp, zonder te programmeren</span><span class="v-kort">Productiviteitsapp</span></span><span class="v-tijd">7 min lezen</span></p>
-</li>
-<li class="kaart met-cover altijd-kort">
-  <div class="cover plaat"><img src="/assets/img/cover/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt-1600w-62652cb4e1.webp" srcset="/assets/img/cover/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt-800w-95fa6b3765.webp 800w, /assets/img/cover/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt-1600w-62652cb4e1.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14M5 6h12v15H5z"/></svg>Cursus<span aria-hidden="true">· stap 1</span></span><time class="datum-pill" datetime="2026-10-01">1 okt 2026</time></p>
-  <h2><a href="/leren/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt/"><span class="nr"><span class="sr">Deel </span>1<span class="sr">: </span></span><span class="nr-titel">Kies je eerste onderdeel</span></a></h2>
-  <p class="uitleg">Waarom ik een eigen app heb gebouwd voor mijn taken en kennis, wat het kost en wat je nodig hebt om zelf te beginnen.</p>
-  <p class="voor met-tijd"><span class="v-tekst serie-voet"><span class="v-lang">Bouw je eigen productiviteitsapp, zonder te programmeren</span><span class="v-kort">Productiviteitsapp</span></span><span class="v-tijd">7 min lezen</span></p>
-</li>
-<li class="kaart met-cover past-360">
-  <div class="cover vol"><img src="/assets/img/bouw-je-eigen-ai-team-cover.webp" srcset="/assets/img/cover/bouw-je-eigen-ai-team-800w-1b862964c1.webp 800w, /assets/img/bouw-je-eigen-ai-team-cover.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10"/></svg>Praktijk</span><time class="datum-pill" datetime="2026-09-30">30 sep 2026</time></p>
-  <h2><a href="/leren/bouw-je-eigen-ai-team/">Bouw je eigen AI-team in ChatGPT, Claude of Gemini</a></h2>
-  <p class="uitleg">Maak in vier stappen een klein team van AI-hulpjes: één coördinator die het werk verdeelt over twee rollen die jij bedenkt. In ChatGPT Work, Claude of Gemini, met een sjabloon om te downloaden.</p>
-  <p class="voor met-tijd"><span class="v-tekst"><span class="v-lang">Voor studenten en docenten</span><span class="v-kort">Studenten en docenten</span></span><span class="v-tijd">Vier stappen</span></p>
-</li>
-<li class="kaart met-cover past-360">
-  <div class="cover figuur"><picture class="per-stand"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/avatars/donker/james-overdragen.webp"><img src="/assets/img/avatars/james-overdragen.webp" width="506" height="566" alt="" loading="lazy" decoding="async" style="--schaal: 1.011"></picture></div>
-  <p class="label"><span class="soort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h6z"/></svg>Praktijk</span><time class="datum-pill" datetime="2026-09-30">30 sep 2026</time></p>
-  <h2><a href="/leren/je-eigen-agentteam/">Je eigen agentteam: zo begin je, en hier is het bij mij misgegaan</a></h2>
-  <p class="uitleg">Hoe ik werk met een team van AI-agents, welke afspraken daarbij horen en waar het is misgegaan.</p>
-  <p class="voor met-tijd"><span class="v-tekst"><span class="v-lang">Voor studenten en docenten</span><span class="v-kort">Studenten en docenten</span></span><span class="v-tijd">6 min lezen</span></p>
-</li>
+<div class="lijst">
+  <ul class="rooster">
+<li class="tg tg-m"><a class="tg-a" href="/leren/een-eigen-sinterklaasspel-ontwerpen-met-ai/"><div class="tg-beeld tg-fig"><img class="" src="/assets/img/avatars/james-sint.webp" width="384" height="648" alt="" style="--schaal: 1.157"></div><div class="tg-tekst"><span class="etiket">Praktijk</span><span class="tg-titel"><span>Een eigen Sinterklaasspel ontwerpen met AI</span></span><span class="tg-meta"><time datetime="2026-11-25">25 november 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-w"><a class="tg-a" href="/leren/een-eigen-onderwijsapp-bouwen-mijn-nakijkapp-voor-power-bi/"><div class="tg-beeld cover vol" style="--focus: 55% 50%"><img src="/assets/img/nakijkapp-power-bi.webp" srcset="/assets/img/cover/een-eigen-onderwijsapp-bouwen-mijn-nakijkapp-voor-power-bi-800w-1d9376d2ea.webp 800w, /assets/img/nakijkapp-power-bi.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div><div class="tg-tekst"><span class="etiket">Techniek</span><span class="tg-titel"><span>Een eigen onderwijsapp bouwen: mijn nakijkapp voor Power BI</span></span><span class="tg-meta"><time datetime="2026-11-11">11 november 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-w"><a class="tg-a" href="/leren/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop/"><div class="tg-beeld cover plaat"><img src="/assets/img/cover/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop-1600w-3598f91c59.webp" srcset="/assets/img/cover/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop-800w-890353ebb4.webp 800w, /assets/img/cover/transcriberen-zonder-cloud-lokale-ai-op-je-eigen-laptop-1600w-3598f91c59.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div><div class="tg-tekst"><span class="etiket">Cursus · stap 5</span><span class="tg-titel"><span><span class="nr"><span class="sr">Deel </span>5<span class="sr">: </span></span><span class="nr-titel">Laat opnames uitschrijven zonder cloud</span></span></span><span class="tg-meta"><time datetime="2026-10-16">16 oktober 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-w"><a class="tg-a" href="/leren/journal-projecten-kennisbank-en-documenten-in-een-database/"><div class="tg-beeld cover plaat"><img src="/assets/img/cover/journal-projecten-kennisbank-en-documenten-in-een-database-1600w-2273a6dece.webp" srcset="/assets/img/cover/journal-projecten-kennisbank-en-documenten-in-een-database-800w-b9e9f2449a.webp 800w, /assets/img/cover/journal-projecten-kennisbank-en-documenten-in-een-database-1600w-2273a6dece.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div><div class="tg-tekst"><span class="etiket">Cursus · stap 4</span><span class="tg-titel"><span><span class="nr"><span class="sr">Deel </span>4<span class="sr">: </span></span><span class="nr-titel">Koppel aantekeningen en bronnen aan projecten</span></span></span><span class="tg-meta"><time datetime="2026-10-09">9 oktober 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-w"><a class="tg-a" href="/leren/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt/"><div class="tg-beeld cover plaat"><img src="/assets/img/cover/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt-1600w-d7061b6a33.webp" srcset="/assets/img/cover/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt-800w-dae506e046.webp 800w, /assets/img/cover/je-eerste-onderdeel-een-taakbord-dat-je-elke-dag-gebruikt-1600w-d7061b6a33.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div><div class="tg-tekst"><span class="etiket">Cursus · stap 3</span><span class="tg-titel"><span><span class="nr"><span class="sr">Deel </span>3<span class="sr">: </span></span><span class="nr-titel">Bouw een taakbord met jouw kolommen</span></span></span><span class="tg-meta"><time datetime="2026-10-05">5 oktober 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-m"><a class="tg-a" href="/leren/verantwoord-je-ai-gebruik-als-docent/"><div class="tg-beeld tg-fig"><img class="" src="/assets/img/avatars/dide-uitleggen.webp" width="976" height="604" alt="" style="--schaal: 1.079"></div><div class="tg-tekst"><span class="etiket">Didactiek</span><span class="tg-titel"><span>Vraag je studenten om een AI-verklaring? Schrijf er dan zelf ook een</span></span><span class="tg-meta"><time datetime="2026-10-03">3 oktober 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-w"><a class="tg-a" href="/leren/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows/"><div class="tg-beeld cover plaat"><img src="/assets/img/cover/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows-1600w-98ecb82128.webp" srcset="/assets/img/cover/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows-800w-2ee4b4ed22.webp 800w, /assets/img/cover/zo-installeer-je-de-basis-van-je-app-op-mac-en-windows-1600w-98ecb82128.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="600" alt="" loading="lazy" decoding="async"></div><div class="tg-tekst"><span class="etiket">Cursus · stap 2</span><span class="tg-titel"><span><span class="nr"><span class="sr">Deel </span>2<span class="sr">: </span></span><span class="nr-titel">Start je app met één opdracht</span></span></span><span class="tg-meta"><time datetime="2026-10-03">3 oktober 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-w"><a class="tg-a" href="/leren/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt/"><div class="tg-beeld cover plaat"><img src="/assets/img/cover/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt-1600w-62652cb4e1.webp" srcset="/assets/img/cover/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt-800w-95fa6b3765.webp 800w, /assets/img/cover/waarom-ik-mijn-eigen-productiviteitsapp-bouwde-en-wat-jij-nodig-hebt-1600w-62652cb4e1.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div><div class="tg-tekst"><span class="etiket">Cursus · stap 1</span><span class="tg-titel"><span><span class="nr"><span class="sr">Deel </span>1<span class="sr">: </span></span><span class="nr-titel">Kies je eerste onderdeel</span></span></span><span class="tg-meta"><time datetime="2026-10-01">1 oktober 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-w"><a class="tg-a" href="/leren/bouw-je-eigen-ai-team/"><div class="tg-beeld cover vol"><img src="/assets/img/bouw-je-eigen-ai-team-cover.webp" srcset="/assets/img/cover/bouw-je-eigen-ai-team-800w-1b862964c1.webp 800w, /assets/img/bouw-je-eigen-ai-team-cover.webp 1600w" sizes="(max-width: 640px) 80vw, 360px" width="1600" height="900" alt="" loading="lazy" decoding="async"></div><div class="tg-tekst"><span class="etiket">Praktijk</span><span class="tg-titel"><span>Bouw je eigen AI-team in ChatGPT, Claude of Gemini</span></span><span class="tg-meta"><time datetime="2026-09-30">30 september 2026</time> · Frits Coers</span></div></a></li>
+<li class="tg tg-m"><a class="tg-a" href="/leren/je-eigen-agentteam/"><div class="tg-beeld tg-fig"><img class="" src="/assets/img/avatars/james-overdragen.webp" width="506" height="566" alt="" style="--schaal: 1.011"></div><div class="tg-tekst"><span class="etiket">Praktijk</span><span class="tg-titel"><span>Je eigen agentteam: zo begin je, en hier is het bij mij misgegaan</span></span><span class="tg-meta"><time datetime="2026-09-30">30 september 2026</time> · Frits Coers</span></div></a></li>
 </ul>
 </div>
   </main>
 
   <footer class="voet">
-    <div class="wrap">
-      <div>
-        <a class="merk" href="/" aria-label="AI-leerlab, naar de beginpagina">
-          <img class="logo" src="/assets/img/logo-op-donker.svg" width="211" height="52" alt="">
-        </a>
-        <p>Een persoonlijke site van Frits Coers, docent bij Windesheim. Geen uitgave van Windesheim.</p>
-        <p>Met je toestemming telt Google Analytics hoeveel bezoekers er komen. Zonder toestemming geen cookies. © 2026 Frits Coers.</p>
-      </div>
-      <nav aria-label="Onderaan">
-        <a href="/leren/">Leren</a>
+    <div class="voet-tekst">
+      <p><b>ai-leerlab</b>, door <a href="/auteurs/frits-coers/">Frits Coers</a></p>
+      <p>Een persoonlijke site van Frits Coers, docent bij Windesheim. Geen uitgave van Windesheim.</p>
+      <p>Met je toestemming telt Google Analytics hoeveel bezoekers er komen. Zonder toestemming geen cookies. © 2026 Frits Coers.</p>
+    </div>
+    <nav aria-label="Onderaan">
+      <a href="/leren/">Leren</a>
         <a href="/tools/">Tools</a>
         <a href="/series/">Series</a>
-        <a href="/over/">Over</a>
-        <a href="/over/#colofon">Privacy en colofon</a>
+      <a href="/over/">Over</a>
+      <a href="/over/#colofon">Privacy en colofon</a>
         <a href="/over/#colofon" data-cookie-instellingen>Cookie-instellingen</a>
-        <a href="/feed.xml" type="application/rss+xml">RSS-feed</a>
-        <a class="profiel" href="https://www.linkedin.com/in/fritscoers/" aria-label="Frits Coers op LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5V17"/></svg></a><a class="profiel" href="https://www.instagram.com/ai_leerlab/" aria-label="AI-leerlab op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
-      </nav>
-    </div>
+      <a href="/feed.xml" type="application/rss+xml">RSS-feed</a>
+      <a href="https://www.linkedin.com/in/fritscoers/" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/ai_leerlab/" rel="noopener">Instagram</a>
+    </nav>
   </footer>
+  <script src="/assets/menu.js?v=202612072218" defer></script>
   
 </body>
 </html>

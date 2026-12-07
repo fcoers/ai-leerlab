@@ -21,17 +21,11 @@ python3 bouw.py --bekijk
 
 De browser opent http://localhost:8000. Stoppen doe je met Ctrl+C in het Terminal-venster. Na een wijziging bouw je opnieuw en ververs je de pagina.
 
-### In donker bekijken
+### Stijl Fris licht (klus 1473)
 
-De site volgt de stand van je computer of telefoon: licht of donker, zonder knop op de site. Staat je Mac op licht en wil je donker zien, start dan een apart Chrome-venster dat donker doet (je gewone Chrome blijft zoals hij is):
+De site is alleen licht; er is geen donkere stand meer (Frits, 07-12-2026). De opmaak van de pagina's die `bouw.py` maakt staat in `statisch/assets/fris.css`, naar `Styleguides/AI-leerlab/DESIGN.md`. `statisch/assets/site.css` blijft staan voor de apps (taaloefenen, lesquiz, wiskunde-oefenen, power-bi-lessen), die hem zelf laden. De letters zijn Inter en Inter Tight, in `statisch/assets/fonts/`.
 
-```
-open -na "Google Chrome" --args --force-dark-mode --user-data-dir=/tmp/chrome-donker http://localhost:8000
-```
-
-Of in je gewone Chrome: open de ontwikkelaarstools (Cmd-Option-I), dan Cmd-Shift-P, typ "dark" en kies "Emulate CSS prefers-color-scheme: dark".
-
-De kleuren voor donker staan onderaan in `statisch/assets/site.css` (blok "Donkere stand"). De figuren hebben een tweede bestand met lichte lijnen in `statisch/assets/img/avatars/donker/`, met dezelfde naam; komt er een nieuw figuur bij, zet dan ook de donkere versie daar, anders waarschuwt `bouw.py`. Een figuur voor een bel in mos (kop van de beginpagina, categoriekaarten) houdt in donker zijn inktlijnen (Frits, 08-10-2026). Dat staat in `site.json` als `"donker_lichte_lijnen_voor_bel": false`; op `true` krijgen ook die figuren lichte lijnen.
+De auteurs staan in `site.json` onder `auteurs`; de eerste is de standaard. Een artikel van een andere auteur krijgt `auteur: <slug>` in het kopje. Elke auteur krijgt een pagina `/auteurs/<slug>/`. Zet een auteur er pas in als naam, functie, korte tekst en foto compleet zijn.
 
 ## Een nieuw artikel toevoegen
 

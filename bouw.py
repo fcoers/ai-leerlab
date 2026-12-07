@@ -2464,6 +2464,13 @@ def mozaiek(items):
             rij, vrij = [], 3
     if rij and not rijen:
         rijen.append(rij)
+    # Rijen met een brede tegel wisselen af: breed links, dan breed rechts (Frits, 07-12-2026). De gespiegelde rij
+    # draait de volgorde in de HTML om, zodat lees- en tabvolgorde gelijk blijven aan wat je ziet.
+    k = 0
+    for i, r in enumerate(rijen):
+        if any(b for _, b in r):
+            rijen[i] = sorted(r, key=lambda xb: xb[1] == bool(k % 2))  # even: breed eerst, oneven: breed laatst
+            k += 1
     regels = [kaart(x, breed=b) for r in rijen for x, b in r]
     return '<ul class="rooster mozaiek" aria-labelledby="nieuwste">\n' + "\n".join(regels) + "\n</ul>"
 

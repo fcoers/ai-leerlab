@@ -19,9 +19,11 @@ const TO_INDEXEREN = false;
 /** December-challenge (klus 1343). Op false: geen kaart, geen tegel, geen script en de kerstboompagina geeft 404. */
 const TO_CHALLENGE = true;
 /**
- * Scheikunde (klus 1430): derde knop met één vast thema (elementsymbolen), dat de site zelf in de database zet.
- * Op false: geen knop, niet zaaien, de themapagina geeft 404, inhoud.php 400 en niets in de sitemap.
- * Terugdraaien van de database: DELETE FROM to_thema WHERE uid = 'sk-elementen';
+ * Scheikunde (klus 1430): derde knop. Eerst zette de site het thema elementsymbolen zelf in de database (to_sk_zaai);
+ * zodra de app een scheikundethema stuurt (api/themas.php, taal scheikunde) beheert de app het en zaait de site niet meer.
+ * Op false: geen knop, niet zaaien, opslaan met taal scheikunde 422, de themapagina geeft 404, inhoud.php 400/404 en
+ * niets in de sitemap. De rijen blijven staan.
+ * Terugdraaien van de database: DELETE FROM to_thema WHERE taal = 'scheikunde'; DELETE FROM to_instelling WHERE naam = 'sk_bron';
  */
 const TO_SCHEIKUNDE = true;
 const TO_SK_UID = 'sk-elementen';
@@ -296,11 +298,13 @@ function to_thema_uit_verzoek($t): array
         ap_fout(400, 'Het veld uid ontbreekt of klopt niet (letters, cijfers, _ en -, hooguit 64 tekens).', 'verzoek');
     }
     $taal = $t['taal'] ?? null;
-    if (!is_string($taal) || !isset(TO_TALEN[$taal])) {
-        $f['taal'] = 'Kies frans of duits.';
+    if (!is_string($taal) || !to_is_vak($taal)) {
+        $f['taal'] = 'Kies ' . implode(' of ', array_keys(to_vakken())) . '.';
         $taal = 'frans';
     }
-    $T = TO_TALEN[$taal];
+    // Scheikunde (klus 1430, beheer vanuit de app): alleen woorden (naam en symbool), met latijn en groep erbij.
+    $sk = $taal === 'scheikunde';
+    $T = TO_TALEN[$taal] ?? ['naam' => 'Scheikunde', 'personen' => [], 'tijden' => []];
     $naam = to_tekst($t['naam'] ?? null);
     if ($naam === null || $naam === '' || mb_strlen($naam) > 80) {
         $f['naam'] = 'Vul de naam van het thema in, hooguit 80 tekens.';
@@ -357,6 +361,10 @@ function to_thema_uit_verzoek($t): array
             $f["$k.soort"] = 'Kies woord, zin, vervoeging-zin of vervoeging-kort.';
             continue;
         }
+        if ($sk && $soort !== 'woord') {
+            $f["$k.soort"] = 'Bij scheikunde alleen woorden: de naam en het symbool.';
+            continue;
+        }
         $tel[$soort]++;
         $vraag = to_tekst($it['vraag'] ?? null);
         $antw = to_tekst($it['antwoord'] ?? null);
@@ -384,13 +392,27 @@ function to_thema_uit_verzoek($t): array
             }
             $uit['richtingen'] = $r;
             $g = is_string($it['geslacht'] ?? null) ? to_tekst($it['geslacht']) : ($it['geslacht'] ?? null);
-            if ($g !== null && $g !== '' && !in_array($g, TO_GESLACHTEN, true)) {
-                $f["$k.geslacht"] = 'Geslacht is ' . implode(', ', TO_GESLACHTEN) . '.';
+            if ($g !== null && $g !== '' && ($sk || !in_array($g, TO_GESLACHTEN, true))) {
+                $f["$k.geslacht"] = $sk ? 'Een geslacht hoort niet bij scheikunde.' : 'Geslacht is ' . implode(', ', TO_GESLACHTEN) . '.';
             } elseif ($g) {
                 $uit['geslacht'] = $g;
             }
         } elseif ($alt_t) {
             $f["$k.alternatieven_terug"] = 'Andere antwoorden terug horen alleen bij een woord.';
+        }
+        // Latijnse naam (getoond met lang="la") en groep (metaal, niet-metaal): alleen bij scheikunde, beide optioneel.
+        foreach (['latijn' => [80, 'De Latijnse naam'], 'groep' => [40, 'De groep']] as $veld => [$max, $label]) {
+            $w = $it[$veld] ?? null;
+            $w = $w === null ? '' : to_tekst($w);
+            if ($w === null || mb_strlen($w) > $max) {
+                $f["$k.$veld"] = "$label is tekst, hooguit $max tekens.";
+            } elseif ($w !== '' && !$sk) {
+                $f["$k.$veld"] = "$label hoort alleen bij scheikunde.";
+            } elseif ($sk && $veld === 'groep') {
+                $uit['groep'] = $w;       // altijd aanwezig, zoals in het gezaaide thema
+            } elseif ($w !== '') {
+                $uit[$veld] = $w;
+            }
         }
         if ($soort === 'vervoeging-zin' || $soort === 'vervoeging-kort') {
             $ww = to_tekst($it['werkwoord'] ?? null);
@@ -433,6 +455,9 @@ function to_thema_uit_verzoek($t): array
     $compleet = 0;
     if (!is_array($rijtjes) || !array_is_list($rijtjes) || count($rijtjes) > TO_MAX_RIJTJES) {
         $f['rijtjes'] = 'Hooguit ' . TO_MAX_RIJTJES . ' rijtjes, als lijst.';
+        $rijtjes = [];
+    } elseif ($sk && $rijtjes) {
+        $f['rijtjes'] = 'Bij scheikunde geen rijtjes.';
         $rijtjes = [];
     }
     $gezien = [];
@@ -807,6 +832,9 @@ function to_sk_zaai(): void
         return;
     }
     $klaar = true;
+    if (to_sk_van_app()) {
+        return;   // de app beheert scheikunde: niet meer zaaien, ook niet als het thema daar is verwijderd
+    }
     $bestand = json_decode((string)@file_get_contents(__DIR__ . '/scheikunde-elementen.json'), true);
     if (!is_array($bestand) || !is_int($bestand['versie'] ?? null) || empty($bestand['items'])) {
         error_log('taaloefenen: scheikunde-elementen.json ontbreekt of klopt niet');
@@ -817,8 +845,9 @@ function to_sk_zaai(): void
     $st->execute([TO_SK_UID]);
     $oud = $st->fetchColumn();
     if ($oud !== false) {
-        $oud_versie = json_decode((string)$oud, true)['versie'] ?? 0;
-        if ($oud_versie >= $bestand['versie']) {
+        $oud_inhoud = json_decode((string)$oud, true);
+        // Zonder versie komt de rij uit de app (api/themas.php): nooit overschrijven.
+        if (!is_int($oud_inhoud['versie'] ?? null) || $oud_inhoud['versie'] >= $bestand['versie']) {
             return;
         }
     }
@@ -845,10 +874,29 @@ function to_sk_zaai(): void
               VALUES (?, 'scheikunde', ?, ?, 'openbaar', NULL, 0, NULL, ?, ?, ?)";
         $pdo->prepare($sql)->execute([TO_SK_UID, (string)$bestand['naam'], (string)$bestand['slug'], $json, $aantallen, time()]);
     } else {
+        // Alleen als de rij nog precies de gezaaide is: een opslaan uit de app tussendoor wint.
         $pdo->prepare("UPDATE to_thema SET taal = 'scheikunde', naam = ?, slug = ?, zichtbaarheid = 'openbaar', code = NULL,
-                       inhoud = ?, aantallen = ?, bijgewerkt = ? WHERE uid = ?")
-            ->execute([(string)$bestand['naam'], (string)$bestand['slug'], $json, $aantallen, time(), TO_SK_UID]);
+                       inhoud = ?, aantallen = ?, bijgewerkt = ? WHERE uid = ? AND inhoud = ?")
+            ->execute([(string)$bestand['naam'], (string)$bestand['slug'], $json, $aantallen, time(), TO_SK_UID, (string)$oud]);
     }
+}
+
+/**
+ * Beheert de app scheikunde al? Vanaf het eerste opslaan van een scheikundethema via api/themas.php staat in
+ * to_instelling de regel sk_bron = app; daarna zaait de site niet meer. Terug naar zaaien:
+ * DELETE FROM to_instelling WHERE naam = 'sk_bron';
+ */
+function to_sk_van_app(): bool
+{
+    $st = to_db()->prepare('SELECT waarde FROM to_instelling WHERE naam = ?');
+    $st->execute(['sk_bron']);
+    return $st->fetchColumn() === 'app';
+}
+
+/** Legt vast dat de app scheikunde beheert (binnen de transactie van het opslaan). Twee keer tegelijk: één regel. */
+function to_sk_zet_app(PDO $pdo): void
+{
+    $pdo->exec((ap_is_sqlite($pdo) ? 'INSERT OR IGNORE' : 'INSERT IGNORE') . " INTO to_instelling (naam, waarde) VALUES ('sk_bron', 'app')");
 }
 
 /**

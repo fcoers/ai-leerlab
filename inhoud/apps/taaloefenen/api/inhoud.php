@@ -17,7 +17,7 @@ $taal = $_GET['taal'] ?? null;
 
 if (is_string($code)) {
     $t = to_thema_op_code($code);
-    if (!$t) {
+    if (!$t || !to_is_vak($t['taal'])) {   // een privé-scheikundethema met de schakelaar uit bestaat niet
         ap_fout(404, 'Deze link werkt niet (meer). Vraag je docent om de goede link.', 'onbekend_thema');
     }
     ap_json(['ok' => true, 'taal' => $t['taal'], 'themas' => [to_voor_browser($t)]]);

@@ -1,0 +1,2 @@
+# Alleen voor PHP zelf. De PHP-bestanden beschermen zichzelf ook (WS-controle).
+Require all denied

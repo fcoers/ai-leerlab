@@ -33,8 +33,8 @@ const WO_TIJD_TOTAAL = 20.0;           // alles samen, seconden
 const WO_OPNIEUW_MIN = 4.0;            // een laag met een snelle fout (5xx, verbinding weg) één keer opnieuw, als er nog zoveel s over is
 const WO_DEEL_TTL = 3600;              // lagen die wel binnen waren bij een mislukte tegel: een uur bewaard, Opnieuw haalt alleen de rest
 const WO_DEEL_MAX = 300;               // hooguit zoveel deelbestanden tegelijk (het uurlijkse opruimen haalt ze weg)
-const WO_MAX_LIJN = 20000000;          // bytes over de lijn, alle bronnen samen (gecomprimeerd)
-const WO_MAX_ANTWOORD = 30000000;      // bytes per antwoord, ontpakt
+const WO_MAX_LIJN = 40000000;          // bytes over de lijn, alle bronnen samen (gecomprimeerd); Moerdijk: wegdeel alleen al 19 MB
+const WO_MAX_ANTWOORD = 64000000;      // bytes per antwoord, ontpakt; Moerdijk: wegdeel 53 MB (wegvlakken van 2 MB per stuk)
 const WO_MAX_PAGINAS = 3;              // per BGT-laag
 const WO_CACHE_MAX = 200000000;        // bytes; de opruimtaak snoeit de minst gebruikte eerst
 const WO_LEEFTIJD = 180 * 86400;       // daarna opnieuw ophalen (de BGT verandert)
@@ -395,7 +395,8 @@ function wo_haal_alles(int $x, int $y, callable $verwerk, ?array $lagen = null):
                     continue;
                 }
                 $fout[$sleutel] = $info['result'] === CURLE_OPERATION_TIMEDOUT ? 'tijd'
-                    : ($info['result'] !== CURLE_OK ? curl_strerror($info['result']) : 'http ' . $code);
+                    : ($info['result'] === CURLE_WRITE_ERROR ? 'te groot'
+                    : ($info['result'] !== CURLE_OK ? curl_strerror($info['result']) : 'http ' . $code));
                 continue;
             }
             $volgende = wo_per_feature($tekst, fn(array $f) => $verwerk($sleutel, $f));
@@ -731,7 +732,7 @@ function wo_bouw(int $X, int $Y, ?string $map = null): array
     $bgt_fout = array_diff_key($r['fout'], ['3dbag' => 1]);
     if ($bgt_fout) {
         error_log('warehouse-simulatie omgeving ' . $X . ',' . $Y . ': ' . json_encode($r['fout']) . ' na ' . $r['tijd'] . ' s');
-        $dicht = ($r['fout']['totaal'] ?? '') === 'te groot' || in_array('te veel pagina\'s', $bgt_fout, true);
+        $dicht = in_array('te groot', $bgt_fout, true) || in_array('te veel pagina\'s', $bgt_fout, true);
         if (!$dicht && $map !== null && count((array)glob($map . '/deel-*')) < WO_DEEL_MAX) {
             foreach ($r['klaar'] as $laag => $_) {
                 $tmp = $deelpad($laag) . '.' . getmypid() . '.tmp';

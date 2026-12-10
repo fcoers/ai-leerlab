@@ -25,11 +25,17 @@ $pad = wo_cachepad($map, $x, $y);
 if ($kop = wo_lees_kop($pad)) {
     wo_stuur($pad, $kop, 'cache');
 }
+if (wo_is_groot($pad)) {                 // eerder te dicht bebouwd gebleken: meteen, zonder slot, rem of PDOK
+    wo_te_groot('onthouden');
+}
 $slot = wo_slot_sleutel($map, $pad);
 if ($kop = wo_lees_kop($pad)) {          // een ander verzoek haalde hem net op
     wo_stuur($pad, $kop, 'cache');
 }
-$plek = wo_ophaalplek($map);            // eerst een plek (wacht even), dan pas tellen: wie op druk stuit, telt niet
+if (wo_is_groot($pad)) {
+    wo_te_groot('onthouden');
+}
+$plek = wo_ophaalplek($map, WO_WACHT_PLEK);            // eerst een plek (wacht even), dan pas tellen: wie op druk stuit, telt niet
 if (!ap_rem('ws-omg-nieuw', WO_NIEUW_MAX, WO_NIEUW_VENSTER)) {
     header('Retry-After: ' . max(1, WO_NIEUW_VENSTER - time() % WO_NIEUW_VENSTER));
     ap_json(['ok' => false, 'code' => 'te_veel', 'fout' => 'Er worden nu veel nieuwe plekken opgevraagd. Over een minuut lukt het weer; de casuslocaties werken altijd.'], 429);
@@ -39,11 +45,14 @@ if (!ap_rem('ws-omg-nieuw', WO_NIEUW_MAX, WO_NIEUW_VENSTER)) {
 $uit = wo_bouw($x, $y, $map);
 flock($plek, LOCK_UN);
 if (isset($uit['fout'])) {
-    $melding = $uit['fout'] === 'te_groot' ? 'Hier staat te veel op de kaart om op te halen, zoals in een woonwijk of binnenstad. Kies een plek op een bedrijventerrein.' : 'De kaartdienst (PDOK) reageert nu niet. Probeer het straks opnieuw.';
+    if ($uit['fout'] === 'te_groot') {
+        wo_onthoud_groot($pad, $uit['ttl_groot'] ?? WO_GROOT_TTL);
+        wo_te_groot($uit['reden'] ?? '');
+    }
     if (isset($uit['reden']) && !headers_sent()) {
         header('X-Omgeving-Reden: ' . $uit['reden']);   // welke laag en waarom (tijd, http 503, ...): voor controle, zonder gegevens
     }
-    ap_fout(502, $melding, $uit['fout'] === 'te_groot' ? 'te_groot' : 'bron');
+    ap_fout(502, 'De kaartdienst (PDOK) reageert nu niet. Probeer het straks opnieuw.', 'bron');
 }
 wo_schrijf($pad, json_encode($uit['data'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $uit['ttl'], $uit['cc'], $uit['hoogte']);
 if ($kop = wo_lees_kop($pad)) {

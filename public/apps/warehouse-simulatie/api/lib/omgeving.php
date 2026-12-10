@@ -29,7 +29,10 @@ const WO_SLEUTELSLOTEN = 64;           // vaste slotbestanden voor gelijktijdige
 const WO_LAND = __DIR__ . '/nl-land.bin';   // landmasker, 1 km, gemaakt met server/tools/maak_landmasker.py
 // Tijd (herstel 10-12): PDOK's BGT-API doet over een verse laag vaak 5 tot 20 s en soms langer. Eén klok voor alles
 // samen; elke pagina mag de tijd gebruiken die nog over is. De app wacht 25 s, dus 20 s ophalen laat ruimte voor de rest.
-const WO_TIJD_TOTAAL = 20.0;           // alles samen, seconden
+const WO_TIJD_TOTAAL = 17.0;           // ophalen klaar uiterlijk zoveel s na binnenkomst van het verzoek (wachten telt mee); de app wacht 25 s
+const WO_WACHT_PLEK = 3.0;             // hooguit zo lang wachten op een vrije ophaalplek
+const WO_PANDEN_DICHT = 1000;          // meer panden in de tegel (BAG-telling, 0,3 s): woonwijk of binnenstad, meteen te_groot
+const WO_GROOT_TTL = 30 * 86400;       // te_groot onthouden per tegel (alleen bij de telling of een echte groottegrens)
 const WO_OPNIEUW_MIN = 4.0;            // een laag met een snelle fout (5xx, verbinding weg) één keer opnieuw, als er nog zoveel s over is
 const WO_DEEL_TTL = 3600;              // lagen die wel binnen waren bij een mislukte tegel: een uur bewaard, Opnieuw haalt alleen de rest
 const WO_DEEL_MAX = 300;               // hooguit zoveel deelbestanden tegelijk (het uurlijkse opruimen haalt ze weg)
@@ -47,6 +50,7 @@ const WO_STANDAARDHOOGTE = 6.0;
 
 const WO_BGT = 'https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/';   // zo staat hij ook in de volgende-pagina-links
 const WO_3DBAG = 'https://data.3dbag.nl/api/BAG3D/wfs';
+const WO_BAG = 'https://service.pdok.nl/lv/bag/wfs/v2_0';                  // alleen een telling (resultType=hits), geen gegevens
 const WO_LAGEN = ['begroeidterreindeel', 'onbegroeidterreindeel', 'ondersteunendwegdeel', 'wegdeel', 'waterdeel',
     'ondersteunendwaterdeel', 'pand', 'vegetatieobject_punt', 'openbareruimtelabel'];
 
@@ -64,9 +68,9 @@ function wo_bronnen(): array
 {
     $test = PHP_SAPI === 'cli-server' ? (string)getenv('WS_OMG_TEST_BRON') : '';
     if ($test !== '' && preg_match('#^http://127\.0\.0\.1:\d+$#', $test)) {
-        return ['bgt' => $test . '/bgt/', '3dbag' => $test . '/3dbag', 'test' => true];
+        return ['bgt' => $test . '/bgt/', '3dbag' => $test . '/3dbag', 'bag' => $test . '/bag', 'test' => true];
     }
-    return ['bgt' => WO_BGT, '3dbag' => WO_3DBAG, 'test' => false];
+    return ['bgt' => WO_BGT, '3dbag' => WO_3DBAG, 'bag' => WO_BAG, 'test' => false];
 }
 
 /** Map voor de cache: 'omgeving_cache' uit de config, anders naast apps-config.php (buiten de webroot). */
@@ -220,7 +224,7 @@ function wo_slot_sleutel(string $map, string $pad)
     if (!$fh) {
         wo_druk();
     }
-    $tot = microtime(true) + WO_TIJD_TOTAAL + 2;
+    $tot = wo_begin() + WO_TIJD_TOTAAL;   // langer wachten heeft geen zin: dan haalt dit verzoek de 25 s van de app niet
     while (!flock($fh, LOCK_EX | LOCK_NB)) {
         if (microtime(true) > $tot) {
             fclose($fh);
@@ -231,10 +235,10 @@ function wo_slot_sleutel(string $map, string $pad)
     return $fh;
 }
 
-/** Een van de twee ophaalplekken; zijn ze bezet, dan even wachten (hooguit 5 s) en anders 503 druk. */
-function wo_ophaalplek(string $map, float $wacht = 5.0)
+/** Een van de twee ophaalplekken; zijn ze bezet, dan even wachten (hooguit 3 s) en anders 503 druk. */
+function wo_ophaalplek(string $map, float $wacht = WO_WACHT_PLEK)
 {
-    $tot = microtime(true) + $wacht;
+    $tot = min(microtime(true) + $wacht, wo_begin() + WO_TIJD_TOTAAL - 6);   // daarna is er te weinig tijd om op te halen
     do {
         for ($i = 0; $i < WO_SLOTS; $i++) {
             $fh = fopen($map . '/slot-' . $i . '.lock', 'c');
@@ -258,6 +262,68 @@ function wo_druk(): void
     ap_json(['ok' => false, 'code' => 'druk', 'fout' => 'Het is even druk. Probeer het over een paar seconden opnieuw.'], 503);
 }
 
+/** Binnenkomst van het verzoek: de klok voor wachten en ophalen samen. */
+function wo_begin(): float
+{
+    static $t = null;
+    return $t ??= (float)($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true));
+}
+
+/** Negatieve cache: deze tegel bleek te dicht bebouwd. Inhoud: tot wanneer dat geldt. */
+function wo_groot_pad(string $pad): string
+{
+    return substr($pad, 0, -4) . '.groot';
+}
+
+function wo_is_groot(string $pad): bool
+{
+    return (int)@file_get_contents(wo_groot_pad($pad)) > time();
+}
+
+function wo_onthoud_groot(string $pad, int $ttl = WO_GROOT_TTL): void
+{
+    @file_put_contents(wo_groot_pad($pad), (string)(time() + $ttl), LOCK_EX);
+}
+
+function wo_te_groot(string $reden): void
+{
+    if (PHP_SAPI !== 'cli' && !headers_sent()) {
+        header('X-Omgeving-Reden: ' . ($reden !== '' ? $reden : 'te groot'));
+        header('Cache-Control: public, max-age=3600');   // ook de browser hoeft het niet steeds opnieuw te vragen
+    }
+    ap_fout(502, 'Hier staat te veel op de kaart om op te halen, zoals in een woonwijk of binnenstad. Kies een plek op een bedrijventerrein.', 'te_groot');
+}
+
+/**
+ * Panden in de tegel tellen bij de BAG (WFS, resultType=hits: alleen een getal, rond 0,3 s). BGT-lagen in een woonwijk
+ * doen bij PDOK vaak meer dan 20 s over de eerste pagina; deze telling zegt het in een fractie daarvan. Null als de
+ * telling niet lukt: dan gewoon ophalen.
+ */
+function wo_tel_panden(int $x, int $y): ?int
+{
+    $b = wo_bronnen();
+    $R = WO_STRAAL;
+    $url = $b['bag'] . '?' . http_build_query(['service' => 'WFS', 'version' => '2.0.0', 'request' => 'GetFeature',
+        'typeNames' => 'bag:pand', 'resultType' => 'hits',
+        'bbox' => ($x - $R) . ',' . ($y - $R) . ',' . ($x + $R) . ',' . ($y + $R) . ',urn:ogc:def:crs:EPSG::28992']);
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROTOCOLS => $b['test'] ? CURLPROTO_HTTP : CURLPROTO_HTTPS,
+        CURLOPT_TIMEOUT_MS => 3000,
+        CURLOPT_CONNECTTIMEOUT_MS => 2000,
+        CURLOPT_USERAGENT => 'warehouse-simulatie/1 (ai-leerlab.nl)',
+    ]);
+    $t = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    unset($ch);
+    if (!is_string($t) || ($code !== 200 && $code !== 206) || !preg_match('/numberMatched="(\d+)"/', substr($t, 0, 4096), $m)) {
+        return null;
+    }
+    return (int)$m[1];
+}
+
 /** Opruimen (geplande taak): verlopen en oude weg, losse tijdelijke en deelbestanden weg, daarna snoeien tot 200 MB. */
 function wo_opruimen(?string $map = null): array
 {
@@ -269,7 +335,8 @@ function wo_opruimen(?string $map = null): array
         $naam = basename($pad);
         $oud = $nu - (int)@filemtime($pad);
         if (str_ends_with($naam, '.tmp') && $oud > 3600 || str_ends_with($naam, '.wso.lock') && $oud > 86400
-            || str_starts_with($naam, 'deel-') && $oud > WO_DEEL_TTL) {
+            || str_starts_with($naam, 'deel-') && $oud > WO_DEEL_TTL
+            || str_ends_with($naam, '.groot') && (int)@file_get_contents($pad) <= $nu) {
             @unlink($pad) && $uit['weg']++;
         } elseif (str_ends_with($naam, '.wso')) {
             if (wo_lees_kop($pad) === null) {
@@ -307,6 +374,7 @@ function wo_haal_alles(int $x, int $y, callable $verwerk, ?array $lagen = null):
 {
     $lagen ??= [...WO_LAGEN, '3dbag'];
     $start = microtime(true);
+    $eind = PHP_SAPI === 'cli' ? $start + WO_TIJD_TOTAAL : wo_begin() + WO_TIJD_TOTAAL;   // cli: casusbestanden, per punt
     $b = wo_bronnen();
     $R = WO_STRAAL;
     $rd = 'http://www.opengis.net/def/crs/EPSG/0/28992';
@@ -331,7 +399,7 @@ function wo_haal_alles(int $x, int $y, callable $verwerk, ?array $lagen = null):
     $paginas = [];
     $fout = [];
     $opnieuw = [];
-    $nieuw = function (string $sleutel, string $url) use (&$handles, &$bodies, &$lijn, &$te_veel, $mh, $b, $start) {
+    $nieuw = function (string $sleutel, string $url) use (&$handles, &$bodies, &$lijn, &$te_veel, $mh, $b, $eind) {
         $ch = curl_init($url);
         $id = (int)spl_object_id($ch);
         $bodies[$id] = '';
@@ -340,7 +408,7 @@ function wo_haal_alles(int $x, int $y, callable $verwerk, ?array $lagen = null):
             CURLOPT_RETURNTRANSFER => false,
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_PROTOCOLS => $b['test'] ? CURLPROTO_HTTP : CURLPROTO_HTTPS,
-            CURLOPT_TIMEOUT_MS => max(1000, (int)(($start + WO_TIJD_TOTAAL - microtime(true)) * 1000)),
+            CURLOPT_TIMEOUT_MS => max(500, (int)(($eind - microtime(true)) * 1000)),
             CURLOPT_CONNECTTIMEOUT_MS => 3000,
             CURLOPT_ENCODING => '',
             CURLOPT_USERAGENT => 'warehouse-simulatie/1 (ai-leerlab.nl)',
@@ -388,7 +456,7 @@ function wo_haal_alles(int $x, int $y, callable $verwerk, ?array $lagen = null):
                 // Snelle fout (PDOK even weg, 5xx, 429): één keer opnieuw als er tijd over is. Niet bij te traag of te groot.
                 $snel = $info['result'] === CURLE_OK ? $code >= 500 || $code === 429
                     : !in_array($info['result'], [CURLE_OPERATION_TIMEDOUT, CURLE_WRITE_ERROR, CURLE_ABORTED_BY_CALLBACK], true);
-                if ($snel && !$te_veel && empty($opnieuw[$sleutel]) && microtime(true) - $start < WO_TIJD_TOTAAL - WO_OPNIEUW_MIN) {
+                if ($snel && !$te_veel && empty($opnieuw[$sleutel]) && $eind - microtime(true) > WO_OPNIEUW_MIN) {
                     $opnieuw[$sleutel] = true;
                     $nieuw($sleutel, $url);
                     $loopt = true;
@@ -421,7 +489,10 @@ function wo_haal_alles(int $x, int $y, callable $verwerk, ?array $lagen = null):
             }
             $klaar[$sleutel] = true;
         }
-        if (microtime(true) - $start > WO_TIJD_TOTAAL) {
+        if (array_intersect(array_diff_key($fout, ['3dbag' => 1]), ['te veel pagina\'s', 'te groot'])) {
+            break;   // te dicht bebouwd: de rest hoeft niet meer, de ophaalplek komt meteen vrij
+        }
+        if (microtime(true) > $eind) {
             $fout['totaal'] = 'te traag';
             break;
         }
@@ -725,6 +796,12 @@ function wo_bouw(int $X, int $Y, ?string $map = null): array
             }
         }
     }
+    // Eerst tellen (0,3 s): een woonwijk of binnenstad haalt de BGT nooit binnen de tijd en houdt anders 17 s een
+    // ophaalplek bezet. Liggen er al deelbestanden, dan kwam de tegel eerder door de telling heen.
+    $telling = $al ? null : wo_tel_panden($X, $Y);
+    if ($telling !== null && $telling > WO_PANDEN_DICHT) {
+        return ['fout' => 'te_groot', 'ttl_groot' => WO_GROOT_TTL, 'reden' => 'panden=' . $telling];
+    }
     $r = wo_haal_alles($X, $Y, $verwerk, array_values(array_diff($alle, array_keys($al))));
     foreach ($r['fout'] as $laag => $_) {
         unset($deel[$laag]);   // half binnen (een pagina wel, de volgende niet): niet gebruiken
@@ -732,6 +809,9 @@ function wo_bouw(int $X, int $Y, ?string $map = null): array
     $bgt_fout = array_diff_key($r['fout'], ['3dbag' => 1]);
     if ($bgt_fout) {
         error_log('warehouse-simulatie omgeving ' . $X . ',' . $Y . ': ' . json_encode($r['fout']) . ' na ' . $r['tijd'] . ' s');
+        // te_groot alleen bij een echte grens (te veel pagina's, te groot). Een afgelopen klok is altijd bron: ook een
+        // bedrijventerrein met een fijn wegennet bladert, en daar haalt Opnieuw met de deelbestanden de rest wel op
+        // (Kurt ronde 4, Amsterdam Sloterdijk).
         $dicht = in_array('te groot', $bgt_fout, true) || in_array('te veel pagina\'s', $bgt_fout, true);
         if (!$dicht && $map !== null && count((array)glob($map . '/deel-*')) < WO_DEEL_MAX) {
             foreach ($r['klaar'] as $laag => $_) {
@@ -745,7 +825,11 @@ function wo_bouw(int $X, int $Y, ?string $map = null): array
         foreach ($r['fout'] as $laag => $w) {
             $reden[] = $laag . '=' . preg_replace('/[^a-z0-9 ]/', '', strtolower((string)$w));
         }
-        return ['fout' => $dicht ? 'te_groot' : 'bron', 'reden' => substr(implode(', ', $reden), 0, 300)];
+        if ($telling !== null) {
+            $reden[] = 'panden=' . $telling;
+        }
+        return ['fout' => $dicht ? 'te_groot' : 'bron', 'ttl_groot' => WO_GROOT_TTL,
+            'reden' => substr(implode(', ', $reden), 0, 300)];
     }
     if ($map !== null) {
         foreach ($alle as $laag) {

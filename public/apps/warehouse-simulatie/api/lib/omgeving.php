@@ -27,8 +27,12 @@ const WO_NIEUW_VENSTER = 60;           // seconden; vol is dus hooguit een minuu
 const WO_SLOTS = 2;                    // ophaalacties tegelijk
 const WO_SLEUTELSLOTEN = 64;           // vaste slotbestanden voor gelijktijdige vragers op één tegel (geen bestand per punt)
 const WO_LAND = __DIR__ . '/nl-land.bin';   // landmasker, 1 km, gemaakt met server/tools/maak_landmasker.py
-const WO_TIJD_BRON_MS = 5000;          // per bron (per pagina)
+// Tijd (herstel 10-12): PDOK's BGT-API doet over een verse laag vaak 5 tot 20 s en soms langer. Eén klok voor alles
+// samen; elke pagina mag de tijd gebruiken die nog over is. De app wacht 25 s, dus 20 s ophalen laat ruimte voor de rest.
 const WO_TIJD_TOTAAL = 20.0;           // alles samen, seconden
+const WO_OPNIEUW_MIN = 4.0;            // een laag met een snelle fout (5xx, verbinding weg) één keer opnieuw, als er nog zoveel s over is
+const WO_DEEL_TTL = 3600;              // lagen die wel binnen waren bij een mislukte tegel: een uur bewaard, Opnieuw haalt alleen de rest
+const WO_DEEL_MAX = 300;               // hooguit zoveel deelbestanden tegelijk (het uurlijkse opruimen haalt ze weg)
 const WO_MAX_LIJN = 20000000;          // bytes over de lijn, alle bronnen samen (gecomprimeerd)
 const WO_MAX_ANTWOORD = 30000000;      // bytes per antwoord, ontpakt
 const WO_MAX_PAGINAS = 3;              // per BGT-laag
@@ -254,7 +258,7 @@ function wo_druk(): void
     ap_json(['ok' => false, 'code' => 'druk', 'fout' => 'Het is even druk. Probeer het over een paar seconden opnieuw.'], 503);
 }
 
-/** Opruimen (geplande taak): verlopen en oude weg, losse tijdelijke bestanden weg, daarna snoeien tot 200 MB. */
+/** Opruimen (geplande taak): verlopen en oude weg, losse tijdelijke en deelbestanden weg, daarna snoeien tot 200 MB. */
 function wo_opruimen(?string $map = null): array
 {
     $map = $map ?? wo_cachemap();
@@ -264,7 +268,8 @@ function wo_opruimen(?string $map = null): array
     foreach ((array)glob($map . '/*') as $pad) {
         $naam = basename($pad);
         $oud = $nu - (int)@filemtime($pad);
-        if (str_ends_with($naam, '.tmp') && $oud > 3600 || str_ends_with($naam, '.wso.lock') && $oud > 86400) {
+        if (str_ends_with($naam, '.tmp') && $oud > 3600 || str_ends_with($naam, '.wso.lock') && $oud > 86400
+            || str_starts_with($naam, 'deel-') && $oud > WO_DEEL_TTL) {
             @unlink($pad) && $uit['weg']++;
         } elseif (str_ends_with($naam, '.wso')) {
             if (wo_lees_kop($pad) === null) {
@@ -295,22 +300,28 @@ function wo_opruimen(?string $map = null): array
 /**
  * Haalt alle bronnen parallel op. Geeft per sleutel de ontpakte tekst (of null bij een fout). BGT-lagen met een volgende
  * pagina krijgen die erbij (zelfde host en pad, hooguit WO_MAX_PAGINAS). Stopt alles na WO_TIJD_TOTAAL of boven
- * WO_MAX_LIJN over de lijn.
+ * WO_MAX_LIJN over de lijn. $lagen: welke sleutels (BGT-lagen en '3dbag') nog nodig zijn; de rest ligt al in een deelbestand.
+ * Elke pagina krijgt de tijd die van de totale klok over is; een laag met een snelle fout gaat één keer opnieuw.
  */
-function wo_haal_alles(int $x, int $y, callable $verwerk): array
+function wo_haal_alles(int $x, int $y, callable $verwerk, ?array $lagen = null): array
 {
+    $lagen ??= [...WO_LAGEN, '3dbag'];
+    $start = microtime(true);
     $b = wo_bronnen();
     $R = WO_STRAAL;
     $rd = 'http://www.opengis.net/def/crs/EPSG/0/28992';
     $bbox = ($x - $R) . ',' . ($y - $R) . ',' . ($x + $R) . ',' . ($y + $R);
     $taken = [];
-    foreach (WO_LAGEN as $laag) {
+    foreach (array_intersect(WO_LAGEN, $lagen) as $laag) {
         $taken[$laag] = $b['bgt'] . $laag . '/items?' . http_build_query(['bbox' => $bbox, 'bbox-crs' => $rd, 'crs' => $rd, 'limit' => 1000, 'f' => 'json']);
     }
     // 3DBAG: alleen id en hoogtes, geen geometrie (de omtrek komt uit de BGT en sluit zo aan op de wegen).
-    $taken['3dbag'] = $b['3dbag'] . '?' . http_build_query(['service' => 'WFS', 'version' => '2.0.0', 'request' => 'GetFeature',
+    $bag = $b['3dbag'] . '?' . http_build_query(['service' => 'WFS', 'version' => '2.0.0', 'request' => 'GetFeature',
         'typeNames' => 'BAG3D:lod12', 'outputFormat' => 'application/json', 'srsName' => 'EPSG:28992', 'count' => 5000,
         'propertyName' => 'identificatie,b3_h_70p,b3_h_maaiveld', 'bbox' => $bbox . ',EPSG:28992']);
+    if (in_array('3dbag', $lagen, true)) {
+        $taken['3dbag'] = $bag;
+    }
 
     $mh = curl_multi_init();
     $lijn = [];          // bytes over de lijn per handle
@@ -319,7 +330,8 @@ function wo_haal_alles(int $x, int $y, callable $verwerk): array
     $bodies = [];
     $paginas = [];
     $fout = [];
-    $nieuw = function (string $sleutel, string $url) use (&$handles, &$bodies, &$lijn, &$te_veel, $mh, $b) {
+    $opnieuw = [];
+    $nieuw = function (string $sleutel, string $url) use (&$handles, &$bodies, &$lijn, &$te_veel, $mh, $b, $start) {
         $ch = curl_init($url);
         $id = (int)spl_object_id($ch);
         $bodies[$id] = '';
@@ -328,7 +340,7 @@ function wo_haal_alles(int $x, int $y, callable $verwerk): array
             CURLOPT_RETURNTRANSFER => false,
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_PROTOCOLS => $b['test'] ? CURLPROTO_HTTP : CURLPROTO_HTTPS,
-            CURLOPT_TIMEOUT_MS => WO_TIJD_BRON_MS,
+            CURLOPT_TIMEOUT_MS => max(1000, (int)(($start + WO_TIJD_TOTAAL - microtime(true)) * 1000)),
             CURLOPT_CONNECTTIMEOUT_MS => 3000,
             CURLOPT_ENCODING => '',
             CURLOPT_USERAGENT => 'warehouse-simulatie/1 (ai-leerlab.nl)',
@@ -358,7 +370,6 @@ function wo_haal_alles(int $x, int $y, callable $verwerk): array
         $paginas[$k] = 1;
     }
 
-    $start = microtime(true);
     $klaar = [];
     do {
         $st = curl_multi_exec($mh, $loopt);
@@ -374,7 +385,17 @@ function wo_haal_alles(int $x, int $y, callable $verwerk): array
             unset($bodies[$id], $handles[$id]);
             curl_multi_remove_handle($mh, $ch);
             if ($info['result'] !== CURLE_OK || $code !== 200) {
-                $fout[$sleutel] = $info['result'] !== CURLE_OK ? curl_strerror($info['result']) : 'http ' . $code;
+                // Snelle fout (PDOK even weg, 5xx, 429): één keer opnieuw als er tijd over is. Niet bij te traag of te groot.
+                $snel = $info['result'] === CURLE_OK ? $code >= 500 || $code === 429
+                    : !in_array($info['result'], [CURLE_OPERATION_TIMEDOUT, CURLE_WRITE_ERROR, CURLE_ABORTED_BY_CALLBACK], true);
+                if ($snel && !$te_veel && empty($opnieuw[$sleutel]) && microtime(true) - $start < WO_TIJD_TOTAAL - WO_OPNIEUW_MIN) {
+                    $opnieuw[$sleutel] = true;
+                    $nieuw($sleutel, $url);
+                    $loopt = true;
+                    continue;
+                }
+                $fout[$sleutel] = $info['result'] === CURLE_OPERATION_TIMEDOUT ? 'tijd'
+                    : ($info['result'] !== CURLE_OK ? curl_strerror($info['result']) : 'http ' . $code);
                 continue;
             }
             $volgende = wo_per_feature($tekst, fn(array $f) => $verwerk($sleutel, $f));
@@ -410,7 +431,7 @@ function wo_haal_alles(int $x, int $y, callable $verwerk): array
     } while ($loopt || $handles);
     foreach ($handles as [$ch, $sleutel]) {
         curl_multi_remove_handle($mh, $ch);
-        $fout[$sleutel] = $fout[$sleutel] ?? 'afgebroken';
+        $fout[$sleutel] = $fout[$sleutel] ?? (($fout['totaal'] ?? '') === 'te traag' ? 'tijd' : 'afgebroken');
     }
     curl_multi_close($mh);
     return ['klaar' => $klaar, 'fout' => $fout, 'tijd' => round(microtime(true) - $start, 2)];
@@ -593,26 +614,30 @@ function wo_polys(?array $g, int $X, int $Y, bool $knip = true): array
     return $uit;
 }
 
-/** Bouwt de kaart rond (x, y). Geeft [data, ttl, cc, hoogte] of stopt met 502 als een BGT-laag ontbreekt. */
-function wo_bouw(int $X, int $Y): array
+/**
+ * Bouwt de kaart rond (x, y). Geeft [data, ttl, cc, hoogte], of ['fout' => te_groot|bron, 'reden' => ...] als een
+ * BGT-laag ontbreekt. Met $map: lagen die wel binnenkwamen bij een mislukte tegel blijven een uur liggen
+ * (deel-bestanden), zodat Opnieuw alleen de lagen ophaalt die nog ontbreken. PDOK is wisselend traag; zo komt een
+ * tegel er na een of twee keer toch.
+ */
+function wo_bouw(int $X, int $Y, ?string $map = null): array
 {
     $HOOFD = ['rijbaan autosnelweg', 'rijbaan autoweg', 'rijbaan regionale weg'];
     $PAD = ['fietspad', 'voetpad', 'voetpad op trap', 'voetgangersgebied', 'ruiterpad'];
     $BOS = ['loofbos', 'naaldbos', 'gemengd bos', 'houtwal'];
     $vlak = ['groen' => [], 'bos' => [], 'kaal' => [], 'verharding' => [], 'water' => [], 'pad' => [], 'weg' => [], 'hoofdweg' => []];
-    $panden = [];
-    $bomen = [];
-    $namen = [];
-    $hoogtes = [];
+    $deel = [];   // per laag: vlak, pand, boom, naam, hoogte
     $R = WO_STRAAL;
 
-    $verwerk = function (string $laag, array $f) use (&$vlak, &$panden, &$bomen, &$namen, &$hoogtes, $X, $Y, $R, $HOOFD, $PAD, $BOS) {
+    $verwerk = function (string $laag, array $f) use (&$deel, $X, $Y, $R, $HOOFD, $PAD, $BOS) {
+        $deel[$laag] ??= ['vlak' => [], 'pand' => [], 'boom' => [], 'naam' => [], 'hoogte' => []];
+        $d = &$deel[$laag];
         do {
             $p = (array)($f['properties'] ?? []);
             if ($laag === '3dbag') {
                 $id = substr((string)($p['identificatie'] ?? ''), -16);
                 if ($id !== '' && is_numeric($p['b3_h_70p'] ?? null)) {
-                    $hoogtes[$id] = max(2.5, (float)$p['b3_h_70p'] - (float)($p['b3_h_maaiveld'] ?? 0));
+                    $d['hoogte'][$id] = max(2.5, (float)$p['b3_h_70p'] - (float)($p['b3_h_maaiveld'] ?? 0));
                 }
                 continue;
             }
@@ -637,13 +662,13 @@ function wo_bouw(int $X, int $Y): array
                     continue;
                 }
                 if ($laag === 'vegetatieobject_punt') {
-                    if (count($bomen) < 6000) {
-                        array_push($bomen, round($x, 1), round($y, 1));
+                    if (count($d['boom']) < 6000) {
+                        array_push($d['boom'], round($x, 1), round($y, 1));
                     }
                 } elseif (in_array($p['openbareruimtetype'] ?? '', ['Weg', 'Water', 'Kunstwerk'], true)) {
                     $naam = trim((string)($p['openbareruimtenaam'] ?? ''));
-                    if ($naam !== '' && mb_strlen($naam) <= 60 && !isset($namen[$naam])) {
-                        $namen[$naam] = [round($x, 1), round($y, 1), (int)round((float)($p['hoek'] ?? 0)), $naam];
+                    if ($naam !== '' && mb_strlen($naam) <= 60 && !isset($d['naam'][$naam])) {
+                        $d['naam'][$naam] = [round($x, 1), round($y, 1), (int)round((float)($p['hoek'] ?? 0)), $naam];
                     }
                 }
                 continue;
@@ -661,7 +686,7 @@ function wo_bouw(int $X, int $Y): array
                         $my += $r0[$i + 1] / $n;
                     }
                     if (hypot($mx, $my) <= WO_PAND_MAX) {
-                        $panden[] = ['id' => substr((string)($p['bag_pnd'] ?? ''), -16), 'r' => $pg];
+                        $d['pand'][] = ['id' => substr((string)($p['bag_pnd'] ?? ''), -16), 'r' => $pg];
                     }
                 }
                 continue;
@@ -682,17 +707,66 @@ function wo_bouw(int $X, int $Y): array
                 $soort = 'groen';     // ondersteunend waterdeel: oever en slootkant
             }
             foreach (wo_polys($g, $X, $Y) as $pg) {
-                $vlak[$soort][] = $pg;
+                $d['vlak'][$soort][] = $pg;
             }
         } while (false);   // continue = deze feature overslaan
     };
 
-    $r = wo_haal_alles($X, $Y, $verwerk);
+    $alle = [...WO_LAGEN, '3dbag'];
+    $deelpad = fn(string $laag) => $map . '/deel-' . WO_VERSIE . '-' . $X . '-' . $Y . '-' . $laag . '.gz';
+    $al = [];
+    if ($map !== null) {
+        foreach ($alle as $laag) {
+            $pad = $deelpad($laag);
+            if (@filemtime($pad) > time() - WO_DEEL_TTL && is_array($j = json_decode((string)@gzdecode((string)@file_get_contents($pad)), true))) {
+                $deel[$laag] = $j;
+                $al[$laag] = true;
+            }
+        }
+    }
+    $r = wo_haal_alles($X, $Y, $verwerk, array_values(array_diff($alle, array_keys($al))));
+    foreach ($r['fout'] as $laag => $_) {
+        unset($deel[$laag]);   // half binnen (een pagina wel, de volgende niet): niet gebruiken
+    }
     $bgt_fout = array_diff_key($r['fout'], ['3dbag' => 1]);
     if ($bgt_fout) {
         error_log('warehouse-simulatie omgeving ' . $X . ',' . $Y . ': ' . json_encode($r['fout']) . ' na ' . $r['tijd'] . ' s');
         $dicht = ($r['fout']['totaal'] ?? '') === 'te groot' || in_array('te veel pagina\'s', $bgt_fout, true);
-        return ['fout' => $dicht ? 'te_groot' : 'bron'];
+        if (!$dicht && $map !== null && count((array)glob($map . '/deel-*')) < WO_DEEL_MAX) {
+            foreach ($r['klaar'] as $laag => $_) {
+                $tmp = $deelpad($laag) . '.' . getmypid() . '.tmp';
+                if (@file_put_contents($tmp, gzencode(json_encode($deel[$laag] ?? ['vlak' => [], 'pand' => [], 'boom' => [], 'naam' => [], 'hoogte' => []]), 6)) === false || !@rename($tmp, $deelpad($laag))) {
+                    @unlink($tmp);
+                }
+            }
+        }
+        $reden = [];
+        foreach ($r['fout'] as $laag => $w) {
+            $reden[] = $laag . '=' . preg_replace('/[^a-z0-9 ]/', '', strtolower((string)$w));
+        }
+        return ['fout' => $dicht ? 'te_groot' : 'bron', 'reden' => substr(implode(', ', $reden), 0, 300)];
+    }
+    if ($map !== null) {
+        foreach ($alle as $laag) {
+            @unlink($deelpad($laag));
+        }
+    }
+    // Samenvoegen in vaste volgorde (zelfde kaart, of de laag nu vers was of uit een deelbestand kwam).
+    $panden = [];
+    $bomen = [];
+    $namen = [];
+    $hoogtes = (array)($deel['3dbag']['hoogte'] ?? []);
+    foreach (WO_LAGEN as $laag) {
+        $d = $deel[$laag] ?? null;
+        if (!$d) {
+            continue;
+        }
+        foreach ((array)$d['vlak'] as $soort => $lijst) {
+            array_push($vlak[$soort], ...$lijst);
+        }
+        array_push($panden, ...$d['pand']);
+        array_push($bomen, ...$d['boom']);
+        $namen += $d['naam'];
     }
     $met3d = !isset($r['fout']['3dbag']);
     $zonder = 0;

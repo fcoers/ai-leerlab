@@ -36,10 +36,13 @@ if (!ap_rem('ws-omg-nieuw', WO_NIEUW_MAX, WO_NIEUW_VENSTER)) {
 }
 @set_time_limit(40);
 @ini_set('memory_limit', '256M');
-$uit = wo_bouw($x, $y);
+$uit = wo_bouw($x, $y, $map);
 flock($plek, LOCK_UN);
 if (isset($uit['fout'])) {
     $melding = $uit['fout'] === 'te_groot' ? 'Hier staat te veel op de kaart om op te halen, zoals in een woonwijk of binnenstad. Kies een plek op een bedrijventerrein.' : 'De kaartdienst (PDOK) reageert nu niet. Probeer het straks opnieuw.';
+    if (isset($uit['reden']) && !headers_sent()) {
+        header('X-Omgeving-Reden: ' . $uit['reden']);   // welke laag en waarom (tijd, http 503, ...): voor controle, zonder gegevens
+    }
     ap_fout(502, $melding, $uit['fout'] === 'te_groot' ? 'te_groot' : 'bron');
 }
 wo_schrijf($pad, json_encode($uit['data'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $uit['ttl'], $uit['cc'], $uit['hoogte']);

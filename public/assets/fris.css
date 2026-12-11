@@ -1430,3 +1430,72 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 @media (hover: hover) { .naar-boven.zichtbaar:hover { transform: translateY(-2px); } }
 @media (min-width: 1080px) { .nb-anker { bottom: calc(24px + env(safe-area-inset-bottom)); } .naar-boven { right: 24px; } }
 @media (prefers-reduced-motion: reduce) { .naar-boven, .naar-boven.zichtbaar { transition: none; transform: none; } }
+
+/* ================= Vacatures /vacatures/ (klus 1634, mockup Vacaturepagina.html van Bram) ================= */
+/* Bouwt op /nieuws: dezelfde kop, lijstlijn en filterpillen. Nieuw: een rij met kolommen (vacature, plaats, datum),
+   het zoekveld Plaats en de regel voor een onbekende soort. Beweging: items vervagen in 200 ms op de vaste curve. */
+.vc-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 4px; }
+.vc-filter[hidden], .vc-sectie[hidden], .vc-stand[hidden], .vc-kolommen[hidden], .vc-item[hidden], .vc-leeg[hidden],
+.vc-wis[hidden], .vc-wisalles[hidden], .vc-noot[hidden], .vc-oud[hidden], .vc-weg[hidden] { display: none; }
+.vc-rij { display: flex; align-items: flex-start; gap: 8px; }
+.vc-rij > * { min-width: 0; }
+.vc-rij .fl { padding-top: 10px; }
+.vc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.vc-veld { position: relative; width: min(100%, 340px); }
+.vc-veld > svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; stroke: var(--tekst-zacht); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.vc-veld input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 48px 0 46px; border: 1px solid var(--lijnkleur); border-radius: 999px; background: var(--wit);
+  font: 500 17px/1 var(--sans); color: var(--diepgroen); transition: border-color .2s var(--rustig); -webkit-appearance: none; appearance: none; }
+.vc-veld input::placeholder { color: var(--tekst-zacht); opacity: 1; }
+.vc-veld input::-webkit-search-cancel-button { display: none; }
+.vc-veld input:hover, .vc-veld input:focus { border-color: var(--diepgroen); }
+.vc-veld input:focus-visible { outline: 3px solid var(--diepgroen); outline-offset: 3px; }
+.vc-wis { position: absolute; right: 2px; top: 50%; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--diepgroen); cursor: pointer; }
+.vc-wis:hover { background: var(--lichtgroen); }
+.vc-wis svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+
+.vc-stand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: clamp(28px, 3.4vw, 40px); }
+.vc-stand .telling { margin: 0; padding: 0; font: 600 16px/1.5 var(--sans); color: var(--diepgroen); }
+.vc-wisalles { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 16px/1 var(--sans); color: var(--diepgroen);
+  text-decoration: underline; text-decoration-skip-ink: none; text-decoration-color: var(--limoen); text-decoration-thickness: .17em; text-underline-offset: .2em; transition: text-decoration-color .2s var(--rustig); }
+.vc-wisalles:hover { text-decoration-color: var(--diepgroen); }
+.vc-noot { flex-basis: 100%; margin: 0; font: 400 15px/1.5 var(--sans); color: var(--tekst-zacht); }
+
+/* De lijst: kolommen op een breed scherm, gestapeld op een telefoon. */
+.vc-kolommen, .vc-item { display: grid; grid-template-columns: minmax(0, 1fr) 200px 136px; column-gap: 32px; }
+.vc-kolommen { margin-top: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--diepgroen); font: 700 16px/1.3 var(--sans); color: var(--diepgroen); }
+.vc-kolommen span:last-child, .vc-datum { text-align: right; }
+.vc-lijst { list-style: none; margin: 0; padding: 0; }
+.vc-item { align-items: baseline; padding: 20px 0 22px; border-bottom: 1px solid var(--lijnkleur); transition: opacity .2s var(--rustig); }
+.vc-item.weg { opacity: 0; }
+.vc-meta { margin: 0 0 6px; font: 500 15px/1.5 var(--sans); color: var(--tekst-zacht); }
+.vc-meta b { font-weight: 600; color: var(--diepgroen); }
+.vc-meta .onbekend { font-style: normal; }
+.vc-item .nw-kop { font-size: clamp(19px, 1.7vw, 21px); }
+/* Het laatste woord en de pijl blijven bij elkaar; alleen het binnenste woord krijgt de onderstreping. */
+.vc-item .nw-kop .slot { white-space: nowrap; background-image: none; }
+.vc-plaats { font: 600 17px/1.4 var(--sans); color: var(--diepgroen); overflow-wrap: anywhere; }
+.vc-plaats .geen { font-weight: 500; color: var(--tekst-zacht); }
+.vc-datum { font: 500 15px/1.4 var(--sans); color: var(--tekst-zacht); }
+
+.vc-leeg { margin-top: 20px; }
+.vc-leeg p + p { margin-top: 10px; color: var(--tekst-zacht); }
+.vc-leeg .knop { margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .vc-rij { display: block; }
+  .vc-rij .fl { display: block; margin-bottom: 8px; padding-top: 0; }
+  /* Eén rij die horizontaal scrolt, zoals op /nieuws/; 8px boven en onder zodat de focusring binnen de rij valt. */
+  .vc-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -6px calc(var(--zij) * -1); padding: 8px var(--zij); scroll-padding: 0 var(--zij); }
+  .vc-chips::-webkit-scrollbar { display: none; }
+  .vc-chips .fp { flex: none; white-space: nowrap; }
+  .vc-veld { width: 100%; }
+  .vc-kolommen { display: none; }
+  .vc-lijst { border-top: 2px solid var(--diepgroen); margin-top: 14px; }
+  .vc-item { grid-template-columns: auto minmax(0, 1fr); column-gap: 0; padding: 18px 0 20px; }
+  .vc-links { grid-column: 1 / -1; }
+  .vc-plaats { margin-top: 8px; font-size: 16px; }
+  .vc-datum { margin-top: 8px; text-align: left; }
+  .vc-datum:not(:empty)::before { content: "·"; margin: 0 8px; color: var(--tekst-zacht); }
+}
+@media (prefers-reduced-motion: reduce) { .vc-item, .vc-veld input, .vc-wisalles { transition: none; } }

@@ -1,0 +1,257 @@
+{
+ "versie": 1,
+ "gemaakt_op": "2026-12-11T06:40:00+01:00",
+ "vacatures": [
+  {
+   "id": "v-d30c338430",
+   "titel": "Afstudeeropdracht: voorraadbeheer herinrichten in het distributiecentrum",
+   "werkgever": "Vechtdal Distributie",
+   "plaats": "Ommen",
+   "sector": "logistiek",
+   "soort": "afstuderen",
+   "link": "https://example.org/vacatures/1",
+   "geplaatst": "2026-12-11"
+  },
+  {
+   "id": "v-37d6c7684e",
+   "titel": "Meewerkstage planning en transport",
+   "werkgever": "Hanzeport Warehousing",
+   "plaats": "Zwolle",
+   "sector": "logistiek",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/2",
+   "geplaatst": "2026-12-11"
+  },
+  {
+   "id": "v-9a0c4e3ec1",
+   "titel": "Junior supply chain planner",
+   "werkgever": "IJsselhaven Logistics",
+   "plaats": "Kampen",
+   "sector": "logistiek",
+   "soort": "werk",
+   "link": "https://example.org/vacatures/3",
+   "geplaatst": "2026-12-10"
+  },
+  {
+   "id": "v-885766e33f",
+   "titel": "Stage lean en procesverbetering in de productie",
+   "werkgever": "IJsselmetaal",
+   "plaats": "Zwolle",
+   "sector": "maakindustrie",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/4",
+   "geplaatst": "2026-12-10"
+  },
+  {
+   "id": "v-34ca1b7d33",
+   "titel": "Afstudeeropdracht: OEE verhogen op de spuitgietlijn",
+   "werkgever": "Regge Kunststoffen",
+   "plaats": "Almelo",
+   "sector": "maakindustrie",
+   "soort": "afstuderen",
+   "link": "https://example.org/vacatures/5",
+   "geplaatst": "2026-12-10"
+  },
+  {
+   "id": "v-15a9e518ad",
+   "titel": "Werkvoorbereider productie",
+   "werkgever": "Dinkel Machinebouw",
+   "plaats": "Enschede",
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://example.org/vacatures/6",
+   "geplaatst": "2026-12-09"
+  },
+  {
+   "id": "v-9953ff7abe",
+   "titel": "Stage warehouse-layout en pickroutes",
+   "werkgever": "Salland Fulfilment",
+   "plaats": "Raalte",
+   "sector": "logistiek",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/7",
+   "geplaatst": "2026-12-09"
+  },
+  {
+   "id": "v-9cd225f588",
+   "titel": "Medewerker procesverbetering",
+   "werkgever": "Sallandse Zuivel",
+   "plaats": "Raalte",
+   "sector": "food-productie",
+   "soort": null,
+   "link": "https://example.org/vacatures/8",
+   "geplaatst": "2026-12-09"
+  },
+  {
+   "id": "v-29453dd414",
+   "titel": "Business analist logistiek",
+   "werkgever": "Oost Koeltransport",
+   "plaats": "Deventer",
+   "sector": "logistiek",
+   "soort": "werk",
+   "link": "https://example.org/vacatures/9",
+   "geplaatst": "2026-12-08"
+  },
+  {
+   "id": "v-4f1d6117a0",
+   "titel": "Afstudeeropdracht: ritplanning met minder lege kilometers",
+   "werkgever": "Oost Koeltransport",
+   "plaats": "Deventer",
+   "sector": "logistiek",
+   "soort": "afstuderen",
+   "link": "https://example.org/vacatures/10",
+   "geplaatst": "2026-12-08"
+  },
+  {
+   "id": "v-540d4b0dd8",
+   "titel": "Stage productieplanning",
+   "werkgever": "Veluwe Bakkerij",
+   "plaats": "Apeldoorn",
+   "sector": "food-productie",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/11",
+   "geplaatst": "2026-12-08"
+  },
+  {
+   "id": "v-020026cd73",
+   "titel": "Traineeship operations",
+   "werkgever": "Twentekanaal Overslag",
+   "plaats": "Hengelo",
+   "sector": "logistiek",
+   "soort": "werk",
+   "link": "https://example.org/vacatures/12",
+   "geplaatst": "2026-12-05"
+  },
+  {
+   "id": "v-49e2ce2d17",
+   "titel": "Stage kwaliteit en lean",
+   "werkgever": "Meppeler Precisie",
+   "plaats": "Meppel",
+   "sector": "maakindustrie",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/13",
+   "geplaatst": "2026-12-05"
+  },
+  {
+   "id": "v-e5ea1a6d14",
+   "titel": "Projectleider verbetertrajecten",
+   "werkgever": "Hanze Klimaattechniek",
+   "plaats": "Zwolle",
+   "sector": "installatie",
+   "soort": null,
+   "link": "https://example.org/vacatures/14",
+   "geplaatst": "2026-12-05"
+  },
+  {
+   "id": "v-910edac2ba",
+   "titel": "Afstudeeropdracht: materiaalstroom op de werkplaats",
+   "werkgever": "Hanze Klimaattechniek",
+   "plaats": "Zwolle",
+   "sector": "installatie",
+   "soort": "afstuderen",
+   "link": "https://example.org/vacatures/15",
+   "geplaatst": "2026-12-04"
+  },
+  {
+   "id": "v-cf1b50bb94",
+   "titel": "Stage inkoop en voorraad",
+   "werkgever": "Achterhoek Elektro",
+   "plaats": "Doetinchem",
+   "sector": "installatie",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/16",
+   "geplaatst": "2026-12-04"
+  },
+  {
+   "id": "v-6f2eb9b40d",
+   "titel": "Junior logistiek engineer",
+   "werkgever": "Berkel Verpakkingen",
+   "plaats": "Apeldoorn",
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://example.org/vacatures/17",
+   "geplaatst": "2026-12-03"
+  },
+  {
+   "id": "v-577c30435f",
+   "titel": "Stage assetmanagement",
+   "werkgever": "Netbeheer IJsselland",
+   "plaats": "Zwolle",
+   "sector": "energie en water",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/18",
+   "geplaatst": "2026-12-03"
+  },
+  {
+   "id": "v-f2237832c4",
+   "titel": "Afstudeeropdracht: onderhoud plannen met data",
+   "werkgever": "Kamper Warmte",
+   "plaats": "Kampen",
+   "sector": "energie en water",
+   "soort": "afstuderen",
+   "link": "https://example.org/vacatures/19",
+   "geplaatst": "2026-12-02"
+  },
+  {
+   "id": "v-44e24e55e8",
+   "titel": "Productieleider",
+   "werkgever": "Twentse Vleeswaren",
+   "plaats": "Enschede",
+   "sector": "food-productie",
+   "soort": "werk",
+   "link": "https://example.org/vacatures/20",
+   "geplaatst": "2026-12-02"
+  },
+  {
+   "id": "v-8eee4a7ed6",
+   "titel": "Stage logistiek bij infraprojecten",
+   "werkgever": "Vecht Infra",
+   "plaats": "Dalfsen",
+   "sector": "bouwtechniek",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/21",
+   "geplaatst": "2026-12-01"
+  },
+  {
+   "id": "v-73d405ff3e",
+   "titel": "Stage sales and operations planning",
+   "werkgever": "IJsselhaven Logistics",
+   "plaats": "Kampen",
+   "sector": "logistiek",
+   "soort": "stage",
+   "link": "https://example.org/vacatures/22",
+   "geplaatst": "2026-11-28"
+  },
+  {
+   "id": "v-2b2bd9fc7f",
+   "titel": "Werkvoorbereider logistiek",
+   "werkgever": "Vecht Infra",
+   "plaats": "Dalfsen",
+   "sector": "bouwtechniek",
+   "soort": "werk",
+   "link": "https://example.org/vacatures/23",
+   "geplaatst": "2026-11-27"
+  },
+  {
+   "id": "v-d99f88a7c0",
+   "titel": "Supply chain analist",
+   "werkgever": "Regge Kunststoffen",
+   "plaats": "Almelo",
+   "sector": "maakindustrie",
+   "soort": null,
+   "link": "https://example.org/vacatures/24",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-06"
+  },
+  {
+   "id": "v-2a9a6d54eb",
+   "titel": "Afstudeeropdracht kasklimaat en energiegebruik",
+   "werkgever": "Glastuinbouw Oost",
+   "plaats": null,
+   "sector": "agrifood",
+   "soort": "afstuderen",
+   "link": "https://example.org/vacatures/25",
+   "geplaatst": "2026-12-07"
+  }
+ ]
+}

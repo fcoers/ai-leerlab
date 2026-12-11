@@ -3555,16 +3555,17 @@ def week_van(d):
 
 
 def trend_weken(per_week):
-    """Twaalf staafjes, oudste eerst; de laatste is de lopende week. Voor schermlezers staat de telling erbij."""
+    """Twaalf staafjes, oudste eerst; de laatste eindigt op het weekmoment (vrijdag 00.00), dus is niet de lopende week.
+    Daarom heet ook het laatste staafje naar zijn begindag. Voor schermlezers staat de telling erbij."""
     hoogste = max(w["berichten"] for w in per_week) or 1
     staven = []
     for i, w in enumerate(per_week):
         n = w["berichten"]
-        wanneer = "deze week" if i == len(per_week) - 1 else week_van(w["van"])
+        wanneer = week_van(w["van"])
         staven.append(f'<li style="--h:{n / hoogste:.3f}"{" class=\"nul\"" if not n else ""}>'
                       f'<span class="sr">{wanneer}: {n}</span></li>')
     return (f'<ol class="tp-weken" aria-label="Berichten per week">{"".join(staven)}</ol>\n'
-            f'        <p class="tp-as" aria-hidden="true"><span>{esc(week_van(per_week[0]["van"]))}</span><span>deze week</span></p>')
+            f'        <p class="tp-as" aria-hidden="true"><span>{esc(week_van(per_week[0]["van"]))}</span><span>{esc(week_van(per_week[-1]["van"]))}</span></p>')
 
 
 def titel_pijl(titel):
@@ -3575,8 +3576,9 @@ def titel_pijl(titel):
 
 
 def trend_rij(t, extra=""):
-    return (f'<li><a href="{trend_url(t["id"])}">{titel_pijl(t["titel"])}</a>'
-            f'<small>{esc(t["vakgebied"])}{extra}</small></li>')
+    """De hele witte rij is de link (klikvlak minstens 44px, focusring om de rij); het vakgebied staat erin."""
+    return (f'<li><a href="{trend_url(t["id"])}">{titel_pijl(t["titel"])}'
+            f'<small>{esc(t["vakgebied"])}{extra}</small></a></li>')
 
 
 def trend_actief_volgorde():

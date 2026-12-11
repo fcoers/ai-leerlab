@@ -21,8 +21,10 @@ proefberichten op example.org en één stille trend). Daarmee bouwt `bouw.py` `/
 
     NIEUWS_JSON=proef/trends-voorbeeld.json python3 bouw.py
 
-Per trendpagina: `id` (gelijk aan het id in `trends` als de trend deze week actief is), `slug` (vast),
-`titel`, `vakgebied`, `richting`, `uitleg` (lijst van hooguit vier alinea's, leeg mag), `uitleg_datum`
-(JJJJ-MM-DD, verplicht als er uitleg is), `weken` (twaalf getallen, oudste eerst) en `berichten` (id, datum, kop,
-samenvatting, bron, url). Actief of stil volgt uit `trends`; telling en bronnen rekent de bouw uit de berichten.
-Zonder `trendpaginas` blijft /nieuws/ zoals het was. Zet daarna `public/` terug met `git checkout -- public`.
+Per trendpagina: `id`, `slug` (vast), `titel`, `vakgebied`, `actief` (true als de trend deze week op /nieuws/
+staat), `richting`, `uitleg` (lijst van hooguit vier alinea's, leeg mag), `uitleg_datum` (JJJJ-MM-DD, verplicht als
+er uitleg is), `berichten` en `bronnen` (aantallen over de laatste twaalf weken, zelfde telling als de kaart),
+`per_week` (twaalf weken, oudste eerst, elk `van` als JJJJ-MM-DD en `berichten`; de laatste week eindigt op het
+weekmoment, vrijdag 00.00), `bronnenlijst` (bronnen in die twaalf weken) en `gekoppeld` (alle berichten van de
+trend: id, datum, kop, samenvatting, bron, url). Zonder `trendpaginas` blijft /nieuws/ zoals het was. Zet daarna
+`public/` terug met `git checkout -- public`.

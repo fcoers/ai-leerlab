@@ -3562,7 +3562,8 @@ def trend_weken(per_week):
     for i, w in enumerate(per_week):
         n = w["berichten"]
         wanneer = week_van(w["van"])
-        staven.append(f'<li style="--h:{n / hoogste:.3f}"{" class=\"nul\"" if not n else ""}>'
+        nul = ' class="nul"' if not n else ""
+        staven.append(f'<li style="--h:{n / hoogste:.3f}"{nul}>'
                       f'<span class="sr">{wanneer}: {n}</span></li>')
     return (f'<ol class="tp-weken" aria-label="Berichten per week">{"".join(staven)}</ol>\n'
             f'        <p class="tp-as" aria-hidden="true"><span>{esc(week_van(per_week[0]["van"]))}</span><span>{esc(week_van(per_week[-1]["van"]))}</span></p>')

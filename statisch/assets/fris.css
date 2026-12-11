@@ -1412,3 +1412,21 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
   .tp-uitleg { order: 1; } .tp-cijfers { order: 2; } .tp-bewijs { order: 3; margin-top: 8px; } .tp-andere { order: 4; }
   .tp-raster .tp-andere { margin: 0 calc(var(--zij) * -1 + 8px); border-radius: 24px; }
 }
+
+/* ================= Naar boven (klus 1633, wens Frits) ================= */
+/* Ronde knop rechtsonder op /nieuws/ en de trendpagina's (naarboven.js). Het anker plakt aan de onderkant van het
+   scherm en blijft binnen <main>: aan het eind staat de knop in de eigen ruimte boven de voet, niet over de inhoud.
+   In en uit met opacity en transform op de vaste curve; bij minder beweging zonder overgang. */
+.nb-anker { position: sticky; z-index: 10; bottom: calc(16px + env(safe-area-inset-bottom)); height: 0; margin-top: 72px; pointer-events: none; }
+.naar-boven { position: absolute; right: 16px; bottom: 0; width: 48px; height: 48px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 999px; background: var(--diepgroen); color: var(--wit); cursor: pointer; pointer-events: auto;
+  box-shadow: 0 0 0 2px var(--wit);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .3s var(--rustig), transform .3s var(--rustig), visibility 0s linear .3s; }
+.naar-boven.zichtbaar { opacity: 1; visibility: visible; transform: none;
+  transition: opacity .3s var(--rustig), transform .3s var(--rustig), visibility 0s; }
+.naar-boven svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.naar-boven:focus-visible { outline: 3px solid var(--diepgroen); outline-offset: 4px; border-radius: 999px; }
+@media (hover: hover) { .naar-boven.zichtbaar:hover { transform: translateY(-2px); } }
+@media (min-width: 1080px) { .nb-anker { bottom: calc(24px + env(safe-area-inset-bottom)); } .naar-boven { right: 24px; } }
+@media (prefers-reduced-motion: reduce) { .naar-boven, .naar-boven.zichtbaar { transition: none; transform: none; } }

@@ -3115,6 +3115,7 @@ def bouw_404():
 # voor een proef met verzonnen berichten (proef/nieuws-voorbeeld.json).
 NIEUWS_JSON = os.environ.get("NIEUWS_JSON") or os.path.join(INHOUD, "nieuws", "nieuws.json")
 NIEUWS_JS = "/assets/nieuws.js"
+NAARBOVEN_JS = "/assets/naarboven.js"   # knop Naar boven op de lange nieuwspagina's (wens Frits)
 NIEUWS_VERSIE = 1
 NIEUWS_OUD_WERKDAGEN = 4      # ouder dan zoveel werkdagen: rustige melding dat het nieuws even niet is bijgewerkt
 NIEUWS_SCHEMA_MAX = 30        # zoveel berichten in de ItemList van schema.org; de pagina toont ze allemaal
@@ -3300,6 +3301,10 @@ def lees_trendpaginas(ruw, actief_ids):
     if uit and zonder:
         let_op(f"trends zonder trendpagina: {sorted(zonder)}; die blijven op /nieuws/ zonder link")
     return uit
+
+
+def naar_boven_script():
+    return f'<script src="{NAARBOVEN_JS}?v={VERSIE}" defer></script>'
 
 
 def nieuws_url():
@@ -3510,7 +3515,7 @@ def bouw_nieuws():
                     WEBSITE, PERSOON, kruimelpad(("AI-leerlab", "/"), ("Nieuws", None)))
     pagina(url, titel=c["seotitel"], beschrijving=beschrijving, inhoud=inhoud, url=url, menu="nieuws",
            deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live(),
-           extra_voet=f'<script src="{NIEUWS_JS}?v={VERSIE}" defer></script>')
+           extra_voet=f'<script src="{NIEUWS_JS}?v={VERSIE}" defer></script>\n  {naar_boven_script()}')
     if nieuws_live():
         EXTRA.append(("/nieuws/", gemaakt))
     bouw_trendpaginas()
@@ -3729,7 +3734,8 @@ def bouw_trendpagina(t, basis, gemaakt):
                     WEBSITE, PERSOON,
                     kruimelpad(("AI-leerlab", "/"), ("Nieuws", basis), ("Trends", f"{basis}trends/"), (t["titel"], None)))
     pagina(url, titel=titel, hoofd_titel=f"{titel} | {SITE['naam']}", beschrijving=beschrijving, inhoud=inhoud,
-           url=url, menu="nieuws", deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live())
+           url=url, menu="nieuws", deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live(),
+           extra_voet=naar_boven_script())
     if nieuws_live():
         EXTRA.append((url, dag))
 
@@ -3775,7 +3781,8 @@ def bouw_trend_index(basis, gemaakt):
                          for n, t in enumerate(alle)]}},
                     WEBSITE, PERSOON, kruimelpad(("AI-leerlab", "/"), ("Nieuws", basis), ("Trends", None)))
     pagina(url, titel=titel, beschrijving=beschrijving, inhoud=inhoud, url=url, menu="nieuws",
-           deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live())
+           deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live(),
+           extra_voet=naar_boven_script())
     if nieuws_live():
         EXTRA.append((url, bijgewerkt))
 

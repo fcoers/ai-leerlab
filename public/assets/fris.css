@@ -1332,4 +1332,83 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
   .nw-raster { grid-template-columns: minmax(0, 1fr); }
   .tr-vlak { margin: 0 calc(var(--zij) * -1 + 8px); border-radius: 24px; }
 }
-@media (max-width: 640px) { .nw-filter .naar-trends { margin-left: 0; } }
+/* Paginakop: de markeerstift loopt over meer regels; met line-height 1 raakten de regels elkaar (Frits, 11-12). */
+.nw-kop-vlak h1 { line-height: 1.18; letter-spacing: -.012em; }
+/* Filter op mobiel: één rij die horizontaal scrolt, zoals de tabrij op /leren/; de rij loopt tot de rand. */
+@media (max-width: 640px) {
+  .nw-filter { gap: 4px; }
+  /* 8px boven en onder: de focusring (3px + 3px afstand) valt binnen de scrollrij; de negatieve marge houdt de rij op zijn plek. */
+  .nw-knoppen { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -6px calc(var(--zij) * -1); padding: 8px var(--zij); scroll-padding: 0 var(--zij); }
+  .nw-knoppen::-webkit-scrollbar { display: none; }
+  .nw-knoppen .fp { flex: none; white-space: nowrap; }
+  .nw-filter .naar-trends { margin-left: 0; }
+}
+
+/* ---------- Trendpagina's /nieuws/trends/<slug>/ en de index (klus 1633, mockup trendpagina van Bram) ---------- */
+/* Trendkaart op /nieuws/: de titel is de link naar de eigen pagina, pijl naar rechts (je blijft op de site). */
+/* Klikvlak minimaal 44px hoog: blok met padding, opgevangen door een even grote negatieve marge, zodat de kop niet verschuift.
+   De focusring krimpt 5px in en blijft zo 6px boven en onder de tekst, vrij van etiket en alinea. */
+.tr h3 a { display: block; padding: 11px 8px; margin: -11px -8px; font: inherit; color: var(--diepgroen); text-decoration: none; }
+.tr h3 a:focus-visible { outline-offset: -5px; }
+.tr h3 a span, .tp-andere a span { background-image: linear-gradient(var(--limoen), var(--limoen)); background-size: 0 .17em; background-position: 0 100%; background-repeat: no-repeat;
+  transition: background-size .3s var(--rustig); }
+.tr h3 a:hover span, .tr h3 a:focus-visible span, .tp-andere a:hover span, .tp-andere a:focus-visible span { background-size: 100% .17em; }
+.tr h3 a .tp-nw, .tp-andere a .tp-nw { white-space: nowrap; background-image: none; }
+.tr h3 a svg, .tp-andere a svg { display: inline; width: 20px; height: 20px; vertical-align: -3px; margin-left: 6px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tr-alle, .tp-andere .tp-alle { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/1 var(--sans); color: var(--diepgroen);
+  text-decoration: underline; text-decoration-color: var(--limoen); text-decoration-thickness: .17em; text-underline-offset: .2em; text-decoration-skip-ink: none;
+  transition: text-decoration-color .2s var(--rustig); }
+.tr-alle { margin: 6px 4px 0; }
+.tp-andere .tp-alle { margin-top: 10px; }
+.tr-alle:hover, .tp-andere .tp-alle:hover { text-decoration-color: var(--diepgroen); }
+
+.tp-kop .kruimel { margin-bottom: 18px; }
+.tp-kop .etiket { margin-bottom: 16px; }
+.tp-kop h1 { max-width: 18ch; text-wrap: balance; }
+.tp-raster { grid-template-areas: "links zij"; }
+.tp-links { grid-area: links; min-width: 0; }
+.tp-zij { grid-area: zij; display: flex; flex-direction: column; gap: 12px; }
+
+/* De uitleg: het hart van de pagina. Groter dan de berichten, smalle maat, geen vlak eromheen. */
+.tp-uitleg p { margin: 18px 0 0; max-width: 60ch; font: 400 clamp(18px, 1.7vw, 20px)/1.65 var(--sans); color: var(--leestekst); }
+.tp-uitleg h2 + p { margin-top: 20px; }
+.tp-uitleg .tp-wie { display: flex; gap: 10px; align-items: flex-start; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--lijnkleur); max-width: 60ch;
+  font: 400 15px/1.55 var(--sans); color: var(--tekst-zacht); }
+.tp-wie svg { width: 20px; height: 20px; flex: none; margin-top: 1px; stroke: var(--diepgroen); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.tp-bewijs { margin-top: clamp(44px, 5vw, 64px); }
+.tp-bewijs .nw-meta time { font-weight: 600; color: var(--diepgroen); }
+.tp-bewijs .nw-eerder .nw-dag { margin-top: 8px; }
+
+/* Hoe vaak het terugkomt: twaalf staafjes, één kleur, de telling staat er als tekst bij. */
+.tp-cijfers h2 { font-size: clamp(22px, 2.2vw, 26px); }
+.tp-weken { list-style: none; margin: 22px 0 0; padding: 0; height: 96px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end;
+  border-bottom: 2px solid var(--diepgroen); }
+.tp-weken li { height: calc(var(--h) * 100%); background: var(--diepgroen); border-radius: 4px 4px 0 0; }
+.tp-weken li.nul { height: 0; }
+.tp-as { display: flex; justify-content: space-between; margin: 8px 0 0; font: 500 15px/1.4 var(--sans); color: var(--tekst-zacht); }
+.tp-cijfers > p:not(.nw-sub):not(.tp-as):not(.tp-bronnen) { margin: 18px 0 0; font: 400 17px/1.6 var(--sans); color: var(--leestekst); }
+.tp-cijfers h3 { margin: 22px 0 0; font: 700 16px/1.3 var(--sans); color: var(--diepgroen); }
+.tp-cijfers .tp-bronnen { margin: 6px 0 0; font: 400 16px/1.6 var(--sans); color: var(--leestekst); }
+
+/* Andere trends en de index: witte rijen op lichtgroen, de titel is de link. */
+.tp-andere { background: var(--lichtgroen); border-radius: var(--r-vlak); padding: clamp(22px, 2.6vw, 32px); }
+.tp-andere h2 { margin: 0; font: 900 clamp(22px, 2.2vw, 26px)/1.1 var(--kop); color: var(--diepgroen); }
+.tp-andere ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+/* De hele witte rij is de link: klikvlak ruim boven 44px en de focusring loopt om de rij. */
+.tp-andere li { background: var(--wit); border-radius: 16px; }
+.tp-andere li a { display: block; padding: 12px 18px 14px; border-radius: 16px; font: 800 18px/1.25 var(--kop); color: var(--diepgroen); text-decoration: none; }
+.tp-andere small { display: block; margin-top: 4px; font: 500 15px/1.4 var(--sans); color: var(--tekst-zacht); }
+.tp-index { max-width: calc(var(--pagina) + 2 * var(--zij)); margin: 0 auto; padding: 0 var(--zij); display: grid; gap: 16px; }
+.tp-index > section { max-width: var(--tekst); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tr h3 a span, .tp-andere a span, .tr-alle, .tp-alle { transition: none; }
+}
+/* Onder 960px één kolom, in leesvolgorde: uitleg, hoe vaak, berichten, andere trends. */
+@media (max-width: 960px) {
+  .tp-raster { grid-template-areas: none; }
+  .tp-links, .tp-zij { display: contents; }
+  .tp-uitleg { order: 1; } .tp-cijfers { order: 2; } .tp-bewijs { order: 3; margin-top: 8px; } .tp-andere { order: 4; }
+  .tp-raster .tp-andere { margin: 0 calc(var(--zij) * -1 + 8px); border-radius: 24px; }
+}

@@ -2131,6 +2131,7 @@ def bouw_artikel(item, alle):
     {auteursblok(item)}
     {transparantie_html(item)}
     {serie_nav_html(item)}
+    {"" if stapkop else aanmeldblok()}
   </article>
   {verder(item, alle)}
 </div>{cursus_gegevens(STAAT["series"][item.serie]) if stapkop else ""}"""
@@ -2145,7 +2146,8 @@ def bouw_artikel(item, alle):
         item_kruimelpad_schema(item))
     pagina(item.url, titel=item.seotitel, beschrijving=item.beschrijving, inhoud=inhoud, url=item.url,
            menu="series" if item.is_deel else "leren", ogtype="article", deel=deelbeeld(item.slug), schema=schema,
-           noindex=item.concept, extra_voet="\n  ".join(x for x in (delen_script(item), beweging_html()[1], c_voet) if x),
+           noindex=item.concept, extra_voet="\n  ".join(x for x in (delen_script(item), beweging_html()[1], c_voet,
+                                                                 "" if stapkop else nieuwsbrief_script()) if x),
            extra_kop=f'<meta property="article:published_time" content="{item.datum.isoformat()}">\n'
                      f'  <meta property="article:modified_time" content="{item.bijgewerkt.isoformat()}">'
                      + (f"\n  {beweging_html()[0]}" if beweging_html()[0] else "")
@@ -3328,6 +3330,107 @@ def nieuws_live():
     return nieuws_url() == "/nieuws/"
 
 
+# ---------------------------------------------------------------- nieuwsbrief (klus 1641, mockup van Bram)
+NIEUWSBRIEF_JS = "/assets/nieuwsbrief.js"
+NIEUWSBRIEF_BEDANKT = "/nieuws/aangemeld/"
+# Het adres van het Brevo-formulier (Brevo, Formulieren, Delen, HTML-code: de action van het formulier).
+BREVO_FORMULIER = re.compile(r"^https://[a-z0-9-]+\.sibforms\.com/serve/[A-Za-z0-9+/=_-]+$")
+NB_BRIEF = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/>'
+            '<path d="M4 7l8 6 8-6"/></svg>')
+
+
+def nieuwsbrief_formulier():
+    """Het Brevo-adres uit site.json ("nieuwsbrief": {"formulier": "https://….sibforms.com/serve/…"}), of None.
+    Leeg of geen nieuwspagina: geen aanmeldblok en geen bedankpagina. Zo gaat het blok van de site door het adres
+    leeg te maken (terugdraaien, bouwnotitie). Een adres dat niet van Brevo is, komt er niet in."""
+    adres = (SITE.get("nieuwsbrief") or {}).get("formulier", "").strip()
+    if not adres or not nieuws_live():
+        return None
+    if not BREVO_FORMULIER.match(adres):
+        let_op("site.json nieuwsbrief.formulier is geen Brevo-formulieradres; het aanmeldblok staat niet op de site")
+        return None
+    return adres
+
+
+def aanmeldblok():
+    """Het aanmeldblok (Bram, klus 1641): een gewoon formulier dat rechtstreeks naar Brevo post, met dubbele
+    bevestiging bij Brevo. Zonder JavaScript leidt Brevo terug naar /nieuws/aangemeld/#mail; met JavaScript
+    (nieuwsbrief.js) blijft de lezer op de pagina en ziet hij de standen bezig, fout en Check je mail. Het adres
+    gaat van de browser naar Brevo, langs geen server van ons. Het lokveld hoort bij Brevo: mensen laten het leeg."""
+    adres = nieuwsbrief_formulier()
+    if not adres:
+        return ""
+    return f"""<section class="nb" aria-labelledby="nb-kop" data-staat="leeg">
+  <div class="nb-binnen">
+    <div>
+      <h2 id="nb-kop">Elke vrijdag het nieuws in je mail</h2>
+      <p class="nb-tekst">Om 7 uur negen berichten over AI, logistiek en operations, met een korte inleiding over de trend van de week.</p>
+    </div>
+    <form class="nb-form" action="{esc(adres)}" method="post" data-nieuwsbrief>
+      <label class="nb-label" for="nb-mail">Je e-mailadres</label>
+      <div class="nb-rij">
+        <input id="nb-mail" type="email" name="EMAIL" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" required aria-describedby="nb-fout nb-klein">
+        <button class="knop knop-primair" type="submit">Aanmelden</button>
+      </div>
+      <div class="nb-lok" aria-hidden="true"><label>Laat dit veld leeg <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="locale" value="nl">
+      <input type="hidden" name="html_type" value="simple">
+      <p class="nb-fout" id="nb-fout"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span>Dit is nog geen volledig e-mailadres. Kijk of er een @ en een punt in staan.</span></p>
+      <p class="nb-klein" id="nb-klein">Je krijgt eerst een mail om je aanmelding te bevestigen. Afmelden kan onderaan elke nieuwsbrief. <a href="/over/#colofon">Privacy</a></p>
+    </form>
+  </div>
+  <div class="nb-klaar" tabindex="-1" role="status">
+    <span class="nb-teken" aria-hidden="true">{NB_BRIEF}</span>
+    <div>
+      <p class="nb-klaar-kop">Check je mail</p>
+      <p>Er is een mail onderweg naar <b data-adres></b>. Klik op de knop in die mail, dan ben je aangemeld.</p>
+      <p class="nb-klein">Niets binnen na een paar minuten? Kijk bij je ongewenste mail, of <a href="#nb-mail" data-opnieuw>vul je adres opnieuw in</a>.</p>
+    </div>
+  </div>
+</section>"""
+
+
+def aanmeldblok_opvouw():
+    """Variant A bovenaan /nieuws (Bram, advies, Frits: het blok was te groot): één regel die het blok uitklapt.
+    details/summary, dus zonder JavaScript te openen; de beweging zit in fris.css (.nbk)."""
+    blok = aanmeldblok()
+    if not blok:
+        return ""
+    return f"""
+<details class="nbk">
+<summary>{NB_BRIEF}<span>Elke vrijdag in je mail</span><svg class="nbk-pijl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+{blok}
+</details>"""
+
+
+def nieuwsbrief_script():
+    return f'<script src="{NIEUWSBRIEF_JS}?v={VERSIE}" defer></script>' if nieuwsbrief_formulier() else ""
+
+
+def bouw_nieuwsbrief_bedankt():
+    """/nieuws/aangemeld/ (Bram, klus 1641), noindex en niet in de sitemap. Twee standen zonder JavaScript:
+    Brevo leidt na het formulier naar #mail (nog bevestigen) en na de klik in de bevestigingsmail naar de pagina
+    zelf (aangemeld). De stand #mail wordt met :target getoond."""
+    if not nieuwsbrief_formulier():
+        return
+    inhoud = f"""<section class="nf nf-nb" aria-label="Aanmelding nieuwsbrief">
+  <div class="nf-mail" id="mail">
+    <h1>Nog één stap: <mark>check je mail</mark></h1>
+    <p class="lede">Er is een mail onderweg. Klik op de knop in die mail, dan ben je aangemeld. Niets binnen na een paar minuten? Kijk bij je ongewenste mail.</p>
+    <p class="rij"><a class="knop knop-primair" href="/nieuws/">Naar het nieuws</a><a class="stil" href="/leren/">Alle artikelen</a></p>
+  </div>
+  <div class="nf-klaar">
+    <h1>Je bent <mark>aangemeld</mark></h1>
+    <p class="lede">Vanaf vrijdag krijg je om 7 uur het nieuws van de week in je mail: negen berichten en een korte inleiding over de trend van de week. Afmelden kan onderaan elke mail.</p>
+    <p class="rij"><a class="knop knop-primair" href="/nieuws/">Naar het nieuws</a><a class="stil" href="/leren/">Alle artikelen</a></p>
+  </div>
+  {avatar_img("noortje-overdragen", "nf-fig")}
+</section>"""
+    pagina(NIEUWSBRIEF_BEDANKT, titel="Aanmelding nieuwsbrief",
+           beschrijving="Je aanmelding voor de nieuwsbrief van AI-leerlab.", inhoud=inhoud,
+           url=NIEUWSBRIEF_BEDANKT, menu="nieuws", noindex=True)
+
+
 def werkdagen_sinds(d, vandaag=None):
     """Werkdagen na d tot en met vandaag (zaterdag en zondag tellen niet)."""
     vandaag = vandaag or datetime.date.today()
@@ -3474,7 +3577,7 @@ def bouw_nieuws():
     inhoud = f"""<section class="lijst-kop nw-kop-vlak" aria-labelledby="titel">
   <h1 id="titel">{kop}</h1>
   <p class="lede">{esc(c["lede"])}</p>
-  <p class="nw-stand">{stand}</p>{oud}
+  <p class="nw-stand">{stand}</p>{oud}{aanmeldblok_opvouw()}
 </section>
 
 <div class="nw-wrap" data-nieuws>
@@ -3524,7 +3627,8 @@ def bouw_nieuws():
                     WEBSITE, PERSOON, kruimelpad(("AI-leerlab", "/"), ("Nieuws", None)))
     pagina(url, titel=c["seotitel"], beschrijving=beschrijving, inhoud=inhoud, url=url, menu="nieuws",
            deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live(),
-           extra_voet=f'<script src="{NIEUWS_JS}?v={VERSIE}" defer></script>\n  {naar_boven_script()}')
+           extra_voet="\n  ".join(x for x in (f'<script src="{NIEUWS_JS}?v={VERSIE}" defer></script>',
+                                              naar_boven_script(), nieuwsbrief_script()) if x))
     if nieuws_live():
         EXTRA.append(("/nieuws/", gemaakt))
     bouw_trendpaginas()
@@ -4244,6 +4348,7 @@ def bouw():
     bouw_losse_paginas(items)
     bouw_nieuws()
     bouw_vacatures()
+    bouw_nieuwsbrief_bedankt()
     bouw_404()
     bouw_sitemap(items)
     bouw_site_feed(items)

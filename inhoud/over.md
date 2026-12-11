@@ -27,6 +27,8 @@ Ik wil graag weten hoeveel mensen deze site bezoeken en welke artikelen ze lezen
 
 Geef je wel toestemming, dan zet Google Analytics een paar cookies in je browser en gaan er gegevens over je bezoek naar Google, zoals welke pagina's je bekijkt, hoe lang en met welk soort apparaat. Google is een Amerikaans bedrijf, dus die gegevens kunnen ook in de Verenigde Staten terechtkomen. Ik zie alleen totalen, niet wie je bent. Ik gebruik de gegevens niet voor advertenties en Google bewaart ze twee maanden. Je keuze staat alleen in je eigen browser. Wijzigen kan altijd via Cookie-instellingen onderaan elke pagina.
 
+Meld je je aan voor de nieuwsbrief, dan gaat je e-mailadres rechtstreeks naar Brevo, de dienst waarmee ik de nieuwsbrief verstuur. Brevo is een Frans bedrijf en bewaart de gegevens in de Europese Unie. Je staat pas op de lijst als je op de knop in de bevestigingsmail hebt geklikt. Ik gebruik je adres alleen voor de nieuwsbrief en geef het aan niemand door. Afmelden kan onderaan elke nieuwsbrief.
+
 De tutorial onthoudt bij welke stap je was. Dat staat alleen in je eigen browser en gaat nergens heen. Wis je je browsergegevens, dan begin je opnieuw.
 
 De site is gemaakt met mijn AI-team: de teksten, het ontwerp en de bouw. Ik bepaal wat er komt en keur alles voordat het online gaat. Onder elk artikel staat hoe we hebben samengewerkt. De getekende avatars zijn de teamleden van dat AI-team. Letters: Inter en Inter Tight (SIL Open Font License).

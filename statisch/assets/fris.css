@@ -1499,3 +1499,80 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
   .vc-datum:not(:empty)::before { content: "·"; margin: 0 8px; color: var(--tekst-zacht); }
 }
 @media (prefers-reduced-motion: reduce) { .vc-item, .vc-veld input, .vc-wisalles { transition: none; } }
+
+/* ---------------------------------------------------------------- Nieuwsbrief (klus 1641, mockup Bram)
+   Eén aanmeldblok op twee plekken: bovenaan /nieuws achter één regel die uitklapt (variant A, .nbk) en onder elk
+   artikel. Het blok kiest zijn opbouw op zijn eigen breedte (container query). Fout zonder rood: dikkere rand,
+   een teken en een zin. Beweging slow in/slow out op --rustig, niets bij minder beweging. */
+.nb { container-type: inline-size; margin-top: clamp(24px, 3vw, 32px); background: var(--wit);
+  border: 1px solid var(--lijnkleur); border-radius: 24px; padding: clamp(20px, 3vw, 32px); }
+.artikel .nb { margin: 40px 0 clamp(40px, 5vw, 64px); }
+.nb-binnen { display: block; }
+.nb h2, .nb .nb-klaar-kop { margin: 0; font: 800 clamp(22px, 2.2vw, 26px)/1.15 var(--kop); letter-spacing: -.005em;
+  color: var(--diepgroen); text-wrap: balance; max-width: none; }
+.nb .nb-tekst { margin: 8px 0 0; font: 400 17px/1.55 var(--sans); color: var(--leestekst); max-width: 44ch; }
+.nb-form { margin: 20px 0 0; }
+.nb .nb-label { display: block; margin: 0 0 8px; font: 600 15px/1.3 var(--sans); color: var(--diepgroen); }
+.nb-rij { display: flex; flex-wrap: wrap; gap: 8px; }
+.nb-rij input { flex: 1 1 220px; min-width: 0; min-height: 52px; margin: 0; padding: 0 20px; border-radius: 999px;
+  border: 1px solid var(--tekst-zacht); background: var(--wit); font: 400 17px/1.2 var(--sans); color: var(--diepgroen);
+  -webkit-appearance: none; appearance: none; }
+.nb-rij input:focus-visible { outline: 3px solid var(--diepgroen); outline-offset: 3px; }
+.nb .knop { flex: none; min-height: 52px; padding: 0 26px; }
+.nb .knop[aria-disabled="true"] { cursor: progress; transform: none; }
+.nb-lok { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.nb .nb-klein { margin: 10px 0 0; font: 400 15px/1.5 var(--sans); color: var(--tekst-zacht); }
+.nb a { color: var(--diepgroen); font-weight: 600; text-decoration: underline; text-decoration-color: var(--limoen);
+  text-decoration-thickness: .17em; text-underline-offset: .2em; text-decoration-skip-ink: none;
+  transition: text-decoration-color .2s var(--rustig); }
+.nb a:hover { text-decoration-color: var(--diepgroen); }
+.nb .nb-fout { display: none; margin: 10px 0 0; gap: 10px; align-items: flex-start; font: 600 15px/1.45 var(--sans); color: var(--diepgroen); }
+.nb-fout svg { flex: none; width: 20px; height: 20px; margin-top: 1px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.nb[data-staat="fout"] .nb-fout { display: flex; }
+.nb[data-staat="fout"] .nb-rij input { border: 3px solid var(--diepgroen); padding-left: 18px; }
+.nb[data-staat="fout"] .nb-klein { display: none; }
+.nb[data-staat="bezig"] .nb-rij input { color: var(--tekst-zacht); background: var(--lichtgroen); border-color: var(--lijnkleur); }
+.nb-klaar { display: none; gap: 18px; align-items: flex-start; }
+.nb-klaar:focus { outline: none; }
+.nb-teken { flex: none; width: 52px; height: 52px; border-radius: 999px; background: var(--limoen); display: grid; place-items: center; }
+.nb-teken svg { width: 26px; height: 26px; stroke: var(--diepgroen); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nb .nb-klaar p { margin: 8px 0 0; font: 400 17px/1.55 var(--sans); color: var(--leestekst); max-width: 52ch; }
+.nb .nb-klaar p.nb-klaar-kop { margin: 0; font: 800 clamp(22px, 2.2vw, 26px)/1.15 var(--kop); color: var(--diepgroen); }
+.nb .nb-klaar p.nb-klein { font-size: 15px; color: var(--tekst-zacht); }
+.nb-klaar b { font-weight: 600; color: var(--diepgroen); overflow-wrap: anywhere; }
+.nb[data-staat="klaar"] .nb-binnen { display: none; }
+.nb[data-staat="klaar"] .nb-klaar { display: flex; animation: nb-in .25s var(--rustig) both; }
+@keyframes nb-in { from { opacity: 0; } to { opacity: 1; } }
+@container (max-width: 440px) {
+  .nb .knop { flex: 1 1 100%; }
+  .nb-teken { width: 44px; height: 44px; }
+}
+@container (min-width: 820px) {
+  .nb-binnen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+  .nb-form { margin-top: 0; }
+  .nb-klaar { align-items: center; }
+}
+/* Variant A: één regel die het blok uitklapt; werkt zonder JavaScript. Uitklappen met hoogte waar de browser
+   dat kan (::details-content), anders gewoon open. */
+.nbk { margin-top: 16px; interpolate-size: allow-keywords; }
+.nbk summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px;
+  border: 1px solid var(--lijnkleur); border-radius: 999px; background: var(--wit); color: var(--diepgroen);
+  font: 600 16px/1.2 var(--sans); cursor: pointer; transition: background-color .2s var(--rustig); }
+.nbk summary::-webkit-details-marker { display: none; }
+.nbk summary:hover { background: var(--lichtgroen); }
+.nbk summary:focus-visible { outline: 3px solid var(--diepgroen); outline-offset: 3px; }
+.nbk summary svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nbk summary .nbk-pijl { width: 18px; height: 18px; transition: transform .3s var(--rustig); }
+.nbk[open] summary .nbk-pijl { transform: rotate(180deg); }
+.nbk::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--rustig), content-visibility .3s allow-discrete; }
+.nbk[open]::details-content { block-size: auto; }
+.nbk[open] .nb { animation: nb-in .3s var(--rustig) both; }
+.nbk .nb { margin-top: 12px; }
+/* Bedankpagina /nieuws/aangemeld/: #mail (nog bevestigen) als Brevo daarheen terugleidt, anders aangemeld. */
+.nf-nb .nf-mail { display: none; }
+.nf-nb .nf-mail:target { display: block; }
+.nf-nb .nf-mail:target ~ .nf-klaar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nb a, .nbk summary, .nbk summary .nbk-pijl, .nbk::details-content { transition: none; }
+  .nb[data-staat="klaar"] .nb-klaar, .nbk[open] .nb { animation: none; }
+}

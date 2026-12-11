@@ -903,7 +903,11 @@ body { background: var(--wit); color: var(--diepgroen); font: 400 16px/1.6 var(-
 h1, h2, h3, .merk { font-family: var(--kop); word-spacing: .06em; text-wrap: balance; color: var(--diepgroen); }
 a { color: var(--diepgroen); }
 :focus-visible { outline: 3px solid var(--diepgroen); outline-offset: 3px; border-radius: 4px; }
-mark { background: var(--limoen); color: inherit; padding: 0 .1em; margin: 0 -.1em; border-radius: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Markeerstift B3 (klus 1679): een lage, licht klimmende stifthaal achter de woorden, ca. 55% van de letterhoogte,
+   in plaats van het volle limoen vlak. Eén vaste SVG-vorm die meerekt; bij twee regels krijgt elke regel zijn eigen haal. */
+mark { color: inherit; background-color: transparent; padding: 0 .3em 0 .22em; margin: 0 -.3em 0 -.22em; background-repeat: no-repeat; background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 10 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%239FE870' d='M8 39 C80 37.5 160 36 230 34 C300 32 350 31.5 393 30 L396 41 L391 51 L397 61 L392 74 L395 84 C320 86 240 88 170 89.5 C110 91 60 92 6 93 L10 85 L4 78 L9 66 L3 51 Z'/%3E%3Cpath fill='%23fff' fill-opacity='.28' d='M20 55 C120 53.5 260 50.5 380 47.5 L380 50 C260 53 120 56 20 57.5 Z M14 76 C140 74 270 71.5 386 69 L386 70.8 C270 73.3 140 75.8 14 77.8 Z'/%3E%3Cpath fill='%2386D45A' fill-opacity='.35' d='M8 39 C80 37.5 160 36 230 34 C300 32 350 31.5 393 30 L393 33.5 C350 35 300 35.5 230 37.5 C160 39.5 80 41 8 42.5 Z'/%3E%3C/svg%3E");
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .wrap { max-width: none; padding: 0 var(--zij); }
 .skiplink { border-radius: 999px; font-weight: 600; }
 
@@ -1332,8 +1336,6 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
   .nw-raster { grid-template-columns: minmax(0, 1fr); }
   .tr-vlak { margin: 0 calc(var(--zij) * -1 + 8px); border-radius: 24px; }
 }
-/* Paginakop: de markeerstift loopt over meer regels; met line-height 1 raakten de regels elkaar (Frits, 11-12). */
-.nw-kop-vlak h1 { line-height: 1.18; letter-spacing: -.012em; }
 /* Filter op mobiel: één rij die horizontaal scrolt, zoals de tabrij op /leren/; de rij loopt tot de rand. */
 @media (max-width: 640px) {
   .nw-filter { gap: 4px; }

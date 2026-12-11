@@ -3212,10 +3212,12 @@ TREND_UITLEG_MAX = 4          # alinea's in de uitleg
 
 
 def lees_trendpaginas(ruw, actief_ids):
-    """Trendpagina's (klus 1633, mockup trendpagina van Bram). Optioneel: zonder 'trendpaginas' geen pagina's en
-    blijft /nieuws/ zoals het was. Een trend is actief als hij deze week in 'trends' staat; de rest is stil en
-    houdt zijn pagina met een rustige melding. Kapot of onvolledig: NieuwsFout, net als de rest van het bestand."""
-    if ruw is None:
+    """Trendpagina's (klus 1633, mockup trendpagina van Bram, velden van Wouter in de bouwnotitie). Optioneel: zonder
+    'trendpaginas' (of leeg) geen pagina's en blijft /nieuws/ zoals het was. Een stille trend (actief: false) houdt
+    zijn pagina met een rustige melding. Kapot of onvolledig: NieuwsFout, net als de rest van het bestand.
+    'berichten', 'bronnen', 'per_week' en 'bronnenlijst' gaan over de laatste twaalf weken (zelfde telling als de
+    kaart op /nieuws/); 'gekoppeld' zijn alle berichten van de trend, ook ouder."""
+    if not ruw:
         return []
     if not isinstance(ruw, list):
         raise NieuwsFout("trendpaginas is geen lijst")
@@ -3232,6 +3234,11 @@ def lees_trendpaginas(ruw, actief_ids):
             raise NieuwsFout(f"{waar}: slug '{slug}' mag alleen kleine letters, cijfers en streepjes hebben")
         ids.add(tid)
         slugs.add(slug)
+        if not isinstance(t.get("actief"), bool):
+            raise NieuwsFout(f"{waar}: actief is geen true of false")
+        if t["actief"] != (tid in actief_ids):
+            let_op(f"{waar}: actief is {t['actief']}, maar de trend staat {'niet ' if tid not in actief_ids else ''}"
+                   "in trends; de pagina volgt trends")
         alineas = t.get("uitleg") or []
         if not isinstance(alineas, list) or len(alineas) > TREND_UITLEG_MAX:
             raise NieuwsFout(f"{waar}: uitleg is geen lijst van hooguit {TREND_UITLEG_MAX} alinea's")
@@ -3242,13 +3249,25 @@ def lees_trendpaginas(ruw, actief_ids):
                 u_dag = lees_datum(u_dag or "")
             except (ValueError, TypeError):
                 raise NieuwsFout(f"{waar}: uitleg_datum is geen JJJJ-MM-DD")
-        weken = t.get("weken")
-        if (not isinstance(weken, list) or len(weken) != TREND_WEKEN
-                or any(not isinstance(w, int) or isinstance(w, bool) or w < 0 for w in weken)):
-            raise NieuwsFout(f"{waar}: weken is geen lijst van {TREND_WEKEN} getallen")
-        ruw_b = t.get("berichten")
+        if not uitleg:
+            u_dag = None
+        weken = t.get("per_week")
+        if not isinstance(weken, list) or len(weken) != TREND_WEKEN or not all(isinstance(w, dict) for w in weken):
+            raise NieuwsFout(f"{waar}: per_week is geen lijst van {TREND_WEKEN} weken")
+        per_week = []
+        for w in weken:
+            try:
+                van = lees_datum(w.get("van", ""))
+            except (ValueError, TypeError):
+                raise NieuwsFout(f"{waar}: per_week, van is geen JJJJ-MM-DD")
+            per_week.append({"van": van, "berichten": _nieuws_getal(w, "berichten", f"{waar}, per_week")})
+        ruw_bl = t.get("bronnenlijst")
+        if not isinstance(ruw_bl, list) or not all(isinstance(x, dict) for x in ruw_bl):
+            raise NieuwsFout(f"{waar}: bronnenlijst is geen lijst")
+        bronnenlijst = [_nieuws_tekst(x, "naam", f"{waar}, bronnenlijst") for x in ruw_bl]
+        ruw_b = t.get("gekoppeld")
         if not isinstance(ruw_b, list):
-            raise NieuwsFout(f"{waar}: berichten is geen lijst")
+            raise NieuwsFout(f"{waar}: gekoppeld is geen lijst")
         berichten, bids = [], set()
         for m, b in enumerate(ruw_b):
             if not isinstance(b, dict):
@@ -3269,13 +3288,14 @@ def lees_trendpaginas(ruw, actief_ids):
                               "samenvatting": _nieuws_tekst(b, "samenvatting", bw, leeg=True),
                               "bron": _nieuws_tekst(b, "bron", bw), "url": url})
         if not berichten:
-            let_op(f"{waar}: geen berichten, dus geen pagina")
+            let_op(f"{waar}: geen gekoppelde berichten, dus geen pagina")
             continue
         berichten.sort(key=lambda b: b["datum"], reverse=True)
         uit.append({"id": tid, "slug": slug, "titel": _nieuws_tekst(t, "titel", waar),
                     "vakgebied": _nieuws_tekst(t, "vakgebied", waar), "richting": _nieuws_tekst(t, "richting", waar),
-                    "uitleg": uitleg, "uitleg_datum": u_dag or None, "weken": weken, "berichten": berichten,
-                    "actief": tid in actief_ids})
+                    "uitleg": uitleg, "uitleg_datum": u_dag, "per_week": per_week, "berichten": berichten,
+                    "n_berichten": _nieuws_getal(t, "berichten", waar), "n_bronnen": _nieuws_getal(t, "bronnen", waar),
+                    "bronnenlijst": bronnenlijst, "actief": tid in actief_ids})
     zonder = actief_ids - {t["id"] for t in uit}
     if uit and zonder:
         let_op(f"trends zonder trendpagina: {sorted(zonder)}; die blijven op /nieuws/ zonder link")
@@ -3509,24 +3529,6 @@ def getal_woord(n):
     return GETAL_WOORD[n] if 0 <= n < len(GETAL_WOORD) else str(n)
 
 
-def bron_sleutel(naam):
-    """Eén sleutel per bron, zonder deel tussen haakjes: "Nieuwsblad Transport (NT)" telt als "Nieuwsblad Transport"
-    (dezelfde regel als de export, Wouter na keuring ronde 3)."""
-    return re.sub(r"\s*\([^)]*\)\s*$", "", naam).strip().lower()
-
-
-def trend_bronnen(berichten):
-    """Bronnen van een trend, het vaakst genoemd eerst; per sleutel de naam die het vaakst voorkomt."""
-    tel, namen = {}, {}
-    for b in berichten:
-        k = bron_sleutel(b["bron"])
-        tel[k] = tel.get(k, 0) + 1
-        namen.setdefault(k, {}).setdefault(b["bron"], 0)
-        namen[k][b["bron"]] += 1
-    volgorde = sorted(tel, key=lambda k: (-tel[k], k))
-    return [max(namen[k], key=lambda n: (namen[k][n], -len(n))) for k in volgorde]
-
-
 def lijst_nl(delen):
     return delen[0] if len(delen) == 1 else ", ".join(delen[:-1]) + " en " + delen[-1]
 
@@ -3548,16 +3550,21 @@ def trend_item(b):
       </li>"""
 
 
-def trend_weken(weken):
-    hoogste = max(weken) or 1
+def week_van(d):
+    return f"week van {d.day} {MAANDEN[d.month - 1]}"
+
+
+def trend_weken(per_week):
+    """Twaalf staafjes, oudste eerst; de laatste is de lopende week. Voor schermlezers staat de telling erbij."""
+    hoogste = max(w["berichten"] for w in per_week) or 1
     staven = []
-    for i, w in enumerate(weken):
-        terug = len(weken) - 1 - i
-        wanneer = "deze week" if terug == 0 else f'{terug} {"week" if terug == 1 else "weken"} eerder'
-        staven.append(f'<li style="--h:{w / hoogste:.3f}"{" class=\"nul\"" if not w else ""}>'
-                      f'<span class="sr">{wanneer}: {w}</span></li>')
+    for i, w in enumerate(per_week):
+        n = w["berichten"]
+        wanneer = "deze week" if i == len(per_week) - 1 else week_van(w["van"])
+        staven.append(f'<li style="--h:{n / hoogste:.3f}"{" class=\"nul\"" if not n else ""}>'
+                      f'<span class="sr">{wanneer}: {n}</span></li>')
     return (f'<ol class="tp-weken" aria-label="Berichten per week">{"".join(staven)}</ol>\n'
-            f'        <p class="tp-as" aria-hidden="true"><span>{len(weken) - 1} weken eerder</span><span>deze week</span></p>')
+            f'        <p class="tp-as" aria-hidden="true"><span>{esc(week_van(per_week[0]["van"]))}</span><span>deze week</span></p>')
 
 
 def titel_pijl(titel):
@@ -3590,8 +3597,9 @@ def trend_bijgewerkt(t):
 def bouw_trendpagina(t, basis, gemaakt):
     url = f"{basis}trends/{t['slug']}/"
     berichten = t["berichten"]
-    bronnen = trend_bronnen(berichten)
-    tel = telling(len(berichten), len(bronnen))
+    bronnen = t["bronnenlijst"]
+    tel = (f'{telling(t["n_berichten"], t["n_bronnen"])} in de laatste {getal_woord(TREND_WEKEN)} weken'
+           if t["n_berichten"] else f"geen berichten in de laatste {getal_woord(TREND_WEKEN)} weken")
     dag = trend_bijgewerkt(t)
     dag_t = f'<time datetime="{dag.isoformat()}">{esc(dag_nl(dag))}</time>'
     if t["uitleg_datum"]:
@@ -3643,12 +3651,16 @@ def bouw_trendpagina(t, basis, gemaakt):
           </ul>
         </div>"""
 
-    if len(bronnen) <= TREND_BRONNEN_NAMEN + 1:
+    if not bronnen:
+        bron_tekst = ""
+    elif len(bronnen) <= TREND_BRONNEN_NAMEN + 1:
         bron_tekst = lijst_nl(bronnen)
     else:
         rest = len(bronnen) - TREND_BRONNEN_NAMEN
         bron_tekst = f'{", ".join(bronnen[:TREND_BRONNEN_NAMEN])} en {getal_woord(rest)} andere'
 
+    bron_blok = (f'        <h3>{t["n_bronnen"]} {"bron" if t["n_bronnen"] == 1 else "bronnen"}</h3>\n'
+                 f'        <p class="tp-bronnen">{esc(bron_tekst)}</p>') if bron_tekst else ""
     andere = [x for x in trend_actief_volgorde() if x["id"] != t["id"]][:TREND_ANDERE_MAX]
     andere_rijen = "".join(trend_rij(x) for x in andere)
     andere_lijst = f"\n        <ul>{andere_rijen}</ul>" if andere else ""
@@ -3680,9 +3692,8 @@ def bouw_trendpagina(t, basis, gemaakt):
       <section class="tr-vlak tp-cijfers" aria-labelledby="cijfers-kop">
         <h2 id="cijfers-kop">Hoe vaak het terugkomt</h2>
         <p class="nw-sub">Berichten per week, de laatste {getal_woord(TREND_WEKEN)} weken.</p>
-        {trend_weken(t["weken"])}{rekenzin}
-        <h3>{len(bronnen)} {"bron" if len(bronnen) == 1 else "bronnen"}</h3>
-        <p class="tp-bronnen">{esc(bron_tekst)}</p>
+        {trend_weken(t["per_week"])}{rekenzin}
+{bron_blok}
       </section>
 
       <section class="tp-andere" aria-labelledby="andere-kop">
@@ -3726,7 +3737,7 @@ def bouw_trend_index(basis, gemaakt):
     actief, stil = trend_actief_volgorde(), trend_stil_volgorde()
 
     def rij(t):
-        return trend_rij(t, f' · {telling(len(t["berichten"]), len(trend_bronnen(t["berichten"])))}')
+        return trend_rij(t, f' · {telling(t["n_berichten"], t["n_bronnen"])} in twaalf weken')
     blokken = []
     if actief:
         blokken.append(f"""  <section class="tp-andere" aria-labelledby="deze-week">

@@ -1980,7 +1980,8 @@
    "titel": "Toezicht op AI",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 10 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "berichten": 33,
-   "bronnen": 11
+   "bronnen": 11,
+   "slug": "toezicht-op-ai"
   },
   {
    "id": 5,
@@ -1988,7 +1989,8 @@
    "titel": "AI in cyberdreiging en -verdediging",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 10 van de laatste 12 weken.",
    "berichten": 30,
-   "bronnen": 10
+   "bronnen": 10,
+   "slug": "ai-in-cyberdreiging-en-verdediging"
   },
   {
    "id": 58,
@@ -1996,7 +1998,8 @@
    "titel": "Humanoïde robots en physical AI",
    "richting": "Nieuw in ons nieuwsoverzicht: alle berichten hierover kwamen in de laatste vier weken binnen, daarvoor nog geen.",
    "berichten": 14,
-   "bronnen": 6
+   "bronnen": 6,
+   "slug": "humanoide-robots-en-physical-ai"
   },
   {
    "id": 6,
@@ -2004,7 +2007,8 @@
    "titel": "AI op de werkvloer en banen",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 9 van de laatste 12 weken.",
    "berichten": 18,
-   "bronnen": 8
+   "bronnen": 8,
+   "slug": "ai-op-de-werkvloer-en-banen"
   },
   {
    "id": 12,
@@ -2012,7 +2016,8 @@
    "titel": "Volatiele vrachttarieven zee- en luchtvracht",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 5 van de laatste 12 weken.",
    "berichten": 11,
-   "bronnen": 3
+   "bronnen": 3,
+   "slug": "volatiele-vrachttarieven-zee-en-luchtvracht"
   },
   {
    "id": 34,
@@ -2020,7 +2025,8 @@
    "titel": "Maatschappelijk verzet tegen datacenters",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 8 van de laatste 12 weken.",
    "berichten": 13,
-   "bronnen": 5
+   "bronnen": 5,
+   "slug": "maatschappelijk-verzet-tegen-datacenters"
   },
   {
    "id": 11,
@@ -2028,7 +2034,8 @@
    "titel": "Automatisering en AI in logistiek",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 8 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "berichten": 19,
-   "bronnen": 7
+   "bronnen": 7,
+   "slug": "automatisering-en-ai-in-logistiek"
   }
  ],
  "trendpaginas": [
@@ -2037,6 +2044,7 @@
    "slug": "toezicht-op-ai",
    "titel": "Toezicht op AI",
    "vakgebied": "AI",
+   "actief": true,
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 10 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "uitleg": [
     "Proeftekst alinea één: wat er speelt rond toezicht op ai. Deze uitleg is verzonnen voor de proef en komt straks elke vrijdag uit de app.",
@@ -2044,21 +2052,105 @@
     "Proeftekst alinea drie: wat het betekent voor een student of docent."
    ],
    "uitleg_datum": "2026-12-11",
-   "weken": [
-    1,
-    4,
-    4,
-    1,
-    2,
-    4,
-    3,
-    5,
-    4,
-    0,
-    4,
-    2
+   "berichten": 33,
+   "bronnen": 11,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 4
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 4
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 4
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 2
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 14
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "Autoriteit Persoonsgegevens",
+     "berichten": 4
+    },
+    {
+     "naam": "The Guardian",
+     "berichten": 3
+    },
+    {
+     "naam": "Proefbron",
+     "berichten": 3
+    },
+    {
+     "naam": "NU.nl",
+     "berichten": 2
+    },
+    {
+     "naam": "The EU AI Act Newsletter",
+     "berichten": 1
+    },
+    {
+     "naam": "Europese Commissie",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 0",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 1",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 2",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 3",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 4",
+     "berichten": 1
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 1062,
      "datum": "2026-12-10",
@@ -2152,7 +2244,7 @@
      "datum": "2026-10-10",
      "kop": "Proefbericht 1 over toezicht op ai",
      "samenvatting": "Verzonnen bericht voor de proef van de trendpagina. Staat nooit online.",
-     "bron": "Proefbron (PB)",
+     "bron": "Proefbron",
      "url": "https://example.org/proef/0/0"
     },
     {
@@ -2178,6 +2270,7 @@
    "slug": "ai-in-cyberdreiging-en-verdediging",
    "titel": "AI in cyberdreiging en -verdediging",
    "vakgebied": "AI",
+   "actief": true,
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 10 van de laatste 12 weken.",
    "uitleg": [
     "Proeftekst alinea één: wat er speelt rond ai in cyberdreiging en -verdediging. Deze uitleg is verzonnen voor de proef en komt straks elke vrijdag uit de app.",
@@ -2185,21 +2278,101 @@
     "Proeftekst alinea drie: wat het betekent voor een student of docent."
    ],
    "uitleg_datum": "2026-12-11",
-   "weken": [
-    3,
-    2,
-    4,
-    1,
-    1,
-    5,
-    3,
-    4,
-    4,
-    3,
-    3,
-    7
+   "berichten": 30,
+   "bronnen": 10,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 2
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 3
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 3
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 7
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 10
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "The Guardian",
+     "berichten": 7
+    },
+    {
+     "naam": "MIT Technology Review",
+     "berichten": 1
+    },
+    {
+     "naam": "The Verge",
+     "berichten": 1
+    },
+    {
+     "naam": "Anthropic",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 0",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 1",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 2",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 3",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 4",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 5",
+     "berichten": 1
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 1047,
      "datum": "2026-12-10",
@@ -2287,24 +2460,89 @@
    "slug": "humanoide-robots-en-physical-ai",
    "titel": "Humanoïde robots en physical AI",
    "vakgebied": "Operations en industrie",
+   "actief": true,
    "richting": "Nieuw in ons nieuwsoverzicht: alle berichten hierover kwamen in de laatste vier weken binnen, daarvoor nog geen.",
-   "uitleg": [],
+   "uitleg": null,
    "uitleg_datum": null,
-   "weken": [
-    1,
-    1,
-    5,
-    1,
-    4,
-    3,
-    5,
-    0,
-    5,
-    0,
-    1,
-    6
+   "berichten": 14,
+   "bronnen": 6,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 3
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 3
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 0
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 5
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "The Robot Report",
+     "berichten": 5
+    },
+    {
+     "naam": "Proefbron",
+     "berichten": 3
+    },
+    {
+     "naam": "Manufacturing Dive",
+     "berichten": 2
+    },
+    {
+     "naam": "Ars Technica",
+     "berichten": 1
+    },
+    {
+     "naam": "Politico Europe",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 0",
+     "berichten": 1
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 1036,
      "datum": "2026-12-09",
@@ -2382,7 +2620,7 @@
      "datum": "2026-10-10",
      "kop": "Proefbericht 1 over humanoïde robots en physical ai",
      "samenvatting": "Verzonnen bericht voor de proef van de trendpagina. Staat nooit online.",
-     "bron": "Proefbron (PB)",
+     "bron": "Proefbron",
      "url": "https://example.org/proef/2/0"
     },
     {
@@ -2408,6 +2646,7 @@
    "slug": "ai-op-de-werkvloer-en-banen",
    "titel": "AI op de werkvloer en banen",
    "vakgebied": "AI",
+   "actief": true,
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 9 van de laatste 12 weken.",
    "uitleg": [
     "Proeftekst alinea één: wat er speelt rond ai op de werkvloer en banen. Deze uitleg is verzonnen voor de proef en komt straks elke vrijdag uit de app.",
@@ -2415,21 +2654,93 @@
     "Proeftekst alinea drie: wat het betekent voor een student of docent."
    ],
    "uitleg_datum": "2026-12-11",
-   "weken": [
-    0,
-    2,
-    0,
-    2,
-    3,
-    4,
-    5,
-    3,
-    5,
-    3,
-    3,
-    7
+   "berichten": 18,
+   "bronnen": 8,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 3
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 3
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 4
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 5
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "The Guardian",
+     "berichten": 2
+    },
+    {
+     "naam": "Emerce",
+     "berichten": 2
+    },
+    {
+     "naam": "NOS Tech",
+     "berichten": 1
+    },
+    {
+     "naam": "Tweakers",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 0",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 1",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 2",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 3",
+     "berichten": 1
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 1018,
      "datum": "2026-12-09",
@@ -2485,6 +2796,7 @@
    "slug": "volatiele-vrachttarieven-zee-en-luchtvracht",
    "titel": "Volatiele vrachttarieven zee- en luchtvracht",
    "vakgebied": "Supply chain en logistiek",
+   "actief": true,
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 5 van de laatste 12 weken.",
    "uitleg": [
     "Proeftekst alinea één: wat er speelt rond volatiele vrachttarieven zee- en luchtvracht. Deze uitleg is verzonnen voor de proef en komt straks elke vrijdag uit de app.",
@@ -2492,21 +2804,73 @@
     "Proeftekst alinea drie: wat het betekent voor een student of docent."
    ],
    "uitleg_datum": "2026-12-11",
-   "weken": [
-    4,
-    3,
-    1,
-    2,
-    0,
-    0,
-    1,
-    3,
-    1,
-    2,
-    5,
-    5
+   "berichten": 11,
+   "bronnen": 3,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 2
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 0
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 3
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "The Loadstar",
+     "berichten": 3
+    },
+    {
+     "naam": "Proefbron",
+     "berichten": 3
+    },
+    {
+     "naam": "Nieuwsblad Transport (NT)",
+     "berichten": 2
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 1027,
      "datum": "2026-12-09",
@@ -2568,7 +2932,7 @@
      "datum": "2026-10-10",
      "kop": "Proefbericht 1 over volatiele vrachttarieven zee- en luchtvracht",
      "samenvatting": "Verzonnen bericht voor de proef van de trendpagina. Staat nooit online.",
-     "bron": "Proefbron (PB)",
+     "bron": "Proefbron",
      "url": "https://example.org/proef/4/0"
     },
     {
@@ -2594,6 +2958,7 @@
    "slug": "maatschappelijk-verzet-tegen-datacenters",
    "titel": "Maatschappelijk verzet tegen datacenters",
    "vakgebied": "AI",
+   "actief": true,
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 8 van de laatste 12 weken.",
    "uitleg": [
     "Proeftekst alinea één: wat er speelt rond maatschappelijk verzet tegen datacenters. Deze uitleg is verzonnen voor de proef en komt straks elke vrijdag uit de app.",
@@ -2601,21 +2966,81 @@
     "Proeftekst alinea drie: wat het betekent voor een student of docent."
    ],
    "uitleg_datum": "2026-12-11",
-   "weken": [
-    5,
-    2,
-    3,
-    4,
-    3,
-    4,
-    2,
-    4,
-    4,
-    3,
-    4,
-    3
+   "berichten": 13,
+   "bronnen": 5,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 2
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 2
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 3
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 1
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 2
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "The Guardian",
+     "berichten": 3
+    },
+    {
+     "naam": "The New York Times",
+     "berichten": 1
+    },
+    {
+     "naam": "NOS",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 0",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 1",
+     "berichten": 1
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 1003,
      "datum": "2026-12-08",
@@ -2663,6 +3088,7 @@
    "slug": "automatisering-en-ai-in-logistiek",
    "titel": "Automatisering en AI in logistiek",
    "vakgebied": "Supply chain en logistiek",
+   "actief": true,
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 8 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "uitleg": [
     "Proeftekst alinea één: wat er speelt rond automatisering en ai in logistiek. Deze uitleg is verzonnen voor de proef en komt straks elke vrijdag uit de app.",
@@ -2670,21 +3096,89 @@
     "Proeftekst alinea drie: wat het betekent voor een student of docent."
    ],
    "uitleg_datum": "2026-12-11",
-   "weken": [
-    2,
-    5,
-    0,
-    2,
-    4,
-    5,
-    5,
-    1,
-    5,
-    2,
-    4,
-    6
+   "berichten": 19,
+   "bronnen": 7,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 4
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 5
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 8
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "Proefbron",
+     "berichten": 3
+    },
+    {
+     "naam": "Nieuwsblad Transport",
+     "berichten": 2
+    },
+    {
+     "naam": "FreightWaves",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 0",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 1",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 2",
+     "berichten": 1
+    },
+    {
+     "naam": "Proefbron 3",
+     "berichten": 1
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 963,
      "datum": "2026-12-06",
@@ -2714,7 +3208,7 @@
      "datum": "2026-10-10",
      "kop": "Proefbericht 1 over automatisering en ai in logistiek",
      "samenvatting": "Verzonnen bericht voor de proef van de trendpagina. Staat nooit online.",
-     "bron": "Proefbron (PB)",
+     "bron": "Proefbron",
      "url": "https://example.org/proef/6/0"
     },
     {
@@ -2740,26 +3234,77 @@
    "slug": "proef-stille-trend",
    "titel": "Proef: een stille trend",
    "vakgebied": "Supply chain en logistiek",
+   "actief": false,
    "richting": "Kwam terug in 4 van de laatste 12 weken, de laatste vier weken minder dan de vier weken daarvoor.",
    "uitleg": [
-    "Proeftekst voor een trend die deze week niet in het overzicht staat."
+    "Proeftekst voor een trend die deze week niet in het overzicht staat.",
+    "Tweede alinea.",
+    "Derde alinea."
    ],
    "uitleg_datum": "2026-12-04",
-   "weken": [
-    1,
-    2,
-    0,
-    3,
-    1,
-    0,
-    0,
-    2,
-    1,
-    0,
-    0,
-    0
+   "berichten": 2,
+   "bronnen": 2,
+   "per_week": [
+    {
+     "van": "2026-09-21",
+     "berichten": 0
+    },
+    {
+     "van": "2026-09-28",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-05",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-12",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-19",
+     "berichten": 0
+    },
+    {
+     "van": "2026-10-26",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-02",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-09",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-16",
+     "berichten": 0
+    },
+    {
+     "van": "2026-11-23",
+     "berichten": 1
+    },
+    {
+     "van": "2026-11-30",
+     "berichten": 0
+    },
+    {
+     "van": "2026-12-07",
+     "berichten": 0
+    }
    ],
-   "berichten": [
+   "bronnenlijst": [
+    {
+     "naam": "Proefbron",
+     "berichten": 1
+    },
+    {
+     "naam": "Andere proefbron",
+     "berichten": 1
+    }
+   ],
+   "gekoppeld": [
     {
      "id": 990001,
      "datum": "2026-11-20",

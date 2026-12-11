@@ -3383,7 +3383,7 @@ def bouw_nieuws():
     <summary>De {n_bronnen} bronnen van de afgelopen twee weken {PIJL_OPEN}</summary>
     <dl>{"".join(bronnen)}</dl>
   </details>
-  <p class="ai-noot">Transparantie GenAI: de berichten en trends op deze pagina worden automatisch met AI geselecteerd en samengevat en zonder controle vooraf geplaatst; Frits Coers kiest de onderwerpen en de bronnen. Human-AI Agency Label: <a href="{LABELS_URL}">AI Truster</a>.</p>
+  <p class="ai-noot">Transparantie GenAI: de berichten op deze pagina worden automatisch met AI geselecteerd, samengevat en aan trends gekoppeld, en zonder controle vooraf geplaatst. De zin bij een trend komt uit het weekoverzicht dat AI maakt, of, zolang dat er niet is, uit een telling van de berichten zonder AI. Frits Coers kiest de onderwerpen en de bronnen. Human-AI Agency Label: <a href="{LABELS_URL}">AI Truster</a>.</p>
 </section>"""
 
     beschrijving = c["beschrijving"]

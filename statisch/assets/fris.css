@@ -1332,7 +1332,16 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
   .nw-raster { grid-template-columns: minmax(0, 1fr); }
   .tr-vlak { margin: 0 calc(var(--zij) * -1 + 8px); border-radius: 24px; }
 }
-@media (max-width: 640px) { .nw-filter .naar-trends { margin-left: 0; } }
+/* Paginakop: de markeerstift loopt over meer regels; met line-height 1 raakten de regels elkaar (Frits, 11-12). */
+.nw-kop-vlak h1 { line-height: 1.18; letter-spacing: -.012em; }
+/* Filter op mobiel: één rij die horizontaal scrolt, zoals de tabrij op /leren/; de rij loopt tot de rand. */
+@media (max-width: 640px) {
+  .nw-filter { gap: 4px; }
+  .nw-knoppen { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--zij) * -1); padding: 2px var(--zij); scroll-padding: 0 var(--zij); }
+  .nw-knoppen::-webkit-scrollbar { display: none; }
+  .nw-knoppen .fp { flex: none; white-space: nowrap; }
+  .nw-filter .naar-trends { margin-left: 0; }
+}
 
 /* ---------- Trendpagina's /nieuws/trends/<slug>/ en de index (klus 1633, mockup trendpagina van Bram) ---------- */
 /* Trendkaart op /nieuws/: de titel is de link naar de eigen pagina, pijl naar rechts (je blijft op de site). */

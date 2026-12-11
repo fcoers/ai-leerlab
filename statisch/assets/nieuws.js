@@ -59,10 +59,27 @@
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
 
+  // Op mobiel is de rij knoppen één regel die horizontaal scrolt: haal de gekozen knop helemaal in beeld.
+  // Rustig glijden (de browser remt aan begin en eind af), bij minder beweging direct.
+  function inBeeld(k, rustig) {
+    if (groep.scrollWidth <= groep.clientWidth) return;
+    var pad = parseFloat(getComputedStyle(groep).paddingLeft) || 0;
+    var links = k.offsetLeft - groep.offsetLeft;
+    var doel = null;
+    if (links - pad < groep.scrollLeft) doel = links - pad;
+    else if (links + k.offsetWidth + pad > groep.scrollLeft + groep.clientWidth) doel = links + k.offsetWidth + pad - groep.clientWidth;
+    if (doel === null) return;
+    groep.scrollTo({ left: Math.max(0, doel), behavior: rustig && !stil.matches ? 'smooth' : 'auto' });
+  }
+
   groep.hidden = false;
   var start = '';
   try { start = new URL(window.location.href).searchParams.get('vak') || ''; } catch (e) { start = ''; }
-  if (start && bekend[start]) kies(start, false);
+  if (start && bekend[start]) {
+    kies(start, false);
+    var gekozen = groep.querySelector('button[aria-pressed="true"]');
+    if (gekozen) inBeeld(gekozen, false);
+  }
 
   groep.addEventListener('click', function (e) {
     var k = e.target.closest('button[data-vak]');
@@ -70,6 +87,7 @@
     var vak = k.getAttribute('data-vak');
     kies(vak, true);
     adres(vak);
+    inBeeld(k, true);
   });
 
   // "Hoort bij de trend": staat die trend verborgen door het filter, dan eerst alles weer tonen.

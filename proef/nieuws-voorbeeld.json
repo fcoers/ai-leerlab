@@ -1,0 +1,132 @@
+{
+ "versie": 1,
+ "gemaakt_op": "2026-12-11T09:40:00+01:00",
+ "berichten": [
+  {
+   "id": 1,
+   "datum": "2026-12-11",
+   "vakgebied": "AI",
+   "kop": "Voorbeeldbericht: hogeschool test een AI-assistent die feedback geeft op verslagen",
+   "samenvatting": "Een verzonnen hogeschool laat studenten een half jaar werken met een AI-assistent die feedback geeft op conceptverslagen. Docenten controleren steekproefsgewijs of de feedback klopt.",
+   "bron": "Proefbron Onderwijs",
+   "url": "https://example.org/nieuws/1",
+   "trend_id": 11
+  },
+  {
+   "id": 2,
+   "datum": "2026-12-11",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Voorbeeldbericht: vervoerder plant ritten opnieuw met een AI-model",
+   "samenvatting": "Een verzonnen vervoerder laat een AI-model elke nacht de ritten van de volgende dag opnieuw indelen. Planners houden het laatste woord.",
+   "bron": "Proefbron Transport",
+   "url": "https://example.org/nieuws/2",
+   "trend_id": 12
+  },
+  {
+   "id": 3,
+   "datum": "2026-12-10",
+   "vakgebied": "Operations en industrie",
+   "kop": "Voorbeeldbericht: maakbedrijf koppelt sensordata aan onderhoudsplanning",
+   "samenvatting": "",
+   "bron": "Proefbron Industrie",
+   "url": "https://example.org/nieuws/3",
+   "trend_id": 13
+  },
+  {
+   "id": 4,
+   "datum": "2026-12-10",
+   "vakgebied": "AI",
+   "kop": "Voorbeeldbericht met een heel lange kop om te zien hoe de regel afbreekt op een smal scherm, met woorden als grondrechtenbeoordelingsprocedure en ketenregieplatformontwikkeling",
+   "samenvatting": "Deze samenvatting is bewust lang. Ze laat zien hoe de lopende tekst onder een bericht zich gedraagt als er meerdere zinnen staan, en of de regellengte op een breed scherm prettig blijft om te lezen.",
+   "bron": "Proefbron Beleid",
+   "url": "https://example.org/nieuws/4",
+   "trend_id": null
+  },
+  {
+   "id": 5,
+   "datum": "2026-12-10",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Voorbeeldbericht: distributiecentrum zet robots in voor nachtorders",
+   "samenvatting": "Een verzonnen distributiecentrum laat robots 's nachts kleine orders verzamelen, omdat er voor die uren weinig personeel te vinden is.",
+   "bron": "Proefbron Logistiek",
+   "url": "https://example.org/nieuws/5",
+   "trend_id": 12
+  },
+  {
+   "id": 6,
+   "datum": "2026-12-09",
+   "vakgebied": "Operations en industrie",
+   "kop": "Voorbeeldbericht: AI-model leest werkinstructies voor bij de lopende band",
+   "samenvatting": "Een verzonnen fabriek test een AI-model dat werkinstructies voorleest en vragen van operators beantwoordt.",
+   "bron": "Proefbron Industrie",
+   "url": "https://example.org/nieuws/6",
+   "trend_id": 13
+  },
+  {
+   "id": 7,
+   "datum": "2026-12-08",
+   "vakgebied": "AI",
+   "kop": "Voorbeeldbericht: toezichthouder publiceert eerste leidraad voor chatbots",
+   "samenvatting": "Een verzonnen toezichthouder zet op een rij wat organisaties moeten regelen voordat ze een chatbot inzetten.",
+   "bron": "Proefbron Beleid",
+   "url": "https://example.org/nieuws/7",
+   "trend_id": 11
+  },
+  {
+   "id": 8,
+   "datum": "2026-12-05",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Voorbeeldbericht: haven meet wachttijden van binnenvaartschepen",
+   "samenvatting": "Een verzonnen haven publiceert voortaan elke week de wachttijden van binnenvaartschepen.",
+   "bron": "Proefbron Transport",
+   "url": "https://example.org/nieuws/8",
+   "trend_id": null
+  },
+  {
+   "id": 9,
+   "datum": "2026-12-04",
+   "vakgebied": "AI",
+   "kop": "Voorbeeldbericht: onderzoek naar AI-gebruik bij studenten",
+   "samenvatting": "Een verzonnen onderzoeksbureau vroeg studenten hoe vaak ze AI gebruiken bij het schrijven.",
+   "bron": "Proefbron Onderwijs",
+   "url": "https://example.org/nieuws/9",
+   "trend_id": 11
+  },
+  {
+   "id": 10,
+   "datum": "2026-12-03",
+   "vakgebied": "Operations en industrie",
+   "kop": "Voorbeeldbericht: regelkaart voor procesgedrag uitgelegd",
+   "samenvatting": "Een verzonnen blog legt stap voor stap uit hoe je de grenzen van een regelkaart berekent.",
+   "bron": "Proefbron Lean",
+   "url": "https://example.org/nieuws/10",
+   "trend_id": null
+  }
+ ],
+ "trends": [
+  {
+   "id": 11,
+   "vakgebied": "AI",
+   "titel": "AI in het hoger onderwijs",
+   "richting": "Hogescholen gaan van losse proeven naar vaste afspraken over AI in het onderwijs. De aandacht schuift van verbieden naar controleren: wie kijkt mee als AI feedback geeft?",
+   "berichten": 9,
+   "bronnen": 4
+  },
+  {
+   "id": 12,
+   "vakgebied": "Supply chain en logistiek",
+   "titel": "Automatisering om het personeelstekort",
+   "richting": "Automatisering in de logistiek gaat van proef naar vaste inzet, en de reden is vaak het tekort aan mensen. Wat het oplevert, blijft lastig aan te tonen.",
+   "berichten": 7,
+   "bronnen": 3
+  },
+  {
+   "id": 13,
+   "vakgebied": "Operations en industrie",
+   "titel": "AI op de fabrieksvloer",
+   "richting": "Na de vraag wat AI in productie niet kan, gaat het nu over hoe je het inbedt in bestaande processen en wie verantwoordelijk is voor de uitkomst.",
+   "berichten": 6,
+   "bronnen": 3
+  }
+ ]
+}

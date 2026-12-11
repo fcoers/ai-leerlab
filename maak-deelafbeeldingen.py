@@ -4,6 +4,7 @@ Maakt de deelafbeeldingen (1200 x 630) die LinkedIn, Teams en WhatsApp tonen als
 
     python3 maak-deelafbeeldingen.py          alleen wat nog ontbreekt
     python3 maak-deelafbeeldingen.py --alles  alles opnieuw
+    python3 maak-deelafbeeldingen.py --nieuws alleen die van /nieuws/ (met --alles: opnieuw)
 
 Gebruikt Google Chrome (moet op de Mac staan). Schrijft naar statisch/assets/img/deel/<adres>.png.
 Heeft een pagina geen eigen afbeelding, dan gebruikt de site ai-leerlab.png.
@@ -90,6 +91,38 @@ h1 {{ font-weight: 800; font-size: 54px; line-height: 1.08; letter-spacing: -.02
 </body></html>"""
 
 
+def sjabloon_nieuws():
+    """Deelafbeelding van /nieuws/ (klus 1633) in Fris licht (DESIGN.md, Deelafbeelding): lichtgroen vlak, links het
+    logo, het etiket, de titel in Inter Tight 900 en de auteur; rechts geen figuur maar een witte kaart met hoek
+    36px waarop de drie vakgebieden staan zoals op de pagina. Geen markeerstift, geen datum."""
+    c = bouw.SITE["nieuws"]
+    rijen = "".join(f'<div class="rij"><p class="vak">{bouw.esc(v)}</p><i></i><i class="kort"></i></div>'
+                    for v in c.get("vakgebieden", [])[:3])
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face {{ font-family: I; src: url("{bestand('assets/fonts/inter-latin.woff2')}"); font-weight: 400 700; }}
+@font-face {{ font-family: T; src: url("{bestand('assets/fonts/inter-tight-latin.woff2')}"); font-weight: 700 900; }}
+html, body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; }}
+body {{ position: relative; background: #EEF4E8; font-family: I; color: #163300; }}
+.merk {{ position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 14px; font: 900 34px/1 T; letter-spacing: -.01em; }}
+.merk svg {{ height: 46px; width: auto; }}
+.tekst {{ position: absolute; left: 72px; top: 168px; width: 560px; }}
+.etiket {{ display: inline-block; font: 700 22px/1 I; padding: 10px 18px; border-radius: 999px; background: #9FE870; }}
+h1 {{ margin: 26px 0 0; font: 900 68px/1.02 T; letter-spacing: -.02em; }}
+.auteur {{ position: absolute; left: 72px; bottom: 60px; margin: 0; font: 600 24px/1 I; color: #3D4F31; }}
+.kaart {{ position: absolute; right: 72px; top: 92px; width: 420px; padding: 34px 36px 18px; box-sizing: border-box; background: #fff; border-radius: 36px; }}
+.rij {{ padding: 0 0 26px; margin: 0 0 24px; border-bottom: 2px solid #D5DDCC; }}
+.rij:last-child {{ border: 0; margin: 0; }}
+.vak {{ margin: 0 0 16px; font: 700 22px/1.2 I; }}
+i {{ display: block; height: 14px; border-radius: 7px; background: #163300; opacity: .82; margin-top: 10px; }}
+i.kort {{ width: 64%; background: #3D4F31; opacity: .35; }}
+</style></head><body>
+<div class="merk">{bouw.beeldmerk()}<span>ai-leerlab</span></div>
+<div class="tekst"><span class="etiket">Nieuws</span><h1>{bouw.esc(c["kop"])} {bouw.esc(c.get("kop_mark", ""))}</h1></div>
+<p class="auteur">{bouw.esc(", ".join(a["naam"] for a in bouw.AUTEURS.values()))}</p>
+<div class="kaart">{rijen}</div>
+</body></html>"""
+
+
 def maak(naam, html):
     uit = os.path.join(DOEL, f"{naam}.png")
     if os.path.exists(uit) and "--alles" not in sys.argv:
@@ -108,6 +141,9 @@ if __name__ == "__main__":
     if not os.path.exists(CHROME):
         sys.exit("Google Chrome niet gevonden. Installeer Chrome of maak de afbeeldingen met de hand (1200 x 630).")
     os.makedirs(DOEL, exist_ok=True)
+    if "--nieuws" in sys.argv:          # alleen de deelafbeelding van /nieuws/ (klus 1633)
+        maak("nieuws", sjabloon_nieuws())
+        sys.exit(0)
     maak("ai-leerlab", sjabloon(bouw.SITE["home"]["kop"], "", bouw.SITE["home"].get("avatar_vast") or bouw.SITE["home"]["avatar"]))
     for item in bouw.lees_items():
         c = item.cover

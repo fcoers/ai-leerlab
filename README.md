@@ -27,6 +27,15 @@ De site is alleen licht; er is geen donkere stand meer (Frits, 07-12-2026). De o
 
 De auteurs staan in `site.json` onder `auteurs`; de eerste is de standaard. Een artikel van een andere auteur krijgt `auteur: <slug>` in het kopje. Elke auteur krijgt een pagina `/auteurs/<slug>/`. Zet een auteur er pas in als naam, functie, korte tekst en foto compleet zijn.
 
+### Nieuws (klus 1633)
+
+De pagina Nieuws komt uit `inhoud/nieuws/nieuws.json`. Dat bestand schrijft de Productiviteit-app elke werkdag (planner, of Nu bijwerken); met de hand pas je het niet aan. Is het bestand er niet, dan bouwt `bouw.py` geen pagina, geen menu-item en geen sitemapregel. Is het kapot of onvolledig, dan stopt de bouw met een foutmelding voordat `public/` wordt leeggemaakt.
+
+- `site.json` onder `nieuws`: titel, beschrijving, kop, inleiding, de volgorde van de vakgebieden, hoeveel dagen open staan (de rest staat achter Eerder nieuws) en de zin onder de trends. Met `"status": "concept"` staat de pagina op `/test/nieuws/` met noindex, buiten de sitemap, en staat Nieuws alleen op die pagina zelf in het menu. Haal die regel weg om live te gaan: dan `/nieuws/`, in de sitemap, en Nieuws direct na Leren in menu en voet.
+- Ouder dan vier werkdagen: de bouw van 06.15 uur zet er een rustige melding bij dat het nieuws even niet is bijgewerkt.
+- Het filter (`statisch/assets/nieuws.js`) verbergt alleen; zonder JavaScript staat alles er, zonder knoppen. `?vak=ai` kiest een vakgebied bij het openen.
+- Proef met verzonnen berichten: zie `proef/README.md`. Deelafbeelding: `python3 maak-deelafbeeldingen.py --nieuws`.
+
 ## Een nieuw artikel toevoegen
 
 1. Maak een bestand in `inhoud/leren/`. De bestandsnaam wordt het adres: `inhoud/leren/prompts-schrijven.md` komt op `https://ai-leerlab.nl/leren/prompts-schrijven/`. Gebruik kleine letters en streepjes.

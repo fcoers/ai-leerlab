@@ -1432,6 +1432,13 @@ def pagina(pad, *, titel, beschrijving, inhoud, url, menu="", ogtype="website", 
     menu_apps = f'\n        <a href="/apps/"{huidig_a}>Apps</a>' if STAAT["apps"] else ""
     voet_apps = '\n        <a href="/apps/">Apps</a>' if STAAT["apps"] else ""
     voet_series = '\n        <a href="/series/">Series</a>' if STAAT["series"] else ""
+    # Nieuws direct na Leren, in menu en voet, zodra er een nieuwspagina is (Bram, DESIGN.md § Menu en voet). Zolang
+    # de pagina een concept is, staat de link alleen op die pagina zelf, naar /test/nieuws/.
+    n_url = nieuws_url()
+    toon_nieuws = n_url and (nieuws_live() or menu == "nieuws")
+    huidig_n = ' aria-current="page"' if menu == "nieuws" else ""
+    menu_nieuws = f'\n        <a href="{n_url}"{huidig_n}>Nieuws</a>' if toon_nieuws else ""
+    voet_nieuws = f'\n        <a href="{n_url}">Nieuws</a>' if toon_nieuws else ""
     vervang = {
         "titel": esc(volle_titel),
         "ogtitel": esc(titel),
@@ -1449,6 +1456,8 @@ def pagina(pad, *, titel, beschrijving, inhoud, url, menu="", ogtype="website", 
         "inhoud": inhoud,
         "menu_leren": ' aria-current="page"' if menu == "leren" else "",
         "menu_series": menu_series,
+        "menu_nieuws": menu_nieuws,
+        "voet_nieuws": voet_nieuws,
         "menu_tools": menu_tools,
         "voet_tools": voet_tools,
         "menu_apps": menu_apps,
@@ -3099,6 +3108,302 @@ def bouw_404():
            url="/404.html", noindex=True)
 
 
+# ---------------------------------------------------------------- nieuws (/nieuws/, klus 1633)
+# Het bestand komt uit de Productiviteit-app (Wouter, _nieuws_site.py): elke werkdag één keer, alleen deze velden.
+# Bestaat het niet, dan geen pagina, geen menu-item en geen sitemapregel. Is het kapot, dan stopt de bouw:
+# liever de vorige versie online dan een lege pagina. NIEUWS_JSON (omgeving) wijst naar een ander bestand,
+# voor een proef met verzonnen berichten (proef/nieuws-voorbeeld.json).
+NIEUWS_JSON = os.environ.get("NIEUWS_JSON") or os.path.join(INHOUD, "nieuws", "nieuws.json")
+NIEUWS_JS = "/assets/nieuws.js"
+NIEUWS_VERSIE = 1
+NIEUWS_OUD_WERKDAGEN = 4      # ouder dan zoveel werkdagen: rustige melding dat het nieuws even niet is bijgewerkt
+NIEUWS_SCHEMA_MAX = 30        # zoveel berichten in de ItemList van schema.org; de pagina toont ze allemaal
+NIEUWS_TREND_LAATSTE = 3      # zoveel berichten onder "De laatste berichten" bij een trend
+NIEUWS = None                 # de gelezen en gecontroleerde data, of None
+
+
+class NieuwsFout(Exception):
+    pass
+
+
+def _nieuws_tekst(x, veld, waar, leeg=False):
+    v = x.get(veld)
+    if not isinstance(v, str) or (not leeg and not v.strip()):
+        raise NieuwsFout(f"{waar}: veld '{veld}' ontbreekt of is leeg")
+    if "<" in v or ">" in v:
+        raise NieuwsFout(f"{waar}: veld '{veld}' bevat < of >")
+    return v.strip()
+
+
+def _nieuws_getal(x, veld, waar, of_niets=False):
+    v = x.get(veld)
+    if v is None and of_niets:
+        return None
+    if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+        raise NieuwsFout(f"{waar}: veld '{veld}' is geen getal")
+    return v
+
+
+def lees_nieuws(pad=None):
+    """Leest en controleert nieuws.json. None als het bestand er niet is; NieuwsFout als het kapot of
+    onvolledig is. Alle tekst blijft platte tekst: esc() bij het schrijven, < en > worden geweigerd."""
+    pad = pad or NIEUWS_JSON
+    if not os.path.isfile(pad):
+        return None
+    try:
+        with open(pad, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError) as e:
+        raise NieuwsFout(f"kan het bestand niet lezen ({e})")
+    if not isinstance(d, dict) or d.get("versie") != NIEUWS_VERSIE:
+        raise NieuwsFout(f"versie is niet {NIEUWS_VERSIE}")
+    try:
+        gemaakt = datetime.datetime.fromisoformat(str(d.get("gemaakt_op", "")).replace("Z", "+00:00"))
+    except ValueError:
+        raise NieuwsFout("gemaakt_op is geen datum en tijd")
+    ruw_b, ruw_t = d.get("berichten"), d.get("trends")
+    if not isinstance(ruw_b, list) or not isinstance(ruw_t, list):
+        raise NieuwsFout("berichten of trends is geen lijst")
+    if not ruw_b:
+        raise NieuwsFout("geen berichten (een lege pagina bouwen we niet)")
+    trends, ids = [], set()
+    for n, t in enumerate(ruw_t):
+        if not isinstance(t, dict):
+            raise NieuwsFout(f"trend {n + 1} is geen object")
+        waar = f"trend {t.get('id', n + 1)}"
+        tid = _nieuws_getal(t, "id", waar)
+        if tid in ids:
+            raise NieuwsFout(f"{waar}: dubbel id")
+        ids.add(tid)
+        trends.append({"id": tid, "vakgebied": _nieuws_tekst(t, "vakgebied", waar),
+                       "titel": _nieuws_tekst(t, "titel", waar), "richting": _nieuws_tekst(t, "richting", waar),
+                       "berichten": _nieuws_getal(t, "berichten", waar), "bronnen": _nieuws_getal(t, "bronnen", waar)})
+    berichten, bids = [], set()
+    for n, b in enumerate(ruw_b):
+        if not isinstance(b, dict):
+            raise NieuwsFout(f"bericht {n + 1} is geen object")
+        waar = f"bericht {b.get('id', n + 1)}"
+        bid = _nieuws_getal(b, "id", waar)
+        if bid in bids:
+            raise NieuwsFout(f"{waar}: dubbel id")
+        bids.add(bid)
+        try:
+            dag = lees_datum(b.get("datum", ""))
+        except ValueError:
+            raise NieuwsFout(f"{waar}: datum is geen JJJJ-MM-DD")
+        url = _nieuws_tekst(b, "url", waar)
+        if not re.match(r"https?://[^\s\"'<>]+$", url):
+            raise NieuwsFout(f"{waar}: url is geen webadres")
+        trend = _nieuws_getal(b, "trend_id", waar, of_niets=True)
+        if trend is not None and trend not in ids:
+            raise NieuwsFout(f"{waar}: trend_id {trend} staat niet in trends")
+        berichten.append({"id": bid, "datum": dag, "vakgebied": _nieuws_tekst(b, "vakgebied", waar),
+                          "kop": _nieuws_tekst(b, "kop", waar),
+                          "samenvatting": _nieuws_tekst(b, "samenvatting", waar, leeg=True),
+                          "bron": _nieuws_tekst(b, "bron", waar), "url": url, "trend_id": trend})
+    berichten.sort(key=lambda b: b["datum"], reverse=True)   # stabiel: binnen een dag de volgorde van de app
+    return {"gemaakt": gemaakt, "berichten": berichten, "trends": trends}
+
+
+def nieuws_url():
+    """/nieuws/ als de pagina live staat, /test/nieuws/ zolang site.json "status": "concept" zegt, None zonder data."""
+    if not NIEUWS:
+        return None
+    concept = SITE.get("nieuws", {}).get("status", "live").lower() == "concept"
+    return "/test/nieuws/" if concept else "/nieuws/"
+
+
+def nieuws_live():
+    return nieuws_url() == "/nieuws/"
+
+
+def werkdagen_sinds(d, vandaag=None):
+    """Werkdagen na d tot en met vandaag (zaterdag en zondag tellen niet)."""
+    vandaag = vandaag or datetime.date.today()
+    n, x = 0, d
+    while x < vandaag:
+        x += datetime.timedelta(days=1)
+        n += x.weekday() < 5
+    return n
+
+
+def nieuws_vakken(berichten, trends):
+    """Vakgebieden in de volgorde van site.json; een onbekend vakgebied uit de app komt er achteraan bij."""
+    vast = list(SITE.get("nieuws", {}).get("vakgebieden", []))
+    for x in berichten + trends:
+        if x["vakgebied"] not in vast:
+            vast.append(x["vakgebied"])
+    return [(v, slugify(v)) for v in vast]
+
+
+PIJL_UIT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+PIJL_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>'
+
+
+def nieuws_bericht(b, trends):
+    t = trends.get(b["trend_id"])
+    trend = (f'\n      <a class="nw-trend" href="#trend-{t["id"]}"><span>Hoort bij de trend {esc(t["titel"])}</span></a>'
+             if t else "")
+    sam = f'\n      <p class="nw-sam">{esc(b["samenvatting"])}</p>' if b["samenvatting"] else ""
+    return f"""    <li class="nw-item" data-vak="{slugify(b["vakgebied"])}">
+      <p class="nw-meta"><b>{esc(b["vakgebied"])}</b> · {esc(b["bron"])}</p>
+      <a class="nw-kop" href="{esc(b["url"])}" rel="noopener"><span>{esc(b["kop"])}</span>{PIJL_UIT}</a>{sam}{trend}
+    </li>"""
+
+
+def nieuws_dagen(berichten, trends):
+    uit, dag = [], None
+    for b in berichten:
+        if b["datum"] != dag:
+            if dag is not None:
+                uit.append("  </ul>\n</div>")
+            dag = b["datum"]
+            kop = dag_nl(dag)
+            uit.append(f'<div class="nw-dag" data-dag>\n  <h3><time datetime="{dag.isoformat()}">'
+                       f'{esc(kop[0].upper() + kop[1:])}</time></h3>\n  <ul class="nw-lijst">')
+        uit.append(nieuws_bericht(b, trends))
+    if dag is not None:
+        uit.append("  </ul>\n</div>")
+    return "\n".join(uit)
+
+
+def nieuws_trend(t, berichten):
+    leden = [b for b in berichten if b["trend_id"] == t["id"]][:NIEUWS_TREND_LAATSTE]
+    laatste = ""
+    if leden:
+        regels = "".join(f'<li>{esc(b["kop"])} <span>· {esc(b["bron"])}</span></li>' for b in leden)
+        laatste = f"""
+      <details>
+        <summary>De laatste berichten {PIJL_OPEN}</summary>
+        <ul>{regels}</ul>
+      </details>"""
+    nb, nr = t["berichten"], t["bronnen"]
+    basis = f'{nb} {"bericht" if nb == 1 else "berichten"} uit {nr} {"bron" if nr == 1 else "bronnen"}'
+    return f"""    <li class="tr" id="trend-{t["id"]}" data-vak="{slugify(t["vakgebied"])}">
+      <span class="etiket">{esc(t["vakgebied"])}</span>
+      <h3>{esc(t["titel"])}</h3>
+      <p>{esc(t["richting"])}</p>
+      <p class="tr-basis">{basis}</p>{laatste}
+    </li>"""
+
+
+def bouw_nieuws():
+    """De pagina /nieuws/ (klus 1633, mockup van Bram). Twee kolommen: links het laatste nieuws per dag, rechts
+    de trends op een lichtgroen vlak; onder 960px onder elkaar. Alle inhoud staat als gewone HTML in de pagina;
+    het filter (nieuws.js) verbergt alleen. Zonder JavaScript geen knoppen en is alles zichtbaar."""
+    url = nieuws_url()
+    if not url:
+        return
+    c = SITE["nieuws"]
+    berichten, trends = NIEUWS["berichten"], NIEUWS["trends"]
+    per_trend = {t["id"]: t for t in trends}
+    gemaakt = NIEUWS["gemaakt"].date()
+    vakken = nieuws_vakken(berichten, trends)
+    tel = {v: sum(b["vakgebied"] == v for b in berichten) for v, _ in vakken}
+    knoppen = [f'<button class="fp" type="button" aria-pressed="true" data-vak="">Alles <small>{len(berichten)}</small></button>']
+    knoppen += [f'<button class="fp" type="button" aria-pressed="false" data-vak="{s}">{esc(v)} <small>{tel[v]}</small></button>'
+                for v, s in vakken if tel[v]]
+    naar_trends = '\n    <a class="naar-trends" href="#trends">Naar de trends</a>' if trends else ""
+
+    # De laatste dagen open; de rest van de twee weken achter "Eerder nieuws" (staat ook gewoon in de HTML).
+    dagen = sorted({b["datum"] for b in berichten}, reverse=True)
+    recent = set(dagen[:max(1, int(c.get("recent_dagen", 3)))])
+    nu_b = [b for b in berichten if b["datum"] in recent]
+    eerder_b = [b for b in berichten if b["datum"] not in recent]
+    eerder = ""
+    if eerder_b:
+        eerder = f"""
+    <details class="nw-eerder">
+      <summary class="knop knop-secundair">Eerder nieuws <small>{len(eerder_b)}</small> {PIJL_OPEN}</summary>
+{nieuws_dagen(eerder_b, per_trend)}
+    </details>"""
+
+    stand = f'Bijgewerkt op <time datetime="{gemaakt.isoformat()}">{esc(dag_nl(gemaakt))}</time>'
+    oud = ""
+    if werkdagen_sinds(gemaakt) > NIEUWS_OUD_WERKDAGEN:
+        oud = (f'\n  <p class="nw-oud" role="note">Het nieuws is sinds {esc(dag_nl(gemaakt))} niet bijgewerkt. '
+               "De berichten hieronder zijn van toen; nieuwere berichten volgen zodra het overzicht weer loopt.</p>")
+
+    if trends:
+        trend_inhoud = f"""<ul class="tr-lijst">
+{chr(10).join(nieuws_trend(t, berichten) for t in trends)}
+      </ul>
+      <p class="tr-geen" hidden>In dit vakgebied staat nu geen trend.</p>"""
+    else:
+        trend_inhoud = ('<p class="tr-leeg">Er staat nu nog geen trend. Zodra over een onderwerp genoeg berichten '
+                        "uit verschillende bronnen zijn verschenen, vatten we hier samen waar het heen gaat.</p>")
+
+    # Bronnen per vakgebied: wat er de afgelopen twee weken echt in het overzicht stond, het vaakst genoemd eerst.
+    bronnen = []
+    for v, _ in vakken:
+        teller = {}
+        for b in berichten:
+            if b["vakgebied"] == v:
+                teller[b["bron"]] = teller.get(b["bron"], 0) + 1
+        if teller:
+            namen = sorted(teller, key=lambda x: (-teller[x], x.lower()))
+            bronnen.append(f"<dt>{esc(v)}</dt><dd>{esc(', '.join(namen))}</dd>")
+    n_bronnen = len({b["bron"] for b in berichten})
+
+    kop = f'{esc(c["kop"])} <mark>{esc(c["kop_mark"])}</mark>' if c.get("kop_mark") else esc(c["kop"])
+    inhoud = f"""<section class="lijst-kop nw-kop-vlak" aria-labelledby="titel">
+  <h1 id="titel">{kop}</h1>
+  <p class="lede">{esc(c["lede"])}</p>
+  <p class="nw-stand">{stand}</p>{oud}
+</section>
+
+<div class="nw-wrap" data-nieuws>
+  <div class="nw-filter">
+    <div class="nw-knoppen" role="group" aria-label="Kies een vakgebied" hidden>
+      {chr(10).join("      " + k if i else k for i, k in enumerate(knoppen))}
+    </div>{naar_trends}
+  </div>
+
+  <div class="nw-raster">
+    <section aria-labelledby="nieuws-kop">
+      <h2 id="nieuws-kop">Laatste nieuws</h2>
+      <p class="nw-sub">Elk bericht in een paar zinnen, met een link naar het origineel.</p>
+{nieuws_dagen(nu_b, per_trend)}
+      <p class="nw-leeg" hidden>Geen recent nieuws in dit vakgebied. Hieronder staat het nieuws van eerder.</p>{eerder}
+    </section>
+
+    <section class="tr-vlak" id="trends" aria-labelledby="trends-kop">
+      <h2 id="trends-kop">Waar het heen gaat</h2>
+      <p class="nw-sub">De trends achter het nieuws, elke vrijdag opnieuw samengevat.</p>
+      {trend_inhoud}
+      <p class="tr-noot">{esc(c["trend_noot"])}</p>
+    </section>
+  </div>
+</div>
+
+<section class="nw-over" aria-labelledby="over-kop">
+  <h2 id="over-kop">Hoe dit overzicht ontstaat</h2>
+  <p>Elke werkdag verzamelen we berichten uit vakbronnen, van Nieuwsblad Transport tot Quality Digest en de NOS. Een AI-model kiest de berichten die passen bij AI, logistiek en operations, en vat ze samen in een paar zinnen. Elk bericht linkt naar het origineel: lees daar verder voordat je het ergens gebruikt.</p>
+  <details>
+    <summary>De {n_bronnen} bronnen van de afgelopen twee weken {PIJL_OPEN}</summary>
+    <dl>{"".join(bronnen)}</dl>
+  </details>
+  <p class="ai-noot">Transparantie GenAI: de berichten en trends op deze pagina worden automatisch met AI geselecteerd en samengevat en zonder controle vooraf geplaatst; Frits Coers kiest de onderwerpen en de bronnen. Human-AI Agency Label: <a href="{LABELS_URL}">AI Truster</a>.</p>
+</section>"""
+
+    beschrijving = c["beschrijving"]
+    lijst = {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending",
+             "numberOfItems": min(len(berichten), NIEUWS_SCHEMA_MAX),
+             "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": b["url"], "name": b["kop"]}
+                                 for n, b in enumerate(berichten[:NIEUWS_SCHEMA_MAX])]}
+    schema = jsonld({"@type": "CollectionPage", "@id": f"{ADRES}{url}#pagina", "name": f'{c["kop"]} {c.get("kop_mark", "")}'.strip(),
+                     "url": ADRES + url, "description": beschrijving, "inLanguage": "nl",
+                     "dateModified": gemaakt.isoformat(), "isPartOf": {"@id": f"{ADRES}/#site"},
+                     "audience": {"@type": "EducationalAudience", "educationalRole": ["student", "teacher"]},
+                     "mainEntity": lijst},
+                    WEBSITE, PERSOON, kruimelpad(("AI-leerlab", "/"), ("Nieuws", None)))
+    pagina(url, titel=c["seotitel"], beschrijving=beschrijving, inhoud=inhoud, url=url, menu="nieuws",
+           deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live(),
+           extra_voet=f'<script src="{NIEUWS_JS}?v={VERSIE}" defer></script>')
+    if nieuws_live():
+        EXTRA.append(("/nieuws/", gemaakt))
+
+
 def bouw_sitemap(items):
     regels = []
     live = [x for x in items if not x.concept]
@@ -3219,6 +3524,12 @@ VERSIE = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
 
 def bouw():
+    # Eerst het nieuws lezen: is dat bestand kapot, dan stopt de bouw vóórdat public/ wordt leeggemaakt.
+    global NIEUWS
+    try:
+        NIEUWS = lees_nieuws()
+    except NieuwsFout as e:
+        sys.exit(f"Fout in {os.path.relpath(NIEUWS_JSON, HIER)}: {e}. De bouw is gestopt; public/ is niet aangeraakt.")
     # De coverbeelden van de vorige bouw bewaren: wat niet veranderde, gaat ongewijzigd mee (maak_coverbeelden).
     tijdelijk = tempfile.mkdtemp(prefix="covers-")
     oud = os.path.join(tijdelijk, "c")
@@ -3258,6 +3569,7 @@ def bouw():
     bouw_series()
     bouw_onderwerpen()
     bouw_losse_paginas(items)
+    bouw_nieuws()
     bouw_404()
     bouw_sitemap(items)
     bouw_site_feed(items)

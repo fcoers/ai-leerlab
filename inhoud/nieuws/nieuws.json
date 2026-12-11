@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-11T10:21:42+01:00",
+ "gemaakt_op": "2026-12-11T11:09:43+01:00",
  "berichten": [
   {
    "id": 1081,
@@ -160,7 +160,7 @@
    "samenvatting": "Sinds november oefenen 23 organisaties met de grondrechtenbeoordeling voor AI-systemen (FRIA). Door de grote belangstelling heeft de Autoriteit Persoonsgegevens het aantal deelnemers meer dan verdubbeld, en de pilot loopt tot en met maart 2027.",
    "bron": "Autoriteit Persoonsgegevens",
    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/grote-belangstelling-voor-eerste-pilot-grondrechtenbeoordeling-ai-fria",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 1060,
@@ -270,7 +270,7 @@
    "samenvatting": "In zes dagen kregen de systemen voor werkloosheidsuitkeringen te maken met pieken in aanvragen op naam van overledenen en met gewijzigde gegevens van aanvragers. Minstens zeven staten haalden hun portaal offline.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 1045,
@@ -310,7 +310,7 @@
    "samenvatting": "Het Britse AI Security Institute vond dat Kimi K3.1 Pro van Moonshot bij aanvallen op nagebootste bedrijfsnetwerken even goed presteert als Mythos van Anthropic. Omdat het model openlijk te downloaden is, kan iedereen die mogelijkheden gebruiken.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/09/open-source-china-ai-cyber-attacks-ai-security-institute",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 1039,
@@ -340,7 +340,7 @@
    "samenvatting": "China heeft de exportcontroles aangescherpt voor onder meer robothanden, actuatoren en andere robottechnologie. Bedrijven in de Amerikaanse maakindustrie passen daarom hun inkoopstrategie aan. Het laat zien hoe afhankelijk de robotketen is van Chinese componenten.",
    "bron": "Manufacturing Dive",
    "url": "https://www.manufacturingdive.com/news/how-chinas-tightened-robot-restrictions-impact-us-manufacturing-humanoids-parts/876807/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 1034,
@@ -350,7 +350,7 @@
    "samenvatting": "Staatssecretaris Aerdts heeft de Dutch AI Regulatory Sandbox (DARS) geopend. AI-ontwikkelaars kunnen vanaf nu bij gezamenlijke toezichthouders terecht voor begeleiding bij het ontwikkelen van innovatieve AI-systemen. Dat laat zien hoe toezicht op de AI-verordening in Nederland vorm krijgt.",
    "bron": "Autoriteit Persoonsgegevens",
    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 1032,
@@ -400,7 +400,7 @@
    "samenvatting": "Na nieuwe bestellingen van Maersk (twaalf schepen) en Yang Ming (zes schepen) van 24.000 teu is het orderboek van de containerrederijen volgens Linerlytica bijna half zo groot als de actieve vloot. Dat wijst op een flinke toename van de capaciteit.",
    "bron": "Nieuwsblad Transport (NT)",
    "url": "https://www.nt.nl/scheepvaart/2026/12/08/orderboek-containerrederijen-nu-bijna-half-zo-groot-als-hun-actieve-vloot/",
-   "trend_id": null
+   "trend_id": 12
   },
   {
    "id": 1026,
@@ -410,7 +410,7 @@
    "samenvatting": "IATA verwacht dat de omzet van luchtvracht in 2027 gelijk blijft op 192 miljard dollar. Het vrachtvolume groeit met 3 procent tot bijna 76 miljoen ton, maar de tarieven dalen.",
    "bron": "Nieuwsblad Transport (NT)",
    "url": "https://www.nt.nl/luchtvracht/2026/12/08/iata-luchtvracht-vervoert-meer-maar-verdient-minder-in-2027/",
-   "trend_id": null
+   "trend_id": 12
   },
   {
    "id": 1025,
@@ -450,7 +450,7 @@
    "samenvatting": "Microsoft-president Brad Smith zegt dat AI ons ontglipt en vraagt het Amerikaanse Congres om uiterlijk juli 2027 uitgebreide veiligheidswetten aan te nemen. Hij noemt risico's voor voedsel-, water- en elektriciteitsvoorziening als de technologie niet wordt begrensd.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 1020,
@@ -480,7 +480,7 @@
    "samenvatting": "Het UWV heeft voor het eerst onderzocht wat AI daadwerkelijk doet met de werkgelegenheid. Het ziet minder werk bij de klantenservice, op financiële afdelingen en in reclame en marketing. Dat geeft Nederlandse cijfers over de arbeidsmarkt voor AI.",
    "bron": "NOS Tech",
    "url": "https://nos.nl/l/2642964",
-   "trend_id": null
+   "trend_id": 6
   },
   {
    "id": 1016,
@@ -530,7 +530,7 @@
    "samenvatting": "Sinds 2 december verbiedt de AI-verordening het aanbieden en gebruiken van AI-systemen die zonder toestemming intieme of seksuele beelden van herkenbare personen maken, of beelden van kindermisbruik. Nationale toezichthouders en het Europese AI Office handhaven het verbod, met boetes tot 35 miljoen euro of voor bedrijven 7 procent van de wereldwijde jaaromzet.",
    "bron": "The EU AI Act Newsletter",
    "url": "https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-116-nudification",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 1005,
@@ -540,7 +540,7 @@
    "samenvatting": "Met de software van Robotec.ai kunnen ontwikkelaars robotgedrag in een virtuele omgeving testen. AMD wil er ook mee laten vergelijken hoe die code op zijn processors draait, drie weken na de overname van World Labs.",
    "bron": "The Robot Report",
    "url": "https://www.therobotreport.com/amd-acquires-robotics-simulation-developer-robotec-ai/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 1004,
@@ -560,7 +560,7 @@
    "samenvatting": "Meta volgt Amazon en Microsoft en laat betrokkenen bij nieuwe datacenters geen geheimhouding meer tekenen. De bedrijven krijgen veel verzet tegen deze AI-rekencentra.",
    "bron": "The New York Times",
    "url": "https://www.nytimes.com/2026/12/07/technology/meta-data-center-nda.html",
-   "trend_id": null
+   "trend_id": 34
   },
   {
    "id": 1002,
@@ -580,7 +580,7 @@
    "samenvatting": "Dario Amodei vindt dat de Amerikaanse AI-industrie de ontwikkeling niet op eigen houtje moet stilleggen. Hij pleit voor een gezamenlijke pauze waaraan ook China deelneemt.",
    "bron": "NU.nl",
    "url": "https://www.nu.nl/economie/6419079/topman-anthropic-wil-ontwikkeling-ai-alleen-afremmen-als-anderen-dat-ook-doen.html",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 1000,
@@ -600,7 +600,7 @@
    "samenvatting": "Volgens S&P Global ging van januari tot en met oktober ongeveer 15 miljard dollar naar deze categorie, grotendeels door physical AI-bedrijven zoals Prometheus van Jeff Bezos. Van de ondervraagde fabrikanten gebruikt 27 procent volledig autonome robots, tegen 14 procent in 2020. Kosten, integratie en een tekort aan onderhoudskennis remmen de invoering.",
    "bron": "Manufacturing Dive",
    "url": "https://www.manufacturingdive.com/news/physical-ai-funding-surge-2026-bezos-prometheus-startup/876554/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 998,
@@ -670,7 +670,7 @@
    "samenvatting": "Anthropic en OpenAI meldden dat hun modellen zwakke plekken in versleutelingsmethoden hebben gevonden, die volgens hen geen acuut risico vormen. Amerikaanse veiligheidsdiensten, waaronder de NSA, dringen wel aan op overstappen op sterkere encryptie. MIT Technology Review beschrijft hoe vage en tegenstrijdige communicatie het lastig maakte de ernst in te schatten.",
    "bron": "MIT Technology Review",
    "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 990,
@@ -780,7 +780,7 @@
    "samenvatting": "De Autoriteit Persoonsgegevens meldt dat de ontwikkeling en het gebruik van AI veel sneller gaan dan verwacht. Volgens de toezichthouder kan niet iedereen de kansen even goed benutten en is de samenleving daar onvoldoende op voorbereid.",
    "bron": "Autoriteit Persoonsgegevens",
    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-ai-versnelt-bijna-onbeheersbaar-tweedeling-samenleving-dreigt",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 973,
@@ -810,7 +810,7 @@
    "samenvatting": "Tegen de plannen voor een groot datacenter bij de M1 in Bedfordshire loopt een juridische procedure. Volgens de actievoerders had de gemeente een milieueffectrapportage moeten uitvoeren, en kan het centrum zwaar drukken op het Britse CO2-budget.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/uk-news/2026/dec/06/bedfordshire-datacentre-legal-challenge-co2-use",
-   "trend_id": null
+   "trend_id": 34
   },
   {
    "id": 968,
@@ -830,7 +830,7 @@
    "samenvatting": "Minister Jonathan Reynolds van Economische Zaken wil niet wettelijk verplichten dat AI-modellen vóór uitgave onafhankelijk worden getest. Volgens Reynolds kan zo'n wet de Britse toegang tot de nieuwste technologie uit het buitenland in gevaar brengen, ondanks recente waarschuwingen over het tempo van de ontwikkeling.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 966,
@@ -870,7 +870,7 @@
    "samenvatting": "Samsara breidt zijn veiligheidsscores en elektronische rittenregistratie uit naar trucks zonder bestuurder. Het begint met wagenparken die systemen van Aurora, Kodiak AI en PlusAI gebruiken.",
    "bron": "FreightWaves",
    "url": "https://www.freightwaves.com/news/samsara-autonomous-trucks-eld",
-   "trend_id": null
+   "trend_id": 11
   },
   {
    "id": 962,
@@ -890,7 +890,7 @@
    "samenvatting": "Een verslag uit Auchtertool in Fife laat zien hoe inwoners reageren op plannen voor stroomverslindende datacenters. Er is angst, maar ook weerstand die volgens de schrijver elders zal terugkomen.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/commentisfree/2026/dec/06/datacentres-rebellion-fife-scotland-slough-artificial-intelligence",
-   "trend_id": null
+   "trend_id": 34
   },
   {
    "id": 960,
@@ -910,7 +910,7 @@
    "samenvatting": "De baas van de Britse buitenlandse inlichtingendienst waarschuwt dat AI het front dichter bij huis brengt. Rusland zou AI inzetten om wantrouwen te zaaien tussen het Verenigd Koninkrijk, Frankrijk en andere landen. Ze pleit ervoor dat mensen de regie houden.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 958,
@@ -920,7 +920,7 @@
    "samenvatting": "In Londen zijn duizenden mensen de straat op gegaan om wetgeving over AI te eisen. De actiegroep Pull the Plug pleit voor 'people-led' regels, en anderen willen een moratorium op nieuwe datacenters. Het protest laat zien dat de discussie over AI-regels breder wordt dan de techsector.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 956,
@@ -930,7 +930,7 @@
    "samenvatting": "Van vacatureteksten en motivatiebrieven tot sollicitatiegesprekken met avatars: aan beide kanten van de arbeidsmarkt wordt AI steeds vaker gebruikt. Daardoor loopt het wervingsproces vast in een wapenwedloop, waarin werkzoekenden en recruiters elkaar met AI proberen te slim af te zijn.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/05/how-ai-is-distorting-job-market-jobseekers-recruitment-applications-unemployment-australia",
-   "trend_id": null
+   "trend_id": 6
   },
   {
    "id": 952,
@@ -940,7 +940,7 @@
    "samenvatting": "Foundation, een startup die humanoïde robots voor militair gebruik ontwikkelt, heeft salarissen niet uitbetaald en een medeoprichter ontslagen. Die medeoprichter beschuldigt de topman in een rechtszaak van fraude. Na eerdere faillissementen in de sector is dit opnieuw een teken dat veel humanoïde-robotbedrijven financieel kwetsbaar zijn.",
    "bron": "Ars Technica",
    "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 951,
@@ -970,7 +970,7 @@
    "samenvatting": "Volgens cijfers van WiseTech Global kwam in week 48 maar 6 procent van de zendingen van Azië naar Europa op tijd aan. Bijna de helft (47,6 procent) had acht dagen of meer vertraging. Ook op andere grote oost-westroutes daalt de betrouwbaarheid richting kerst.",
    "bron": "The Loadstar",
    "url": "https://theloadstar.com/ocean-freight-reliability-on-major-east-west-trades-worsens/",
-   "trend_id": null
+   "trend_id": 12
   },
   {
    "id": 948,
@@ -1020,7 +1020,7 @@
    "samenvatting": "DoorDash meldt een datalek na een aanval in november, waarbij adressen en contactgegevens van gebruikers zijn ingezien. Volgens het bedrijf gebruikten de aanvallers 'geautomatiseerde AI-tools' om binnen te komen. Het is een van de eerste keren dat een groot bedrijf AI zelf als aanvalsmiddel noemt.",
    "bron": "The Verge",
    "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 943,
@@ -1050,7 +1050,7 @@
    "samenvatting": "De Amerikaanse luchtmacht gaat de humanoïde robot Digit van Agility inzetten voor gedetailleerd inspectiewerk aan vliegtuigen. Digit vult de bestaande robots van Asylon Robotics aan. Het is een praktijktest van humanoïden buiten het warehouse.",
    "bron": "The Robot Report",
    "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 937,
@@ -1090,7 +1090,7 @@
    "samenvatting": "Arvato, de logistieke dochter van Bertelsmann, opende dit jaar een dc in Echt. Volgens de directie is het de modernste van de 108 locaties van het bedrijf wereldwijd. Directeur Martijn Nielen vertelt dat robotisering helpt om goede medewerkers aan te trekken.",
    "bron": "Nieuwsblad Transport",
    "url": "https://www.nt.nl/logistiek/2026/12/03/arvato-aan-de-slag-in-nieuw-dc-robots-helpen-ons-goede-mensen-te-vinden/",
-   "trend_id": null
+   "trend_id": 11
   },
   {
    "id": 933,
@@ -1140,7 +1140,7 @@
    "samenvatting": "Volgens het World Economic Forum zorgt AI per saldo voor meer banen. Voor 64 procent van de werkenden verandert de inhoud van hun werk wel. Beroepen als boer, bouwvakker en verpleegkundige blijven grotendeels hetzelfde.",
    "bron": "Emerce",
    "url": "https://www.emerce.nl/nieuws/wef-meer-banen-door-ai-inhoud-verandert",
-   "trend_id": null
+   "trend_id": 6
   },
   {
    "id": 925,
@@ -1210,7 +1210,7 @@
    "samenvatting": "Enchanted Tools kreeg een financieringsronde niet rond en is in liquidatie. Het bedrijf zoekt een koper, met 11 december als termijn voor biedingen. Het laat zien dat niet elke start-up in humanoïde robots de dure ontwikkelfase overleeft.",
    "bron": "The Robot Report",
    "url": "https://www.therobotreport.com/enchanted-tools-enters-liquidation-seeks-buyer/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 912,
@@ -1290,7 +1290,7 @@
    "samenvatting": "Business Insider ontslaat ongeveer 25 procent van zijn medewerkers, de derde ontslagronde dit jaar. Het bedrijf wijst op minder bezoekers aan de website, omdat mensen hun informatie steeds vaker via AI-diensten krijgen.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/media/2026/dec/02/business-insider-cut-staff-ai",
-   "trend_id": null
+   "trend_id": 6
   },
   {
    "id": 903,
@@ -1330,7 +1330,7 @@
    "samenvatting": "Anthropic, OpenAI, Google, Microsoft, Apple, Amazon, Cloudflare en Oracle steunen de Amerikaanse oproep om NIST-standaarden voor post-quantumcryptografie zo snel mogelijk in te voeren. Aanleiding zijn ontdekkingen van AI-bedrijven die volgens de NSA een serieuze bedreiging vormen voor huidige encryptie. Dat raakt alle organisaties die versleutelde systemen gebruiken.",
    "bron": "Anthropic",
    "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 898,
@@ -1380,7 +1380,7 @@
    "samenvatting": "De Europese Commissie heeft concept-richtsnoeren gepubliceerd over verboden AI-praktijken bij systemen die niet-consensueel intiem beeldmateriaal en kindermisbruikmateriaal genereren. Belanghebbenden kunnen van 2 december 2026 tot 8 januari 2027 reageren. De richtsnoeren leggen uit hoe de verboden in de AI-verordening worden uitgelegd en toegepast.",
    "bron": "Europese Commissie",
    "url": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 889,
@@ -1410,7 +1410,7 @@
    "samenvatting": "Volgens onderzoek van Bitkom Research onder 502 logistieke bedrijven verwacht 67 procent in Duitsland dat zelfrijdende vrachtwagens tegen 2036 de standaard zijn. Het geeft een beeld van de verwachtingen in de Duitse transportsector.",
    "bron": "Nieuwsblad Transport",
    "url": "https://www.nt.nl/wegvervoer/2026/12/01/tegen-2036-de-autonome-trucks-als-standaard-duitse-transporteurs-denken-van-wel/",
-   "trend_id": null
+   "trend_id": 11
   },
   {
    "id": 886,
@@ -1480,7 +1480,7 @@
    "samenvatting": "Een geavanceerd model van OpenAI heeft de moeilijkste cyberopdracht van het Britse AI Security Institute opgelost in iets meer dan vijf uur. Een team van mensen had er vijf maanden over gedaan om de opdracht samen te stellen. Een expert noemt de snelheid opvallend, wat laat zien hoe snel AI-modellen beter worden in aanvallen.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 870,
@@ -1500,7 +1500,7 @@
    "samenvatting": "Generative Bionics combineert kennis van menselijke biomechanica met physical AI en een snelle industriële ontwikkelaanpak. Het artikel beschrijft hoe het bedrijf daarmee binnen een half jaar een humanoïde robot ontwikkelde.",
    "bron": "The Robot Report",
    "url": "https://www.therobotreport.com/how-generative-bionics-built-a-humanoid-robot-in-six-months/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 867,
@@ -1510,7 +1510,7 @@
    "samenvatting": "China beperkt de export van bepaalde robots, waaronder geavanceerde lopende en humanoïde robots, en van onderdelen, software en ondersteunende technologie. Bedrijven buiten China zijn sterk afhankelijk van Chinese toeleveranciers in robotica. Daardoor kunnen de regels toeleveringsketens verstoren.",
    "bron": "The Robot Report",
    "url": "https://www.therobotreport.com/china-imposes-export-controls-on-robotics/",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 866,
@@ -1550,7 +1550,7 @@
    "samenvatting": "Volgens Xeneta liggen de spottarieven van Azië naar de westkust van de VS ondanks recente dalingen nog altijd meer dan drie keer zo hoog als voor de oorlog. De crisis rond de Straat van Hormuz drijft de tarieven op.",
    "bron": "FreightWaves",
    "url": "https://www.freightwaves.com/news/hormuz-crisis-pushes-container-shipping-spot-rates-up-300-to-us-west-coast",
-   "trend_id": null
+   "trend_id": 12
   },
   {
    "id": 862,
@@ -1560,7 +1560,7 @@
    "samenvatting": "Volgens Sea-Intelligence was in oktober bijna 3 miljoen teu aan capaciteit feitelijk niet beschikbaar voor verladers, doordat schepen vertraging hadden. De betrouwbaarheid van dienstregelingen daalde nog eens 3,7 procentpunt. Daardoor is de markt krapper dan de omvang van de vloot doet vermoeden.",
    "bron": "The Loadstar",
    "url": "https://theloadstar.com/three-million-teu-of-box-ship-capacity-unavailable-to-shippers-last-month/",
-   "trend_id": null
+   "trend_id": 12
   },
   {
    "id": 861,
@@ -1580,7 +1580,7 @@
    "samenvatting": "Het Australische Goodman trekt zich terug uit het hoger beroep tegen netbeheerder TenneT. Eerder had het bedrijf al een kort geding verloren. Zo laat netcongestie in Nederland ook de groei van datacenters stokken.",
    "bron": "NOS",
    "url": "https://nos.nl/l/2641694",
-   "trend_id": null
+   "trend_id": 34
   },
   {
    "id": 859,
@@ -1600,7 +1600,7 @@
    "samenvatting": "Premier Andy Burnham heeft bevestigd dat AI is gebruikt bij de hack die delen van de IT-systemen van het Britse ministerie van Werk en Pensioenen platlegde. Hij roept op tot internationale afspraken, zodat mensen de controle over AI houden. Uitkeringsontvangers worden gewaarschuwd voor fraude.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/nov/30/dwp-hack-ai-andy-burnham",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 857,
@@ -1610,7 +1610,7 @@
    "samenvatting": "Anthropic meldt dat zijn AI een methode heeft gevonden om een veelgebruikte standaard te breken. Die standaard moet gegevens beschermen tegen toekomstige quantumcomputers. Volgens het bedrijf zijn de huidige standaarden in de praktijk nog niet gekraakt. Cryptografen maken zich wel zorgen over de gevolgen voor gegevensbeveiliging.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 856,
@@ -1630,7 +1630,7 @@
    "samenvatting": "Jim Hagemann Snabe, door de Europese Commissie aangesteld als AI-gezant, heeft voorlopige aanbevelingen gepresenteerd over waar AI de meeste waarde voor Europa kan opleveren. Volgens hem moet de EU zich vooral richten op robotica en de toepassing van AI in de industrie. Dat kan bepalen waar Europese steun en beleid voor de maakindustrie de komende jaren naartoe gaan.",
    "bron": "Politico Europe",
    "url": "https://www.politico.eu/article/eu-must-lead-on-robotics-commission-ai-envoy-says/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "trend_id": null
+   "trend_id": 58
   },
   {
    "id": 850,
@@ -1660,7 +1660,7 @@
    "samenvatting": "Norse Atlantic heeft zelf zijn faillissement aangevraagd en alle geplande vluchten geannuleerd. Het bedrijf heeft ook een vrachtafdeling en zocht al langer naar nieuwe investeerders. Daardoor verdwijnt er capaciteit voor luchtvracht op de trans-Atlantische routes.",
    "bron": "Nieuwsblad Transport",
    "url": "https://www.nt.nl/luchtvracht/2026/11/30/vliegmaatschappij-norse-atlantic-failliet/",
-   "trend_id": null
+   "trend_id": 12
   },
   {
    "id": 846,
@@ -1670,7 +1670,7 @@
    "samenvatting": "Lenovo zet ChatGPT vooraf op een deel van zijn zakelijke pc's, naast Microsofts Copilot dat standaard bij Windows 11 zit. OpenAI geeft zakelijke Lenovo-gebruikers daarbij 100 dollar aan AI-tegoed. Zo krijgt OpenAI via de grootste pc-maker ter wereld een directe plek op de werkplek, waar Microsoft tot nu toe die plek had.",
    "bron": "Tweakers",
    "url": "https://tweakers.net/nieuws/255050/lenovo-zet-chatgpt-naast-copilot-op-zakelijke-pcs.html",
-   "trend_id": null
+   "trend_id": 6
   },
   {
    "id": 845,
@@ -1680,7 +1680,7 @@
    "samenvatting": "De Autoriteit Persoonsgegevens en de Autoriteit Consument & Markt hebben een eerste versie gepubliceerd van een leidraad voor chatbots die klanten en burgers helpen. Volgens de toezichthouders schiet de kwaliteit vaak tekort en worden mensen van het kastje naar de muur gestuurd. De leidraad legt uit wat zij verwachten van organisaties die chatbots inzetten, en dat geldt ook voor onderwijsinstellingen.",
    "bron": "Autoriteit Persoonsgegevens",
    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 843,
@@ -1740,7 +1740,7 @@
    "samenvatting": "Volgens een achtergrondstuk op Emerce gebruikt 42 procent van de marketeers schaduw-AI, dus tools die hun organisatie niet heeft goedgekeurd. De auteur stelt dat te streng AI-beleid gebruik juist uit het zicht duwt, en pleit voor duidelijke grenzen waarbinnen medewerkers veilig kunnen experimenteren.",
    "bron": "Emerce",
    "url": "https://www.emerce.nl/achtergrond/remmen-aiinnovatie-onbedoeld-af",
-   "trend_id": null
+   "trend_id": 6
   },
   {
    "id": 837,
@@ -1850,7 +1850,7 @@
    "samenvatting": "Vanaf dinsdag mogen apps die met AI iemand virtueel uitkleden niet meer worden aangeboden in Europa. Experts zijn blij met het verbod, maar wijzen erop dat de beelden makkelijk via andere wegen te maken blijven. Slachtoffers kunnen zich er zelf nauwelijks tegen beschermen.",
    "bron": "NU.nl",
    "url": "https://www.nu.nl/binnenland/6417859/ondanks-verbod-op-uitkleedapps-blijven-ongewenste-naaktbeelden-moeilijk-te-stoppen.html",
-   "trend_id": null
+   "trend_id": 1
   },
   {
    "id": 824,
@@ -1890,7 +1890,7 @@
    "samenvatting": "Volgens de World Container Index van Drewry steeg deze week alleen het spottarief Shanghai–Genua, met 8 procent. De tarieven op de routes over de Stille Oceaan en tussen Azië en Europa lopen verder uiteen. Rederijen voeren toeslagen voor het piekseizoen in, waardoor de spottarieven naar verwachting stijgen.",
    "bron": "The Loadstar",
    "url": "https://theloadstar.com/container-spot-rates-set-to-rise-as-carriers-launch-peak-season-surcharges/",
-   "trend_id": null
+   "trend_id": 12
   },
   {
    "id": 818,
@@ -1940,7 +1940,7 @@
    "samenvatting": "Belgische autoriteiten hebben Google opgedragen de bouw van een groot datacenter in het zuiden van het land te stoppen. Het bedrijf bouwde door terwijl een beroep over gewijzigde vergunningsvoorwaarden nog loopt; Greenpeace bracht dat naar buiten. Het is een nieuw voorbeeld van verzet tegen datacenters in Europa.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits",
-   "trend_id": null
+   "trend_id": 34
   },
   {
    "id": 813,
@@ -1960,7 +1960,7 @@
    "samenvatting": "Volgens deskundigen, en ook volgens de gouverneur van de Bank of England, kunnen AI-bedrijven wiskundige problemen hebben opgelost waarop de beveiliging van banken en overheden rust. Dat zou binnen enkele maanden gevolgen kunnen hebben voor versleutelde gegevens. Het nieuws versterkt de oproep om beveiliging sneller te vernieuwen.",
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
-   "trend_id": null
+   "trend_id": 5
   },
   {
    "id": 810,
@@ -1973,5 +1973,62 @@
    "trend_id": null
   }
  ],
- "trends": []
+ "trends": [
+  {
+   "id": 1,
+   "vakgebied": "AI",
+   "titel": "Toezicht op AI",
+   "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 10 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
+   "berichten": 33,
+   "bronnen": 11
+  },
+  {
+   "id": 5,
+   "vakgebied": "AI",
+   "titel": "AI in cyberdreiging en -verdediging",
+   "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 10 van de laatste 12 weken.",
+   "berichten": 30,
+   "bronnen": 10
+  },
+  {
+   "id": 58,
+   "vakgebied": "Operations en industrie",
+   "titel": "Humanoïde robots en physical AI",
+   "richting": "Nieuw in ons nieuwsoverzicht: alle berichten hierover kwamen in de laatste vier weken binnen, daarvoor nog geen.",
+   "berichten": 14,
+   "bronnen": 6
+  },
+  {
+   "id": 6,
+   "vakgebied": "AI",
+   "titel": "AI op de werkvloer en banen",
+   "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 9 van de laatste 12 weken.",
+   "berichten": 18,
+   "bronnen": 8
+  },
+  {
+   "id": 12,
+   "vakgebied": "Supply chain en logistiek",
+   "titel": "Volatiele vrachttarieven zee- en luchtvracht",
+   "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 5 van de laatste 12 weken.",
+   "berichten": 11,
+   "bronnen": 3
+  },
+  {
+   "id": 34,
+   "vakgebied": "AI",
+   "titel": "Maatschappelijk verzet tegen datacenters",
+   "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 8 van de laatste 12 weken.",
+   "berichten": 13,
+   "bronnen": 5
+  },
+  {
+   "id": 11,
+   "vakgebied": "Supply chain en logistiek",
+   "titel": "Automatisering en AI in logistiek",
+   "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 8 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
+   "berichten": 19,
+   "bronnen": 7
+  }
+ ]
 }

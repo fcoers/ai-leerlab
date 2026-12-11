@@ -1507,6 +1507,7 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 .nb { container-type: inline-size; margin-top: clamp(24px, 3vw, 32px); background: var(--wit);
   border: 1px solid var(--lijnkleur); border-radius: 24px; padding: clamp(20px, 3vw, 32px); }
 .artikel .nb { margin: 40px 0 clamp(40px, 5vw, 64px); }
+.nb { transition: min-height .3s var(--rustig); }
 .nb-binnen { display: block; }
 .nb h2, .nb .nb-klaar-kop { margin: 0; font: 800 clamp(22px, 2.2vw, 26px)/1.15 var(--kop); letter-spacing: -.005em;
   color: var(--diepgroen); text-wrap: balance; max-width: none; }
@@ -1573,6 +1574,6 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 .nf-nb .nf-mail:target { display: block; }
 .nf-nb .nf-mail:target ~ .nf-klaar { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .nb a, .nbk summary, .nbk summary .nbk-pijl, .nbk::details-content { transition: none; }
+  .nb, .nb a, .nbk summary, .nbk summary .nbk-pijl, .nbk::details-content { transition: none; }
   .nb[data-staat="klaar"] .nb-klaar, .nbk[open] .nb { animation: none; }
 }

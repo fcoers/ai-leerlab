@@ -17,10 +17,19 @@
     later: 'Aanmelden lukte nu niet. Probeer het over een paar minuten nog eens.'
   };
 
+  var rustig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function zet(staat, fout) {
-    // Bij Check je mail houdt het blok zijn hoogte, zodat de pagina eronder niet verspringt.
-    blok.style.minHeight = staat === 'klaar' ? blok.offsetHeight + 'px' : '';
+    // Bij Check je mail springt het blok niet naar zijn nieuwe hoogte: het houdt eerst de oude hoogte en
+    // krimpt dan rustig (min-height-overgang in fris.css). Bij minder beweging direct.
+    var hoogte = blok.offsetHeight;
     blok.setAttribute('data-staat', staat);
+    if (staat === 'klaar' && !rustig) {
+      blok.style.minHeight = hoogte + 'px';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { blok.style.minHeight = '0px'; }); });
+    } else {
+      blok.style.minHeight = '';
+    }
     knop.textContent = staat === 'bezig' ? 'Even geduld' : 'Aanmelden';
     knop.setAttribute('aria-disabled', staat === 'bezig' ? 'true' : 'false');
     veld.readOnly = staat === 'bezig';
@@ -44,7 +53,8 @@
         if (j && j.success) {
           adres.textContent = w;
           zet('klaar');
-          klaar.focus();
+          klaar.focus({ preventScroll: true });
+          vrijVanMelding(klaar);
         } else {
           var adresFout = j && j.errors && (j.errors.EMAIL || j.errors.email);
           zet('fout', adresFout ? 'adres' : 'later');
@@ -53,6 +63,16 @@
       })
       .catch(function () { zet('fout', 'later'); veld.focus(); });
   });
+
+  // De melding over statistieken staat vast onderin beeld. Komt het formulier daaronder te liggen, dan schuift
+  // de pagina net zo ver op dat veld, knop en uitleg boven de melding staan.
+  function vrijVanMelding(el) {
+    var melding = document.querySelector('.toestemming .toestemming-binnen');
+    if (!melding) return;
+    var onder = el.getBoundingClientRect().bottom, boven = melding.getBoundingClientRect().top;
+    if (onder > boven - 12) window.scrollBy({ top: onder - boven + 24, behavior: rustig ? 'auto' : 'smooth' });
+  }
+  veld.addEventListener('focus', function () { vrijVanMelding(form); });
 
   veld.addEventListener('input', function () {
     if (blok.getAttribute('data-staat') === 'fout') zet('leeg');

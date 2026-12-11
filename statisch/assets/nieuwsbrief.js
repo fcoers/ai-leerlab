@@ -3,6 +3,46 @@
    eerst een eigen controle van het adres, dan dezelfde post naar Brevo met fetch, en de standen bezig, fout en
    Check je mail in het blok zelf. Het adres gaat rechtstreeks naar Brevo; wij bewaren niets. */
 (function () {
+  // Uitklappen bovenaan /nieuws (variant A). Safari kent interpolate-size niet, dus de hoogte wordt gemeten en met
+  // een overgang op een vaste pixelhoogte gezet, slow in/slow out op --rustig. Bij sluiten blijft details open tot
+  // de beweging klaar is. Klikt de lezer halverwege opnieuw, dan draait de beweging om vanaf de huidige hoogte.
+  // Bij minder beweging doet de browser het zelf, zonder beweging.
+  var opv = document.querySelector('details.nbk');
+  var inn = opv && opv.querySelector('.nbk-in');
+  if (opv && inn) {
+    var mm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var ronde = 0;
+    var klaarMet = function (r, openen) {
+      if (r !== ronde) return;
+      inn.classList.remove('nbk-beweegt');
+      inn.style.height = ''; inn.style.opacity = '';
+      if (!openen) { opv.classList.remove('nbk-dicht'); opv.open = false; }
+    };
+    opv.querySelector('summary').addEventListener('click', function (e) {
+      if (mm && mm.matches) return;
+      e.preventDefault();
+      var openen = !opv.open || opv.classList.contains('nbk-dicht');
+      var r = ++ronde;
+      var van = opv.open ? inn.getBoundingClientRect().height : 0;
+      var dekking = opv.open ? getComputedStyle(inn).opacity : '0';
+      inn.classList.remove('nbk-beweegt');
+      inn.style.height = van + 'px'; inn.style.opacity = dekking;
+      opv.classList.toggle('nbk-dicht', !openen);
+      if (openen) opv.open = true;
+      var naar = openen ? inn.scrollHeight : 0;
+      void inn.offsetHeight;
+      inn.classList.add('nbk-beweegt');
+      inn.style.height = naar + 'px'; inn.style.opacity = openen ? '1' : '0';
+      var klaar = function (ev) {
+        if (ev && (ev.target !== inn || ev.propertyName !== 'height')) return;
+        inn.removeEventListener('transitionend', klaar);
+        klaarMet(r, openen);
+      };
+      inn.addEventListener('transitionend', klaar);
+      setTimeout(klaar, 450);
+    });
+  }
+
   var blok = document.querySelector('.nb');
   var form = blok && blok.querySelector('form[data-nieuwsbrief]');
   if (!form || !window.fetch || !window.FormData) return;
@@ -48,7 +88,8 @@
     zet('bezig');
     var doel = form.action + (form.action.indexOf('?') < 0 ? '?' : '&') + 'isAjax=1';
     fetch(doel, { method: 'POST', body: new FormData(form), mode: 'cors', credentials: 'omit' })
-      .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+      // Alleen success: true van Brevo telt als aangemeld. Geen JSON (foutpagina, captcha) is een fout.
+      .then(function (r) { return r.json().catch(function () { return null; }); })
       .then(function (j) {
         if (j && j.success) {
           adres.textContent = w;

@@ -3065,12 +3065,28 @@ def bouw_feed(s):
         f.write(xml)
 
 
+ALS_BLOK = re.compile(r"<!-- als (\w+) -->\n?(.*?)<!-- /als -->\n?", re.S)
+
+
+def alleen_als(tekst):
+    """Stukken tussen <!-- als nieuwsbrief --> en <!-- /als --> komen alleen op de site als dat onderdeel aan staat
+    (klus 1641: de privacyalinea over Brevo pas als er een Brevo-formulier is)."""
+    aan = {"nieuwsbrief": lambda: bool(nieuwsbrief_formulier())}
+    def kies(m):
+        if m.group(1) not in aan:
+            let_op(f"onbekend als-blok '{m.group(1)}' in een losse pagina; het stuk staat niet op de site")
+            return ""
+        return m.group(2) if aan[m.group(1)]() else ""
+    return ALS_BLOK.sub(kies, tekst)
+
+
 def bouw_losse_paginas(items):
     """Pagina's als over.md: Markdown met een kopje, in een eenvoudige opmaak."""
     for naam in sorted(os.listdir(INHOUD)):
         if not naam.endswith(".md"):
             continue
         meta, tekst = lees_bestand(os.path.join(INHOUD, naam))
+        tekst = alleen_als(tekst)
         slug = meta.get("adres", os.path.splitext(naam)[0])
         url = f"/{slug}/"
         titel = meta.get("titel", slug)
@@ -3392,14 +3408,17 @@ def aanmeldblok():
 
 def aanmeldblok_opvouw():
     """Variant A bovenaan /nieuws (Bram, advies, Frits: het blok was te groot): één regel die het blok uitklapt.
-    details/summary, dus zonder JavaScript te openen; de beweging zit in fris.css (.nbk)."""
+    details/summary, dus zonder JavaScript te openen. Openen en sluiten bewegen via nieuwsbrief.js met een gemeten
+    hoogte (.nbk-in), omdat Safari interpolate-size niet kent (Kurt, ronde 1)."""
     blok = aanmeldblok()
     if not blok:
         return ""
     return f"""
 <details class="nbk">
 <summary>{NB_BRIEF}<span>Elke vrijdag in je mail</span><svg class="nbk-pijl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="nbk-in">
 {blok}
+</div>
 </details>"""
 
 

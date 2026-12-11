@@ -1553,9 +1553,9 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
   .nb-form { margin-top: 0; }
   .nb-klaar { align-items: center; }
 }
-/* Variant A: één regel die het blok uitklapt; werkt zonder JavaScript. Uitklappen met hoogte waar de browser
-   dat kan (::details-content), anders gewoon open. */
-.nbk { margin-top: 16px; interpolate-size: allow-keywords; }
+/* Variant A: één regel die het blok uitklapt; werkt zonder JavaScript. Openen en sluiten bewegen met een gemeten
+   hoogte in nieuwsbrief.js (.nbk-beweegt), want Safari kent interpolate-size niet (Kurt, ronde 1). */
+.nbk { margin-top: 16px; }
 .nbk summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px;
   border: 1px solid var(--lijnkleur); border-radius: 999px; background: var(--wit); color: var(--diepgroen);
   font: 600 16px/1.2 var(--sans); cursor: pointer; transition: background-color .2s var(--rustig); }
@@ -1564,16 +1564,15 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 .nbk summary:focus-visible { outline: 3px solid var(--diepgroen); outline-offset: 3px; }
 .nbk summary svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .nbk summary .nbk-pijl { width: 18px; height: 18px; transition: transform .3s var(--rustig); }
-.nbk[open] summary .nbk-pijl { transform: rotate(180deg); }
-.nbk::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--rustig), content-visibility .3s allow-discrete; }
-.nbk[open]::details-content { block-size: auto; }
-.nbk[open] .nb { animation: nb-in .3s var(--rustig) both; }
+.nbk[open]:not(.nbk-dicht) summary .nbk-pijl { transform: rotate(180deg); }
+.nbk-in.nbk-beweegt { overflow: hidden; transition: height .3s var(--rustig), opacity .3s var(--rustig); }
+.nbk-in { display: flow-root; }
 .nbk .nb { margin-top: 12px; }
 /* Bedankpagina /nieuws/aangemeld/: #mail (nog bevestigen) als Brevo daarheen terugleidt, anders aangemeld. */
 .nf-nb .nf-mail { display: none; }
 .nf-nb .nf-mail:target { display: block; }
 .nf-nb .nf-mail:target ~ .nf-klaar { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .nb, .nb a, .nbk summary, .nbk summary .nbk-pijl, .nbk::details-content { transition: none; }
-  .nb[data-staat="klaar"] .nb-klaar, .nbk[open] .nb { animation: none; }
+  .nb, .nb a, .nbk summary, .nbk summary .nbk-pijl, .nbk-in.nbk-beweegt { transition: none; }
+  .nb[data-staat="klaar"] .nb-klaar { animation: none; }
 }

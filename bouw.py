@@ -3202,7 +3202,84 @@ def lees_nieuws(pad=None):
                           "samenvatting": _nieuws_tekst(b, "samenvatting", waar, leeg=True),
                           "bron": _nieuws_tekst(b, "bron", waar), "url": url, "trend_id": trend})
     berichten.sort(key=lambda b: b["datum"], reverse=True)   # stabiel: binnen een dag de volgorde van de app
-    return {"gemaakt": gemaakt, "berichten": berichten, "trends": trends}
+    return {"gemaakt": gemaakt, "berichten": berichten, "trends": trends,
+            "trendpaginas": lees_trendpaginas(d.get("trendpaginas"), ids)}
+
+
+TREND_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*$")
+TREND_WEKEN = 12              # staafjes in "Hoe vaak het terugkomt": de laatste twaalf weken, oudste eerst
+TREND_UITLEG_MAX = 4          # alinea's in de uitleg
+
+
+def lees_trendpaginas(ruw, actief_ids):
+    """Trendpagina's (klus 1633, mockup trendpagina van Bram). Optioneel: zonder 'trendpaginas' geen pagina's en
+    blijft /nieuws/ zoals het was. Een trend is actief als hij deze week in 'trends' staat; de rest is stil en
+    houdt zijn pagina met een rustige melding. Kapot of onvolledig: NieuwsFout, net als de rest van het bestand."""
+    if ruw is None:
+        return []
+    if not isinstance(ruw, list):
+        raise NieuwsFout("trendpaginas is geen lijst")
+    uit, ids, slugs = [], set(), set()
+    for n, t in enumerate(ruw):
+        if not isinstance(t, dict):
+            raise NieuwsFout(f"trendpagina {n + 1} is geen object")
+        waar = f"trendpagina {t.get('id', n + 1)}"
+        tid = _nieuws_getal(t, "id", waar)
+        slug = _nieuws_tekst(t, "slug", waar)
+        if tid in ids or slug in slugs:
+            raise NieuwsFout(f"{waar}: dubbel id of dubbele slug")
+        if not TREND_SLUG.match(slug):
+            raise NieuwsFout(f"{waar}: slug '{slug}' mag alleen kleine letters, cijfers en streepjes hebben")
+        ids.add(tid)
+        slugs.add(slug)
+        alineas = t.get("uitleg") or []
+        if not isinstance(alineas, list) or len(alineas) > TREND_UITLEG_MAX:
+            raise NieuwsFout(f"{waar}: uitleg is geen lijst van hooguit {TREND_UITLEG_MAX} alinea's")
+        uitleg = [_nieuws_tekst({"a": a}, "a", f"{waar}, uitleg") for a in alineas]
+        u_dag = t.get("uitleg_datum")
+        if uitleg or u_dag:
+            try:
+                u_dag = lees_datum(u_dag or "")
+            except (ValueError, TypeError):
+                raise NieuwsFout(f"{waar}: uitleg_datum is geen JJJJ-MM-DD")
+        weken = t.get("weken")
+        if (not isinstance(weken, list) or len(weken) != TREND_WEKEN
+                or any(not isinstance(w, int) or isinstance(w, bool) or w < 0 for w in weken)):
+            raise NieuwsFout(f"{waar}: weken is geen lijst van {TREND_WEKEN} getallen")
+        ruw_b = t.get("berichten")
+        if not isinstance(ruw_b, list):
+            raise NieuwsFout(f"{waar}: berichten is geen lijst")
+        berichten, bids = [], set()
+        for m, b in enumerate(ruw_b):
+            if not isinstance(b, dict):
+                raise NieuwsFout(f"{waar}, bericht {m + 1} is geen object")
+            bw = f"{waar}, bericht {b.get('id', m + 1)}"
+            bid = _nieuws_getal(b, "id", bw)
+            if bid in bids:
+                raise NieuwsFout(f"{bw}: dubbel id")
+            bids.add(bid)
+            try:
+                dag = lees_datum(b.get("datum", ""))
+            except (ValueError, TypeError):
+                raise NieuwsFout(f"{bw}: datum is geen JJJJ-MM-DD")
+            url = _nieuws_tekst(b, "url", bw)
+            if not re.match(r"https?://[^\s\"'<>]+$", url):
+                raise NieuwsFout(f"{bw}: url is geen webadres")
+            berichten.append({"id": bid, "datum": dag, "kop": _nieuws_tekst(b, "kop", bw),
+                              "samenvatting": _nieuws_tekst(b, "samenvatting", bw, leeg=True),
+                              "bron": _nieuws_tekst(b, "bron", bw), "url": url})
+        if not berichten:
+            let_op(f"{waar}: geen berichten, dus geen pagina")
+            continue
+        berichten.sort(key=lambda b: b["datum"], reverse=True)
+        uit.append({"id": tid, "slug": slug, "titel": _nieuws_tekst(t, "titel", waar),
+                    "vakgebied": _nieuws_tekst(t, "vakgebied", waar), "richting": _nieuws_tekst(t, "richting", waar),
+                    "uitleg": uitleg, "uitleg_datum": u_dag or None, "weken": weken, "berichten": berichten,
+                    "actief": tid in actief_ids})
+    zonder = actief_ids - {t["id"] for t in uit}
+    if uit and zonder:
+        let_op(f"trends zonder trendpagina: {sorted(zonder)}; die blijven op /nieuws/ zonder link")
+    return uit
 
 
 def nieuws_url():
@@ -3238,12 +3315,19 @@ def nieuws_vakken(berichten, trends):
 
 PIJL_UIT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>'
 PIJL_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>'
+PIJL_IN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+
+def trend_url(tid):
+    """Adres van de eigen pagina van een trend, of None als die er niet is (dan blijft het anker op /nieuws/)."""
+    t = next((x for x in (NIEUWS or {}).get("trendpaginas", []) if x["id"] == tid), None)
+    return f"{nieuws_url()}trends/{t['slug']}/" if t else None
 
 
 def nieuws_bericht(b, trends):
     t = trends.get(b["trend_id"])
-    trend = (f'\n      <a class="nw-trend" href="#trend-{t["id"]}"><span>Hoort bij de trend {esc(t["titel"])}</span></a>'
-             if t else "")
+    trend = (f'\n      <a class="nw-trend" href="{trend_url(t["id"]) or "#trend-" + str(t["id"])}">'
+             f'<span>Hoort bij de trend {esc(t["titel"])}</span></a>' if t else "")
     sam = f'\n      <p class="nw-sam">{esc(b["samenvatting"])}</p>' if b["samenvatting"] else ""
     return f"""    <li class="nw-item" data-vak="{slugify(b["vakgebied"])}">
       <p class="nw-meta"><b>{esc(b["vakgebied"])}</b> · {esc(b["bron"])}</p>
@@ -3268,7 +3352,11 @@ def nieuws_dagen(berichten, trends):
 
 
 def nieuws_trend(t, berichten):
-    leden = [b for b in berichten if b["trend_id"] == t["id"]][:NIEUWS_TREND_LAATSTE]
+    """Een trendkaart op /nieuws/. Heeft de trend een eigen pagina, dan is de titel de link (pijl naar rechts: je
+    blijft op de site) en vervalt "De laatste berichten"; die staan allemaal op de trendpagina (mockup Bram)."""
+    eigen = trend_url(t["id"])
+    leden = [] if eigen else [b for b in berichten if b["trend_id"] == t["id"]][:NIEUWS_TREND_LAATSTE]
+    titel = f'<a href="{eigen}">{titel_pijl(t["titel"])}</a>' if eigen else esc(t["titel"])
     laatste = ""
     if leden:
         regels = "".join(f'<li>{esc(b["kop"])} <span>· {esc(b["bron"])}</span></li>' for b in leden)
@@ -3281,7 +3369,7 @@ def nieuws_trend(t, berichten):
     basis = f'{nb} {"bericht" if nb == 1 else "berichten"} uit {nr} {"bron" if nr == 1 else "bronnen"}'
     return f"""    <li class="tr" id="trend-{t["id"]}" data-vak="{slugify(t["vakgebied"])}">
       <span class="etiket">{esc(t["vakgebied"])}</span>
-      <h3>{esc(t["titel"])}</h3>
+      <h3>{titel}</h3>
       <p>{esc(t["richting"])}</p>
       <p class="tr-basis">{basis}</p>{laatste}
     </li>"""
@@ -3332,6 +3420,9 @@ def bouw_nieuws():
     else:
         trend_inhoud = ('<p class="tr-leeg">Er staat nu nog geen trend. Zodra over een onderwerp genoeg berichten '
                         "uit verschillende bronnen zijn verschenen, vatten we hier samen waar het heen gaat.</p>")
+    # Onderaan het vlak één link naar alle trends, zodat een trend die even stil is vindbaar blijft.
+    if NIEUWS["trendpaginas"]:
+        trend_inhoud += f'\n      <a class="tr-alle" href="{url}trends/">Alle trends, ook eerdere</a>'
 
     # Bronnen per vakgebied: wat er de afgelopen twee weken echt in het overzicht stond, het vaakst genoemd eerst.
     bronnen = []
@@ -3402,6 +3493,287 @@ def bouw_nieuws():
            extra_voet=f'<script src="{NIEUWS_JS}?v={VERSIE}" defer></script>')
     if nieuws_live():
         EXTRA.append(("/nieuws/", gemaakt))
+    bouw_trendpaginas()
+
+
+# ---------------------------------------------------------------- trendpagina's (/nieuws/trends/, klus 1633)
+TREND_ANDERE_MAX = 8          # zoveel andere trends in de zijkolom; de rest staat op /nieuws/trends/
+TREND_RECENT_DAGEN = 28       # "De laatste vier weken" open, de rest achter "Eerdere berichten"
+TREND_BRONNEN_NAMEN = 5       # zoveel bronnamen voluit, daarna "en zes andere"
+GETAL_WOORD = ("nul", "één", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "elf", "twaalf")
+ICOON_AI = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2'
+            'M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg>')
+
+
+def getal_woord(n):
+    return GETAL_WOORD[n] if 0 <= n < len(GETAL_WOORD) else str(n)
+
+
+def bron_sleutel(naam):
+    """Eén sleutel per bron, zonder deel tussen haakjes: "Nieuwsblad Transport (NT)" telt als "Nieuwsblad Transport"
+    (dezelfde regel als de export, Wouter na keuring ronde 3)."""
+    return re.sub(r"\s*\([^)]*\)\s*$", "", naam).strip().lower()
+
+
+def trend_bronnen(berichten):
+    """Bronnen van een trend, het vaakst genoemd eerst; per sleutel de naam die het vaakst voorkomt."""
+    tel, namen = {}, {}
+    for b in berichten:
+        k = bron_sleutel(b["bron"])
+        tel[k] = tel.get(k, 0) + 1
+        namen.setdefault(k, {}).setdefault(b["bron"], 0)
+        namen[k][b["bron"]] += 1
+    volgorde = sorted(tel, key=lambda k: (-tel[k], k))
+    return [max(namen[k], key=lambda n: (namen[k][n], -len(n))) for k in volgorde]
+
+
+def lijst_nl(delen):
+    return delen[0] if len(delen) == 1 else ", ".join(delen[:-1]) + " en " + delen[-1]
+
+
+def in_zin(titel):
+    """'Toezicht op AI' midden in een zin: 'toezicht op AI'. Een afkorting vooraan ('AI op de werkvloer') blijft."""
+    return titel if len(titel) > 1 and titel[1].isupper() else titel[:1].lower() + titel[1:]
+
+
+def telling(nb, nr):
+    return f'{nb} {"bericht" if nb == 1 else "berichten"} uit {nr} {"bron" if nr == 1 else "bronnen"}'
+
+
+def trend_item(b):
+    sam = f'\n        <p class="nw-sam">{esc(b["samenvatting"])}</p>' if b["samenvatting"] else ""
+    return f"""      <li class="nw-item">
+        <p class="nw-meta"><time datetime="{b["datum"].isoformat()}">{esc(datum_nl(b["datum"]))}</time> · {esc(b["bron"])}</p>
+        <a class="nw-kop" href="{esc(b["url"])}" rel="noopener"><span>{esc(b["kop"])}</span>{PIJL_UIT}</a>{sam}
+      </li>"""
+
+
+def trend_weken(weken):
+    hoogste = max(weken) or 1
+    staven = []
+    for i, w in enumerate(weken):
+        terug = len(weken) - 1 - i
+        wanneer = "deze week" if terug == 0 else f'{terug} {"week" if terug == 1 else "weken"} eerder'
+        staven.append(f'<li style="--h:{w / hoogste:.3f}"{" class=\"nul\"" if not w else ""}>'
+                      f'<span class="sr">{wanneer}: {w}</span></li>')
+    return (f'<ol class="tp-weken" aria-label="Berichten per week">{"".join(staven)}</ol>\n'
+            f'        <p class="tp-as" aria-hidden="true"><span>{len(weken) - 1} weken eerder</span><span>deze week</span></p>')
+
+
+def titel_pijl(titel):
+    """Titel als link met pijl naar rechts; het laatste woord en de pijl breken niet los van elkaar af."""
+    rest, _, laatste = titel.rpartition(" ")
+    voor = f"<span>{esc(rest)} </span>" if rest else ""
+    return f'{voor}<span class="tp-nw"><span>{esc(laatste)}</span>{PIJL_IN}</span>'
+
+
+def trend_rij(t, extra=""):
+    return (f'<li><a href="{trend_url(t["id"])}">{titel_pijl(t["titel"])}</a>'
+            f'<small>{esc(t["vakgebied"])}{extra}</small></li>')
+
+
+def trend_actief_volgorde():
+    """Actieve trendpagina's in de volgorde van het trendvlak op /nieuws/."""
+    per_id = {t["id"]: t for t in NIEUWS["trendpaginas"]}
+    return [per_id[t["id"]] for t in NIEUWS["trends"] if t["id"] in per_id]
+
+
+def trend_stil_volgorde():
+    stil = [t for t in NIEUWS["trendpaginas"] if not t["actief"]]
+    return sorted(stil, key=lambda t: t["berichten"][0]["datum"], reverse=True)
+
+
+def trend_bijgewerkt(t):
+    return t["uitleg_datum"] or t["berichten"][0]["datum"]
+
+
+def bouw_trendpagina(t, basis, gemaakt):
+    url = f"{basis}trends/{t['slug']}/"
+    berichten = t["berichten"]
+    bronnen = trend_bronnen(berichten)
+    tel = telling(len(berichten), len(bronnen))
+    dag = trend_bijgewerkt(t)
+    dag_t = f'<time datetime="{dag.isoformat()}">{esc(dag_nl(dag))}</time>'
+    if t["uitleg_datum"]:
+        stand = f'{"Uitleg bijgewerkt op" if t["actief"] else "Uitleg van"} {dag_t} · {tel}'
+    else:
+        stand = f"Laatste bericht van {dag_t} · {tel}"
+    melding = ""
+    if not t["actief"]:
+        wat = "De uitleg en de berichten hieronder zijn" if t["uitleg_datum"] else "De berichten hieronder zijn"
+        melding = (f'\n  <p class="nw-oud" role="note">Deze trend staat deze week niet tussen de trends op de nieuwspagina. '
+                   f'{wat} van {esc(dag_nl(dag))}. Komt het onderwerp terug, dan gaat deze pagina gewoon verder.</p>')
+
+    # De uitleg: door AI geschreven op vrijdag. Is die er (nog) niet, dan de zin bij de trend, die uit een telling komt.
+    if t["uitleg"]:
+        alineas = "\n".join(f"        <p>{esc(a)}</p>" for a in t["uitleg"])
+        wie = "AI schrijft deze uitleg elke vrijdag opnieuw uit de berichten hieronder. Lees de bronnen voordat je iets overneemt."
+        rekenzin = f'\n        <p>{esc(t["richting"])}</p>'
+    else:
+        alineas = f'        <p>{esc(t["richting"])}</p>'
+        wie = ("Deze zin komt uit een telling van de berichten hieronder, zonder AI. Een uitleg volgt op vrijdag. "
+               "Lees de bronnen voordat je iets overneemt.")
+        rekenzin = ""
+
+    grens = gemaakt - datetime.timedelta(days=TREND_RECENT_DAGEN)
+    recent = [b for b in berichten if b["datum"] > grens]
+    ouder = [b for b in berichten if b["datum"] <= grens]
+    if recent:
+        lijst = f"""        <div class="nw-dag">
+          <h3>De laatste vier weken · {len(recent)}</h3>
+          <ul class="nw-lijst">
+{chr(10).join(trend_item(b) for b in recent)}
+          </ul>
+        </div>"""
+        if ouder:
+            lijst += f"""
+        <details class="nw-eerder">
+          <summary class="knop knop-secundair">Eerdere berichten <small>{len(ouder)}</small> {PIJL_OPEN}</summary>
+          <div class="nw-dag">
+            <ul class="nw-lijst">
+{chr(10).join(trend_item(b) for b in ouder)}
+            </ul>
+          </div>
+        </details>"""
+    else:
+        lijst = f"""        <div class="nw-dag">
+          <h3>Eerder · {len(ouder)}</h3>
+          <ul class="nw-lijst">
+{chr(10).join(trend_item(b) for b in ouder)}
+          </ul>
+        </div>"""
+
+    if len(bronnen) <= TREND_BRONNEN_NAMEN + 1:
+        bron_tekst = lijst_nl(bronnen)
+    else:
+        rest = len(bronnen) - TREND_BRONNEN_NAMEN
+        bron_tekst = f'{", ".join(bronnen[:TREND_BRONNEN_NAMEN])} en {getal_woord(rest)} andere'
+
+    andere = [x for x in trend_actief_volgorde() if x["id"] != t["id"]][:TREND_ANDERE_MAX]
+    andere_rijen = "".join(trend_rij(x) for x in andere)
+    andere_lijst = f"\n        <ul>{andere_rijen}</ul>" if andere else ""
+
+    inhoud = f"""<section class="lijst-kop nw-kop-vlak tp-kop" aria-labelledby="titel">
+  {kruimel_html(("Nieuws", basis), ("Trends", f"{basis}trends/"))}
+  <span class="etiket">{esc(t["vakgebied"])}</span>
+  <h1 id="titel">{esc(t["titel"])}</h1>
+  <p class="nw-stand">{stand}</p>{melding}
+</section>
+
+<div class="nw-wrap">
+  <div class="nw-raster tp-raster">
+    <div class="tp-links">
+      <section class="tp-uitleg" aria-labelledby="uitleg-kop">
+        <h2 id="uitleg-kop">Wat er speelt</h2>
+{alineas}
+        <p class="tp-wie">{ICOON_AI}<span>{wie}</span></p>
+      </section>
+
+      <section class="tp-bewijs" aria-labelledby="bewijs-kop">
+        <h2 id="bewijs-kop">De berichten</h2>
+        <p class="nw-sub">Alles wat ons nieuwsoverzicht over deze trend vond, nieuwste eerst. Elk bericht linkt naar het origineel.</p>
+{lijst}
+      </section>
+    </div>
+
+    <div class="tp-zij">
+      <section class="tr-vlak tp-cijfers" aria-labelledby="cijfers-kop">
+        <h2 id="cijfers-kop">Hoe vaak het terugkomt</h2>
+        <p class="nw-sub">Berichten per week, de laatste {getal_woord(TREND_WEKEN)} weken.</p>
+        {trend_weken(t["weken"])}{rekenzin}
+        <h3>{len(bronnen)} {"bron" if len(bronnen) == 1 else "bronnen"}</h3>
+        <p class="tp-bronnen">{esc(bron_tekst)}</p>
+      </section>
+
+      <section class="tp-andere" aria-labelledby="andere-kop">
+        <h2 id="andere-kop">{"Andere trends" if andere else "Trends"}</h2>{andere_lijst}
+        <a class="tp-alle" href="{basis}trends/">Alle trends, ook eerdere</a>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="nw-over" aria-labelledby="over-kop">
+  <h2 id="over-kop">Hoe deze pagina ontstaat</h2>
+  <p>Elke werkdag kiest een AI-model uit vakbronnen de berichten over AI, logistiek en operations en koppelt ze aan een trend. Elke vrijdag schrijft AI de uitleg bovenaan opnieuw, alleen uit de berichten op deze pagina. De lijst met berichten groeit mee; er verdwijnt niets.</p>
+  <p class="ai-noot">Transparantie GenAI: de berichten worden automatisch met AI geselecteerd, samengevat en aan deze trend gekoppeld, en de uitleg wordt elke vrijdag met AI geschreven uit die berichten. Beide verschijnen zonder controle vooraf. De zin onder "Hoe vaak het terugkomt" komt uit een telling, zonder AI. Frits Coers kiest de onderwerpen en de bronnen. Human-AI Agency Label: <a href="{LABELS_URL}">AI Truster</a>.</p>
+</section>"""
+
+    titel = f'{t["titel"]}: wat er speelt en wat het betekent'
+    beschrijving = (f'Wat is er aan de hand met {in_zin(t["titel"])}, waarom speelt het nu en wat betekent het voor jou? '
+                    "Korte uitleg met alle berichten en bronnen, elke vrijdag bijgewerkt.")
+    lijst_schema = {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending",
+                    "numberOfItems": min(len(berichten), NIEUWS_SCHEMA_MAX),
+                    "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": b["url"], "name": b["kop"]}
+                                        for n, b in enumerate(berichten[:NIEUWS_SCHEMA_MAX])]}
+    schema = jsonld({"@type": "CollectionPage", "@id": f"{ADRES}{url}#pagina", "name": t["titel"], "headline": titel,
+                     "url": ADRES + url, "description": beschrijving, "inLanguage": "nl",
+                     "dateModified": dag.isoformat(), "isPartOf": {"@id": f"{ADRES}/#site"},
+                     "about": {"@type": "Thing", "name": t["titel"]},
+                     "audience": {"@type": "EducationalAudience", "educationalRole": ["student", "teacher"]},
+                     "mainEntity": lijst_schema},
+                    WEBSITE, PERSOON,
+                    kruimelpad(("AI-leerlab", "/"), ("Nieuws", basis), ("Trends", f"{basis}trends/"), (t["titel"], None)))
+    pagina(url, titel=titel, hoofd_titel=f"{titel} | {SITE['naam']}", beschrijving=beschrijving, inhoud=inhoud,
+           url=url, menu="nieuws", deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live())
+    if nieuws_live():
+        EXTRA.append((url, dag))
+
+
+def bouw_trend_index(basis, gemaakt):
+    """/nieuws/trends/: kale index met de trends van deze week en de eerdere (mockup Bram, ronde 2)."""
+    url = f"{basis}trends/"
+    actief, stil = trend_actief_volgorde(), trend_stil_volgorde()
+
+    def rij(t):
+        return trend_rij(t, f' · {telling(len(t["berichten"]), len(trend_bronnen(t["berichten"])))}')
+    blokken = []
+    if actief:
+        blokken.append(f"""  <section class="tp-andere" aria-labelledby="deze-week">
+    <h2 id="deze-week">Deze week</h2>
+    <ul>{"".join(rij(t) for t in actief)}</ul>
+  </section>""")
+    if stil:
+        blokken.append(f"""  <section class="tp-andere" aria-labelledby="eerder">
+    <h2 id="eerder">Eerder</h2>
+    <p class="nw-sub">Trends die deze week niet op de nieuwspagina staan. Hun pagina blijft, met de laatste uitleg.</p>
+    <ul>{"".join(rij(t) for t in stil)}</ul>
+  </section>""")
+    inhoud = f"""<section class="lijst-kop nw-kop-vlak tp-kop" aria-labelledby="titel">
+  {kruimel_html(("Nieuws", basis))}
+  <h1 id="titel">Trends</h1>
+  <p class="lede">De onderwerpen die steeds terugkomen in ons nieuwsoverzicht over AI, logistiek en operations. Per trend een korte uitleg, alle berichten en de bronnen.</p>
+</section>
+
+<div class="tp-index">
+{chr(10).join(blokken)}
+</div>"""
+    alle = actief + stil
+    bijgewerkt = max([trend_bijgewerkt(t) for t in alle] + [gemaakt])
+    titel = "Trends in AI, logistiek en operations"
+    beschrijving = ("Alle trends uit het nieuwsoverzicht van AI-leerlab: per onderwerp een korte uitleg, de berichten "
+                    "en de bronnen. Elke vrijdag bijgewerkt.")
+    schema = jsonld({"@type": "CollectionPage", "@id": f"{ADRES}{url}#pagina", "name": titel, "url": ADRES + url,
+                     "description": beschrijving, "inLanguage": "nl", "dateModified": bijgewerkt.isoformat(),
+                     "isPartOf": {"@id": f"{ADRES}/#site"},
+                     "mainEntity": {"@type": "ItemList", "numberOfItems": len(alle), "itemListElement": [
+                         {"@type": "ListItem", "position": n + 1, "url": ADRES + trend_url(t["id"]), "name": t["titel"]}
+                         for n, t in enumerate(alle)]}},
+                    WEBSITE, PERSOON, kruimelpad(("AI-leerlab", "/"), ("Nieuws", basis), ("Trends", None)))
+    pagina(url, titel=titel, beschrijving=beschrijving, inhoud=inhoud, url=url, menu="nieuws",
+           deel=deelbeeld("nieuws"), schema=schema, noindex=not nieuws_live())
+    if nieuws_live():
+        EXTRA.append((url, bijgewerkt))
+
+
+def bouw_trendpaginas():
+    basis = nieuws_url()
+    if not basis or not NIEUWS["trendpaginas"]:
+        return
+    gemaakt = NIEUWS["gemaakt"].date()
+    for t in NIEUWS["trendpaginas"]:
+        bouw_trendpagina(t, basis, gemaakt)
+    bouw_trend_index(basis, gemaakt)
 
 
 def bouw_sitemap(items):

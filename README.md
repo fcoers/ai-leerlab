@@ -34,6 +34,7 @@ De pagina Nieuws komt uit `inhoud/nieuws/nieuws.json`. Dat bestand schrijft de P
 - `site.json` onder `nieuws`: titel, beschrijving, kop, inleiding, de volgorde van de vakgebieden, hoeveel dagen open staan (de rest staat achter Eerder nieuws) en de zin onder de trends. Met `"status": "concept"` staat de pagina op `/test/nieuws/` met noindex, buiten de sitemap, en staat Nieuws alleen op die pagina zelf in het menu. Haal die regel weg om live te gaan: dan `/nieuws/`, in de sitemap, en Nieuws direct na Leren in menu en voet.
 - Ouder dan vier werkdagen: de bouw van 06.15 uur zet er een rustige melding bij dat het nieuws even niet is bijgewerkt.
 - Het filter (`statisch/assets/nieuws.js`) verbergt alleen; zonder JavaScript staat alles er, zonder knoppen. `?vak=ai` kiest een vakgebied bij het openen.
+- Trendpagina's: staat er `trendpaginas` in het bestand, dan krijgt elke trend `/nieuws/trends/<slug>/` (ook als hij deze week stil is, met een rustige melding) en is er een index `/nieuws/trends/`; op /nieuws/ wordt de titel van de trend de link. Velden: zie `proef/README.md`.
 - Proef met verzonnen berichten: zie `proef/README.md`. Deelafbeelding: `python3 maak-deelafbeeldingen.py --nieuws`.
 
 ## Een nieuw artikel toevoegen

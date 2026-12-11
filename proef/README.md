@@ -28,3 +28,17 @@ er uitleg is), `berichten` en `bronnen` (aantallen over de laatste twaalf weken,
 weekmoment, vrijdag 00.00), `bronnenlijst` (bronnen in die twaalf weken) en `gekoppeld` (alle berichten van de
 trend: id, datum, kop, samenvatting, bron, url). Zonder `trendpaginas` blijft /nieuws/ zoals het was. Zet daarna
 `public/` terug met `git checkout -- public`.
+
+## Vacatures (klus 1634)
+
+`vacatures-voorbeeld.json` heeft verzonnen werkgevers met echte plaatsen, in het formaat uit de bouwnotitie
+(§ Export) dat de app naar `inhoud/vacatures/vacatures.json` schrijft. Er zit één vacature zonder soort, één zonder
+plaats, één zonder datum en één met een sector die niet in `site.json` staat (die komt onder Overig) in.
+
+    VACATURES_JSON=proef/vacatures-voorbeeld.json python3 bouw.py
+
+De pagina staat dan op `/test/vacatures/` met noindex, zolang `vacatures.status` in `site.json` niet `live` is;
+pas bij `live` komt Vacatures in het menu en in de sitemap. Zet `gemaakt_op` vier werkdagen terug voor de melding
+"niet bijgewerkt", elf werkdagen terug om de lijst te laten verdwijnen (dat rekent `vacatures.js` in de browser).
+Een kapot bestand (link zonder http, dubbel id, versie niet 1) laat de bouw stoppen voordat `public/` wordt
+leeggemaakt. Zet daarna `public/` terug met `git checkout -- public`.

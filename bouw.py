@@ -1439,6 +1439,13 @@ def pagina(pad, *, titel, beschrijving, inhoud, url, menu="", ogtype="website", 
     huidig_n = ' aria-current="page"' if menu == "nieuws" else ""
     menu_nieuws = f'\n        <a href="{n_url}"{huidig_n}>Nieuws</a>' if toon_nieuws else ""
     voet_nieuws = f'\n        <a href="{n_url}">Nieuws</a>' if toon_nieuws else ""
+    # Vacatures direct na Nieuws (mockup Bram), alleen als site.json "status": "live" zegt. Zolang de pagina een
+    # concept is, staat de link alleen op die pagina zelf, naar /test/vacatures/ (klus 1634).
+    v_url = vacatures_url()
+    toon_vac = v_url and (vacatures_live() or menu == "vacatures")
+    huidig_v = ' aria-current="page"' if menu == "vacatures" else ""
+    menu_vacatures = f'\n        <a href="{v_url}"{huidig_v}>Vacatures</a>' if toon_vac else ""
+    voet_vacatures = f'\n        <a href="{v_url}">Vacatures</a>' if toon_vac else ""
     vervang = {
         "titel": esc(volle_titel),
         "ogtitel": esc(titel),
@@ -1458,6 +1465,8 @@ def pagina(pad, *, titel, beschrijving, inhoud, url, menu="", ogtype="website", 
         "menu_series": menu_series,
         "menu_nieuws": menu_nieuws,
         "voet_nieuws": voet_nieuws,
+        "menu_vacatures": menu_vacatures,
+        "voet_vacatures": voet_vacatures,
         "menu_tools": menu_tools,
         "voet_tools": voet_tools,
         "menu_apps": menu_apps,
@@ -3797,6 +3806,272 @@ def bouw_trendpaginas():
     bouw_trend_index(basis, gemaakt)
 
 
+# ---------------------------------------------------------------- vacatures (/vacatures/, klus 1634)
+# Het bestand komt uit de Productiviteit-app (Wouter): elke werkdag één keer, alleen titel, werkgever, plaats, sector,
+# soort, link en de datum uit de bron. Bestaat het niet, dan geen pagina, geen menu-item en geen sitemapregel. Is het
+# kapot, dan stopt de bouw vóórdat public/ wordt leeggemaakt (de app zet de export dan terug). VACATURES_JSON
+# (omgeving) wijst naar een ander bestand, voor een proef met verzonnen vacatures (proef/vacatures-voorbeeld.json).
+VACATURES_JSON = os.environ.get("VACATURES_JSON") or os.path.join(INHOUD, "vacatures", "vacatures.json")
+VACATURES_JS = "/assets/vacatures.js"
+VACATURES_VERSIE = 1
+VACATURES_OUD_WERKDAGEN = 3    # ouder dan zoveel werkdagen: melding boven de lijst (bouwnotitie, Als het misgaat)
+VACATURES_WEG_WERKDAGEN = 10   # ouder dan zoveel werkdagen: de lijst gaat weg (vacatures.js rekent dit in de browser)
+VACATURES_SCHEMA_MAX = 30      # zoveel vacatures in de ItemList van schema.org; de pagina toont ze allemaal
+VACATURE_SOORTEN = {"stage": ("Stage", "stage", "stages"), "afstuderen": ("Afstuderen", "afstudeeropdracht", "afstudeeropdrachten"),
+                    "werk": ("Werk", "baan", "banen")}
+VACATURE_ID = re.compile(r"v-[0-9a-f]{10}$")
+VACATURES = None               # de gelezen en gecontroleerde data, of None
+
+
+class VacatureFout(Exception):
+    pass
+
+
+def _vac_tekst(x, veld, waar, of_niets=False):
+    v = x.get(veld)
+    if of_niets and (v is None or (isinstance(v, str) and not v.strip())):
+        return None
+    if not isinstance(v, str) or not v.strip():
+        raise VacatureFout(f"{waar}: veld '{veld}' ontbreekt of is leeg")
+    if "<" in v or ">" in v:
+        raise VacatureFout(f"{waar}: veld '{veld}' bevat < of >")
+    return " ".join(v.split())
+
+
+def _vac_datum(x, veld, waar):
+    """JJJJ-MM-DD, of een volledige ISO-tijd (JobPosting datePosted): dan telt de dag. Leeg of null: None."""
+    v = x.get(veld)
+    if v is None or v == "":
+        return None
+    try:
+        return lees_datum(str(v)[:10])
+    except ValueError:
+        raise VacatureFout(f"{waar}: {veld} is geen JJJJ-MM-DD")
+
+
+def lees_vacatures(pad=None):
+    """Leest en controleert vacatures.json (formaat: bouwnotitie vacatures, § Export). None als het bestand er niet is;
+    VacatureFout als het kapot of onvolledig is. Een lege lijst is geen fout: dan staat er een lege staat op de pagina
+    (de app publiceert nul vacatures niet, zie de helft-regel). Tekst blijft platte tekst: esc() bij het schrijven."""
+    pad = pad or VACATURES_JSON
+    if not os.path.isfile(pad):
+        return None
+    try:
+        with open(pad, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError) as e:
+        raise VacatureFout(f"kan het bestand niet lezen ({e})")
+    if not isinstance(d, dict) or d.get("versie") != VACATURES_VERSIE:
+        raise VacatureFout(f"versie is niet {VACATURES_VERSIE}")
+    try:
+        gemaakt = datetime.datetime.fromisoformat(str(d.get("gemaakt_op", "")).replace("Z", "+00:00"))
+    except ValueError:
+        raise VacatureFout("gemaakt_op is geen datum en tijd")
+    if gemaakt.tzinfo is None:
+        raise VacatureFout("gemaakt_op heeft geen tijdzone")
+    ruw = d.get("vacatures")
+    if not isinstance(ruw, list):
+        raise VacatureFout("vacatures is geen lijst")
+    if not ruw:
+        let_op("vacatures.json heeft geen vacatures; /vacatures/ toont een lege staat")
+    sectoren = [s.lower() for s in SITE.get("vacatures", {}).get("sectoren", [])]
+    uit, ids = [], set()
+    for n, v in enumerate(ruw):
+        if not isinstance(v, dict):
+            raise VacatureFout(f"vacature {n + 1} is geen object")
+        vid = v.get("id")
+        waar = f"vacature {vid or n + 1}"
+        if not isinstance(vid, str) or not VACATURE_ID.match(vid):
+            raise VacatureFout(f"{waar}: id is niet v- plus tien tekens")
+        if vid in ids:
+            raise VacatureFout(f"{waar}: dubbel id")
+        ids.add(vid)
+        link = _vac_tekst(v, "link", waar)
+        if not re.match(r"https?://[^\s\"'<>]+$", link):
+            raise VacatureFout(f"{waar}: link begint niet met http:// of https://")
+        soort = v.get("soort")
+        if soort is not None and soort not in VACATURE_SOORTEN:
+            let_op(f"{waar}: onbekende soort '{soort}', op de pagina als 'Soort niet vermeld'")
+            soort = None
+        sector = _vac_tekst(v, "sector", waar, of_niets=True)
+        sector = sector.lower() if sector else None
+        if sector not in sectoren:
+            let_op(f"{waar}: sector '{sector or 'leeg'}' staat niet in site.json (vacatures.sectoren); komt onder Overig")
+            sector = None
+        uit.append({"id": vid, "titel": _vac_tekst(v, "titel", waar), "werkgever": _vac_tekst(v, "werkgever", waar),
+                    "plaats": _vac_tekst(v, "plaats", waar, of_niets=True), "sector": sector, "soort": soort,
+                    "link": link, "geplaatst": _vac_datum(v, "geplaatst", waar),
+                    "eerst_gezien": _vac_datum(v, "eerst_gezien", waar)})
+    # Nieuwste eerst op de datum uit de bron; zonder die datum op eerst_gezien (niet getoond), anders achteraan.
+    # Stabiel: bij gelijke datum de volgorde van de export.
+    uit.sort(key=lambda x: x["geplaatst"] or x["eerst_gezien"] or datetime.date.min, reverse=True)
+    return {"gemaakt": gemaakt, "vacatures": uit}
+
+
+def vacatures_url():
+    """/vacatures/ als de pagina live staat, /test/vacatures/ zolang site.json "status": "concept" zegt (of de
+    status ontbreekt), None zonder data."""
+    if VACATURES is None:
+        return None
+    live = SITE.get("vacatures", {}).get("status", "concept").lower() == "live"
+    return "/vacatures/" if live else "/test/vacatures/"
+
+
+def vacatures_live():
+    return vacatures_url() == "/vacatures/"
+
+
+def sector_label(s):
+    return s[:1].upper() + s[1:]
+
+
+def vacature_rij(v):
+    titel = titel_pijl_uit(v["titel"])
+    soort = (f'<b>{VACATURE_SOORTEN[v["soort"]][0]}</b>' if v["soort"]
+             else '<i class="onbekend">Soort niet vermeld</i>')
+    plaats = esc(v["plaats"]) if v["plaats"] else '<span class="geen">Plaats niet vermeld</span>'
+    d = v["geplaatst"]
+    datum = f'<time datetime="{d.isoformat()}">{esc(datum_dag(d))}</time>' if d else ""
+    return f"""    <li class="vc-item" data-soort="{v["soort"] or ""}" data-sector="{slugify(v["sector"]) if v["sector"] else "overig"}" data-plaats="{esc((v["plaats"] or "").lower())}">
+      <div class="vc-links"><p class="vc-meta">{soort} · {esc(v["werkgever"])}</p>
+      <a class="nw-kop" href="{esc(v["link"])}" rel="noopener">{titel}</a></div>
+      <div class="vc-plaats">{plaats}</div>
+      <div class="vc-datum">{datum}</div>
+    </li>"""
+
+
+def titel_pijl_uit(titel):
+    """Titel met de pijl naar buiten; het laatste woord en de pijl breken niet los van elkaar af (mockup Bram)."""
+    rest, _, laatste = titel.rpartition(" ")
+    voor = f"<span>{esc(rest)} </span>" if rest else ""
+    return f'{voor}<span class="slot"><span>{esc(laatste)}</span>{PIJL_UIT}</span>'
+
+
+def vacature_knoppen(groep, label, keuzes, totaal):
+    knoppen = [f'<button class="fp" type="button" aria-pressed="true" data-waarde="">Alles <small>{totaal}</small></button>']
+    knoppen += [f'<button class="fp" type="button" aria-pressed="false" data-waarde="{w}">{esc(t)} <small>{n}</small></button>'
+                for w, t, n in keuzes if n]
+    return f"""    <div class="vc-rij">
+      <span class="fl" id="l-{groep}">{label}</span>
+      <div class="vc-chips" role="group" aria-labelledby="l-{groep}" data-groep="{groep}">
+        {(chr(10) + "        ").join(knoppen)}
+      </div>
+    </div>"""
+
+
+def bouw_vacatures():
+    """De pagina /vacatures/ (klus 1634, mockup Vacaturepagina.html van Bram, bouwnotitie van Wouter). Alle vacatures
+    staan als gewone HTML in de pagina; vacatures.js filtert alleen (soort, sector, plaats) en rekent uit hoe oud
+    de lijst is. Zonder JavaScript geen filter en blijft de lijst staan, met de datum erboven."""
+    url = vacatures_url()
+    if not url:
+        return
+    c = SITE["vacatures"]
+    lijst = VACATURES["vacatures"]
+    gemaakt = VACATURES["gemaakt"]
+    dag = gemaakt.date()
+    n = len(lijst)
+
+    soorten = [(s, VACATURE_SOORTEN[s][0], sum(v["soort"] == s for v in lijst)) for s in VACATURE_SOORTEN]
+    sectoren = [(slugify(s), sector_label(s), sum(v["sector"] == s.lower() for v in lijst))
+                for s in c.get("sectoren", [])]
+    sectoren.append(("overig", "Overig", sum(v["sector"] is None for v in lijst)))
+    plaatsen = sorted({v["plaats"] for v in lijst if v["plaats"]}, key=str.lower)
+    opties = "".join(f'<option value="{esc(p)}">' for p in plaatsen)
+
+    stand = f'Bijgewerkt op <time datetime="{dag.isoformat()}">{esc(dag_nl(dag))}</time>'
+    # Beide meldingen staan in de HTML; vacatures.js toont ze naar de leeftijd van de lijst. Is de lijst bij het
+    # bouwen al te oud, dan staat de eerste melding ook zonder JavaScript open.
+    oud_nu = werkdagen_sinds(dag) > VACATURES_OUD_WERKDAGEN
+    meldingen = (f'\n  <p class="nw-oud vc-oud" role="note"{"" if oud_nu else " hidden"}>De vacatures zijn sinds '
+                 f'{esc(dag_nl(dag))} niet bijgewerkt. Kijk bij de werkgever of een vacature nog open staat.</p>'
+                 '\n  <p class="nw-oud vc-weg" role="note" hidden>De vacatures zijn tijdelijk niet beschikbaar. '
+                 "Zodra het overzicht weer is bijgewerkt, staan ze hier weer.</p>")
+
+    if n:
+        wat = "vacature" if n == 1 else "vacatures"
+        telling = f'{n} {wat}{", het nieuwste eerst" if n > 1 else ""}'
+        lijst_html = f"""    <div class="vc-stand">
+      <p class="telling" aria-live="polite">{telling}</p>
+      <button class="vc-wisalles" type="button" hidden>Wis alle filters</button>
+      <p class="vc-noot" hidden></p>
+    </div>
+    <div class="vc-kolommen" aria-hidden="true"><span>Vacature</span><span>Plaats</span><span>Geplaatst</span></div>
+    <ul class="vc-lijst">
+{chr(10).join(vacature_rij(v) for v in lijst)}
+    </ul>
+    <div class="leeg-staat vc-leeg" hidden>
+      <p><b>Geen vacatures die hierbij passen.</b></p>
+      <p class="vc-leeg-tekst"></p>
+      <button class="knop knop-secundair vc-wisalles-groot" type="button">Wis alle filters</button>
+    </div>"""
+        filter_html = f"""  <form class="vc-filter" role="search" aria-label="Vacatures filteren" hidden>
+{vacature_knoppen("soort", "Soort", soorten, n)}
+{vacature_knoppen("sector", "Sector", sectoren, n)}
+    <div class="vc-rij">
+      <label class="fl" for="plaats">Plaats</label>
+      <div class="vc-veld">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <input id="plaats" type="search" placeholder="Bijvoorbeeld Zwolle" autocomplete="off" list="plaatsen" enterkeyhint="search">
+        <button class="vc-wis" type="button" aria-label="Plaats wissen" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <datalist id="plaatsen">{opties}</datalist>
+      </div>
+    </div>
+  </form>
+"""
+    else:
+        lijst_html = """    <div class="leeg-staat vc-leeg">
+      <p><b>Er staan nu geen vacatures.</b></p>
+      <p>Er komen elke werkdag vacatures bij. Kijk later nog eens.</p>
+    </div>"""
+        filter_html = ""
+
+    onbekend = ""
+    if any(v["soort"] is None for v in lijst):
+        onbekend = ("\n  <p>Noemt de werkgever niet of het om een stage, een afstudeeropdracht of een baan gaat, dan staat er "
+                    "<i>soort niet vermeld</i>. Zo'n vacature zie je onder Alles.</p>")
+
+    kop = f'{esc(c["kop"])} <mark>{esc(c["kop_mark"])}</mark>' if c.get("kop_mark") else esc(c["kop"])
+    inhoud = f"""<section class="lijst-kop nw-kop-vlak" aria-labelledby="titel">
+  <h1 id="titel">{kop}</h1>
+  <p class="lede">{esc(c["lede"])}</p>
+  <p class="nw-stand">{stand}</p>{meldingen}
+</section>
+
+<div class="nw-wrap" data-vacatures data-gemaakt="{dag.isoformat()}" data-oud="{VACATURES_OUD_WERKDAGEN}" data-weg="{VACATURES_WEG_WERKDAGEN}">
+{filter_html}
+  <section class="vc-sectie" aria-labelledby="lijst-kop">
+    <h2 id="lijst-kop" class="sr">Vacatures</h2>
+{lijst_html}
+  </section>
+</div>
+
+<section class="nw-over" aria-labelledby="over-kop">
+  <h2 id="over-kop">Hoe dit overzicht ontstaat</h2>
+  <p>Elke werkdag lezen we de vacaturepagina's van werkgevers in techniek en logistiek. We nemen alleen stages, afstudeeropdrachten en werk op hbo-niveau over, passend bij Technische Bedrijfskunde of Logistics Engineering, met de titel, de plaats en een link. De vacature zelf staat bij de werkgever: lees daar wat er gevraagd wordt en solliciteer daar.</p>{onbekend}
+  <p class="ai-noot">Transparantie GenAI: de vacatures worden elke werkdag automatisch verzameld. Een vaste regel deelt ze in op de titel (stage, afstuderen of werk, en of het hbo-niveau is), aan de hand van een woordenlijst van het team. Er beoordeelt geen AI-model per vacature. De regel en deze pagina zijn samen met GenAI gemaakt; Frits Coers kiest de werkgevers en de woorden. Human-AI Agency Label: <a href="{LABELS_URL}">Co-Creator</a>.</p>
+</section>"""
+
+    beschrijving = c["beschrijving"]
+    leden = {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending",
+             "numberOfItems": min(n, VACATURES_SCHEMA_MAX),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": v["link"],
+                                  "name": f'{v["titel"]}, {v["werkgever"]}'}
+                                 for i, v in enumerate(lijst[:VACATURES_SCHEMA_MAX])]}
+    schema = jsonld({"@type": "CollectionPage", "@id": f"{ADRES}{url}#pagina",
+                     "name": f'{c["kop"]} {c.get("kop_mark", "")}'.strip(), "url": ADRES + url,
+                     "description": beschrijving, "inLanguage": "nl", "dateModified": dag.isoformat(),
+                     "isPartOf": {"@id": f"{ADRES}/#site"},
+                     "audience": {"@type": "EducationalAudience", "educationalRole": "student"},
+                     "mainEntity": leden},
+                    WEBSITE, PERSOON, kruimelpad(("AI-leerlab", "/"), ("Vacatures", None)))
+    pagina(url, titel=c["seotitel"], beschrijving=beschrijving, inhoud=inhoud, url=url, menu="vacatures",
+           deel=deelbeeld("vacatures"), schema=schema, noindex=not vacatures_live(),
+           extra_voet=f'<script src="{VACATURES_JS}?v={VERSIE}" defer></script>\n  {naar_boven_script()}')
+    if vacatures_live():
+        EXTRA.append(("/vacatures/", dag))
+
+
 def bouw_sitemap(items):
     regels = []
     live = [x for x in items if not x.concept]
@@ -3923,6 +4198,11 @@ def bouw():
         NIEUWS = lees_nieuws()
     except NieuwsFout as e:
         sys.exit(f"Fout in {os.path.relpath(NIEUWS_JSON, HIER)}: {e}. De bouw is gestopt; public/ is niet aangeraakt.")
+    global VACATURES
+    try:
+        VACATURES = lees_vacatures()
+    except VacatureFout as e:
+        sys.exit(f"Fout in {os.path.relpath(VACATURES_JSON, HIER)}: {e}. De bouw is gestopt; public/ is niet aangeraakt.")
     # De coverbeelden van de vorige bouw bewaren: wat niet veranderde, gaat ongewijzigd mee (maak_coverbeelden).
     tijdelijk = tempfile.mkdtemp(prefix="covers-")
     oud = os.path.join(tijdelijk, "c")
@@ -3963,6 +4243,7 @@ def bouw():
     bouw_onderwerpen()
     bouw_losse_paginas(items)
     bouw_nieuws()
+    bouw_vacatures()
     bouw_404()
     bouw_sitemap(items)
     bouw_site_feed(items)

@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-11T16:46:57+01:00",
+ "gemaakt_op": "2026-12-12T12:00:20+01:00",
  "vacatures": [
   {
    "id": "v-9a99360a70",
@@ -32,17 +32,6 @@
    "sector": "food-productie",
    "soort": "werk",
    "link": "https://www.werkenbijzwanenberg.nl/vacatures/394240-business-intelligence-specialist/",
-   "geplaatst": "2026-12-07",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-50ea1a7b2c",
-   "titel": "Monteur Mechatronica | Delden",
-   "werkgever": "ForFarmers",
-   "plaats": "Delden",
-   "sector": "food-productie",
-   "soort": "werk",
-   "link": "https://www.werkenbijforfarmers.nl/vacatures/monteur-mechatronica-delden",
    "geplaatst": "2026-12-07",
    "eerst_gezien": "2026-12-11"
   },
@@ -113,17 +102,6 @@
    "eerst_gezien": "2026-12-11"
   },
   {
-   "id": "v-39018953f3",
-   "titel": "Stagiair engineering (Werktuigbouwkunde)",
-   "werkgever": "Wagenborg Nedlift",
-   "plaats": "Hengelo",
-   "sector": "maakindustrie",
-   "soort": "stage",
-   "link": "https://nedlift.careersatwagenborg.com/o/stagiair-engineering-werktuigbouwkunde",
-   "geplaatst": "2026-11-12",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
    "id": "v-41de960175",
    "titel": "Stagiair Logistiek – Materieeldienst Groningen",
    "werkgever": "Wagenborg Nedlift",
@@ -157,61 +135,6 @@
    "eerst_gezien": "2026-12-11"
   },
   {
-   "id": "v-13fb06dcde",
-   "titel": "Electrical engineer",
-   "werkgever": "TME",
-   "plaats": "Zwolle",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://tollenaarindustries.recruitee.com/o/electrical-engineer",
-   "geplaatst": "2026-11-03",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-ebe575bcdd",
-   "titel": "Mechanical Engineer",
-   "werkgever": "TME",
-   "plaats": "Zwolle",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://tollenaarindustries.recruitee.com/o/mechanical-engineer-1",
-   "geplaatst": "2026-11-03",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-922ab349d7",
-   "titel": "Graduation Project: Electrical Engineering Antenna Optimization",
-   "werkgever": "Nedap",
-   "plaats": "Groenlo",
-   "sector": "maakindustrie",
-   "soort": "afstuderen",
-   "link": "https://www.nedap.com/en/careers/vacancies/graduation-project-electrical-engineering-antenna-optimization-a0tsl00000hfmonias",
-   "geplaatst": "2026-10-28",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-0acd66d62f",
-   "titel": "Stage Ontwerp Speeltoestellen",
-   "werkgever": "Foreco Dalfsen",
-   "plaats": null,
-   "sector": "maakindustrie",
-   "soort": "stage",
-   "link": "https://werkenbijforeco.nl/vacatures/stage-ontwerp-speeltoestellen/",
-   "geplaatst": "2026-10-25",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-f9a77038e7",
-   "titel": "Stage Verkoop Speeltoestellen",
-   "werkgever": "Foreco Dalfsen",
-   "plaats": null,
-   "sector": "maakindustrie",
-   "soort": "stage",
-   "link": "https://werkenbijforeco.nl/vacatures/stage-verkoop-speeltoestellen/",
-   "geplaatst": "2026-10-25",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
    "id": "v-ef3f6e8567",
    "titel": "Junior Projectmanager",
    "werkgever": "TME",
@@ -219,17 +142,6 @@
    "sector": "maakindustrie",
    "soort": "werk",
    "link": "https://tollenaarindustries.recruitee.com/o/junior-projectmanager",
-   "geplaatst": "2026-10-13",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-a423e1f824",
-   "titel": "Mechanical Engineer",
-   "werkgever": "TME",
-   "plaats": "Zwolle",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://tollenaarindustries.recruitee.com/o/mechanical-engineer",
    "geplaatst": "2026-10-13",
    "eerst_gezien": "2026-12-11"
   },
@@ -330,105 +242,6 @@
    "soort": "stage",
    "link": "https://www.werkenbijzwanenberg.nl/vacatures/381643-qa-stagiair/",
    "geplaatst": "2026-06-12",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-e55f5ed741",
-   "titel": "Stage lopen bij Nijha",
-   "werkgever": "Nijha B.V. (Sport en Bewegen)",
-   "plaats": "Lochem",
-   "sector": "maakindustrie",
-   "soort": "stage",
-   "link": "https://www.nijha.nl/werken-bij-nijha/stage",
-   "geplaatst": "2026-05-01",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-f2244ef697",
-   "titel": "Engineer elektrotechniek",
-   "werkgever": "Odink & Koenderink",
-   "plaats": "Haaksbergen",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://www.odink-koenderink.com/werken-bij/vacatures/engineer-elektrotechniek",
-   "geplaatst": "2026-03-26",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-8584664392",
-   "titel": "Vacature Sales-/Operations Manager",
-   "werkgever": "ProfTech",
-   "plaats": null,
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://www.proftech.nl/vacature-sales-operations-manager/",
-   "geplaatst": "2025-10-23",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-68492b0d65",
-   "titel": "(Afstudeer)stage AI",
-   "werkgever": "Odink & Koenderink",
-   "plaats": "Haaksbergen",
-   "sector": "maakindustrie",
-   "soort": "afstuderen",
-   "link": "https://www.odink-koenderink.com/werken-bij/vacatures/afstudeerstage-ai",
-   "geplaatst": "2025-10-14",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-95600bce94",
-   "titel": "(Afstudeer)stage Productportfolio en Marktbenadering",
-   "werkgever": "Odink & Koenderink",
-   "plaats": "Haaksbergen",
-   "sector": "maakindustrie",
-   "soort": "afstuderen",
-   "link": "https://www.odink-koenderink.com/werken-bij/vacatures/afstudeerstage-productportfolio-en-marktbenadering",
-   "geplaatst": "2025-10-14",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-2ae64ecbf4",
-   "titel": "Engineer werktuigbouw",
-   "werkgever": "Odink & Koenderink",
-   "plaats": "Haaksbergen",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://www.odink-koenderink.com/werken-bij/vacatures/engineer-werktuigbouw",
-   "geplaatst": "2025-10-14",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-7cc3af6fa2",
-   "titel": "Operationeel inkoper",
-   "werkgever": "Odink & Koenderink",
-   "plaats": "Haaksbergen",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://www.odink-koenderink.com/werken-bij/vacatures/operationeel-inkoper",
-   "geplaatst": "2025-10-14",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-ecd83230c9",
-   "titel": "Field Service Engineer",
-   "werkgever": "Kaltenbach Shotblast and Painting Systems",
-   "plaats": "Internationaal",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://www.kaltenbach.com/nl/vacatures/professionals/field-service-engineer-7/",
-   "geplaatst": "2023-08-09",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-dc5e34ba7f",
-   "titel": "Stage",
-   "werkgever": "Imetaal Staalbouw",
-   "plaats": null,
-   "sector": "maakindustrie",
-   "soort": "stage",
-   "link": "https://www.imetaal-staalbouw.nl/vacature/stage/",
-   "geplaatst": "2021-07-09",
    "eerst_gezien": "2026-12-11"
   }
  ]

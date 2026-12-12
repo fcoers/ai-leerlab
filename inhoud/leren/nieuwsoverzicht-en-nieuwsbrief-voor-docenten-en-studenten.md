@@ -25,15 +25,11 @@ Op [ai-leerlab.nl/nieuws](/nieuws/) staan berichten uit bronnen die ik volg. Elk
 
 ![De nieuwspagina van AI-leerlab op een laptop. Bovenaan staan de knoppen Alles, AI, Supply chain en logistiek, en Operations en industrie. Links staat een bericht met een korte samenvatting, rechts de trend Toezicht op AI.](/assets/img/nieuwsoverzicht-ai-leerlab-pagina.webp)
 
-*Links het laatste nieuws, rechts de trends. Met de knoppen erboven kies je je vakgebied.*
-
 ## Trends
 
 Losse berichten zeggen weinig als je niet ziet wat ze samen betekenen. Daarom zoekt Claude elke vrijdag uit welke onderwerpen steeds terugkomen. Een trend krijgt een eigen pagina met een korte uitleg, de berichten die erbij horen en een staafgrafiek van de laatste twaalf weken, zodat je ziet of het onderwerp groeit of juist stil wordt. Op die pagina staat ook dat een AI de uitleg heeft geschreven. De berichten zelf blijven van de bronnen: ik link ernaar en neem ze niet over.
 
 ![De trendpagina Automatisering en AI in logistiek. Links staat de uitleg met daaronder het eerste bericht, rechts een staafgrafiek met het aantal berichten per week in de laatste twaalf weken.](/assets/img/nieuwsoverzicht-trendpagina-logistiek.webp)
-
-*De trendpagina over automatisering en AI in logistiek, met de uitleg, de grafiek en de berichten.*
 
 ## De nieuwsbrief
 

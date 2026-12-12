@@ -8,6 +8,7 @@ soort: uitleg
 categorie: praktijk
 avatar: onno-lezen
 datum: 2026-12-12
+bijgewerkt: 2026-12-12
 ---
 
 # Nieuwsoverzicht en nieuwsbrief voor docenten en studenten
@@ -17,8 +18,6 @@ Frits Coers, docent bij Windesheim
 Op ai-leerlab.nl heb ik een nieuwsoverzicht gebouwd. Het is bedoeld voor docenten en studenten die op één plek willen zien wat er speelt in hun eigen vakgebied, in plaats van het zelf bij allerlei bronnen bij elkaar te zoeken.
 
 ![Twee handen houden boven een bureau een telefoon vast. Op het scherm staat het nieuwsoverzicht van AI-leerlab, met bovenaan de knoppen per vakgebied en daaronder het laatste nieuws.](/assets/img/nieuwsoverzicht-op-je-telefoon.webp)
-
-*Het nieuwsoverzicht op je telefoon. De foto is met AI gemaakt, het scherm is de echte pagina.*
 
 ## Eén plek, per vakgebied
 

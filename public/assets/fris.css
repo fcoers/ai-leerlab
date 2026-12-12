@@ -762,7 +762,7 @@ html[data-cursus-terug]:not(.cursus-gezet) [data-als-nieuw] { display: none !imp
 
 /* ---------- cursuspagina: vooraf ---------- */
 .c-lijf { padding-top: 48px; }
-.c-vooraf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); background: var(--vlak); border: 1px solid var(--lijn); border-radius: 8px; margin: 0 0 72px; }
+.c-vooraf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); background: var(--vlak); border: 1px solid var(--lijn); border-radius: 8px; margin: clamp(40px, 6vw, 76px) 0 72px; }
 .c-vooraf > div { padding: 24px 28px; }
 .c-vooraf > div + div { border-left: 1px solid var(--lijn); }
 .c-vooraf h2 { font: 500 15px/1.2 var(--kop); letter-spacing: 0; text-transform: none; color: var(--inkt-zacht); margin: 0 0 10px; }
@@ -1349,7 +1349,7 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 }
 @media (max-width: 960px) {
   .nw-raster { grid-template-columns: minmax(0, 1fr); }
-  .tr-vlak { margin: 0 calc(var(--zij) * -1 + 8px); border-radius: 24px; }
+  .tr-vlak { margin: 0 calc(var(--zij) * -1 + var(--rand)); border-radius: 24px; }
 }
 /* Filter op mobiel: één rij die horizontaal scrolt, zoals de tabrij op /leren/; de rij loopt tot de rand. */
 @media (max-width: 640px) {
@@ -1427,7 +1427,7 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
   .tp-raster { grid-template-areas: none; }
   .tp-links, .tp-zij { display: contents; }
   .tp-uitleg { order: 1; } .tp-cijfers { order: 2; } .tp-bewijs { order: 3; margin-top: 8px; } .tp-andere { order: 4; }
-  .tp-raster .tp-andere { margin: 0 calc(var(--zij) * -1 + 8px); border-radius: 24px; }
+  .tp-raster .tp-andere { margin: 0 calc(var(--zij) * -1 + var(--rand)); border-radius: 24px; }
 }
 
 /* ================= Naar boven (klus 1633, wens Frits) ================= */

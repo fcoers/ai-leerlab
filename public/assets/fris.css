@@ -40,8 +40,9 @@
      vallen ze samen. Het procent rekent met de ouder: alleen gebruiken op blokken die zelf schermbreed zijn. */
   --kant: max(var(--zij), calc((100% - var(--pagina)) / 2));
   --kant-vlak: max(var(--rand), calc((100% - var(--pagina)) / 2));
-  /* Wat tekst binnen zo'n vlak of rooster moet inspringen om op de lijn van --kant te staan: 0 zodra ze samenvallen. */
-  --inspring: clamp(0px, calc((var(--pagina) + 2 * var(--zij) - 100vw) / 2), calc(var(--zij) - var(--rand)));
+  /* Hoeveel een rooster binnen een tekstkolom (.wrap) links en rechts uitsteekt om op --kant-vlak te staan. Reken hier
+     niet met 100vw: dat telt een zichtbare schuifbalk mee (Windows) en het procent niet, dan verspringt de lijn. */
+  --uitsteek: clamp(0px, calc((var(--pagina) - 100%) / 2), calc(var(--zij) - var(--rand)));
   /* Paginatitels in drie maten: de beginpagina, een gewone pagina, en een titel in een lichtgroen kopvlak (artikel,
      cursus, auteur, 404); die laatste is vaak een hele zin en deelt de breedte met een figuur. */
   --h1-begin: clamp(38px, 5.6vw, 64px);
@@ -999,10 +1000,12 @@ a.terug { display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
 .uit.los .uit-tekst { padding: clamp(28px, 4.4vw, 56px) 0; }
 .uit-fig { height: calc(clamp(200px, 28vw, 320px) * var(--schaal, 1)); width: auto; justify-self: center; margin-bottom: -12px; }
 
-.tegels { padding: clamp(40px, 6vw, 76px) var(--kant-vlak) 0; }
-.lk { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 0 var(--inspring) 20px; }
+/* Deze blokken zijn schermbreed; elk kind neemt zelf zijn marge: koppen en filters op --kant, tegels op --kant-vlak. */
+.tegels { padding: clamp(40px, 6vw, 76px) 0 0; }
+.tegels > :not(.lk), .c-laag > :not(.lk), .lijst > :not(.filters, .telling) { margin-left: var(--kant-vlak); margin-right: var(--kant-vlak); }
+.lk { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin: 0 var(--kant); padding: 0 0 20px; }
 .lk h2 { margin: 0; font-weight: 900; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.01em; line-height: 1.1; }
-.c-laag { padding: clamp(40px, 6vw, 76px) var(--kant-vlak) 0; margin: 0; border: 0; }
+.c-laag { padding: clamp(40px, 6vw, 76px) 0 0; margin: 0; border: 0; }
 .c-laag .c-rijen { display: grid; gap: 12px; }
 
 /* ---------- tegels ---------- */
@@ -1042,9 +1045,9 @@ a.terug { display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
 .lijst-kop h1 { margin: 0; font-weight: 900; font-size: var(--h1); line-height: 1.04; letter-spacing: -.018em; }
 .lijst-kop .terug + h1 { margin-top: 18px; }
 .lijst-kop .lede { margin-top: 16px; }
-.lijst { padding: 0 var(--kant-vlak); }
+.lijst { padding: 0; }
 .lijst > .rooster { margin-top: 16px; }
-.lijst > .filters, .lijst > .telling { padding-left: var(--inspring); padding-right: var(--inspring); }
+.lijst > .filters, .lijst > .telling { margin-left: var(--kant); margin-right: var(--kant); }
 .filters { display: grid; gap: 10px; }
 .frij { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .fl { flex: 0 0 92px; font-size: 15px; font-weight: 600; color: var(--tekst-zacht); }
@@ -1164,8 +1167,9 @@ a.terug { display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
 }
 
 /* Verder in het lab */
-.verder { margin: 0 calc(var(--inspring) * -1); padding: clamp(40px, 5vw, 64px) 0 0; }
-.verder .sectie-kop { padding: 0 var(--inspring); }
+.verder { margin: 0; padding: clamp(40px, 5vw, 64px) 0 0; }
+.verder .sectie-kop { padding: 0; }
+.verder > .rooster { margin-left: calc(var(--uitsteek) * -1); margin-right: calc(var(--uitsteek) * -1); }
 .verder h2, .verder .sectie-kop h2 { font: 900 clamp(26px, 3.2vw, 36px)/1.1 var(--kop); letter-spacing: -.01em; }
 .verder .cat-alles { color: var(--diepgroen); font-weight: 600; text-decoration: underline; text-decoration-color: var(--limoen); text-decoration-thickness: .17em; text-underline-offset: .2em; }
 .verder .cat-alles svg { display: none; }
@@ -1257,7 +1261,7 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 .leeg-staat { margin: 12px 0 0; padding: clamp(28px, 5vw, 56px) calc(var(--zij) - var(--rand)); border-radius: var(--r-vlak); background: var(--lichtgroen); }
 .leeg-staat p { margin: 0; max-width: 52ch; font-size: 17px; color: var(--diepgroen); }
 /* Filter op de auteurspagina */
-.lijst[data-auteurfilter] > .filters { padding: 16px var(--inspring) 0; }
+.lijst[data-auteurfilter] > .filters { padding: 16px 0 0; }
 .fp { cursor: pointer; }
 .rooster > [hidden] { display: none; }
 

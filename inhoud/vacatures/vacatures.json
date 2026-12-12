@@ -1,18 +1,7 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-12T12:00:20+01:00",
+ "gemaakt_op": "2026-12-12T12:07:00+01:00",
  "vacatures": [
-  {
-   "id": "v-9a99360a70",
-   "titel": "Customer Service medewerker Baks Logistiek",
-   "werkgever": "Baks Loon- en grondverzetbedrijf",
-   "plaats": "Barneveld",
-   "sector": "bouwtechniek",
-   "soort": "werk",
-   "link": "https://www.baks.nl/vacatures/customer-service-medewerker-barneveld/",
-   "geplaatst": null,
-   "eerst_gezien": "2026-12-11"
-  },
   {
    "id": "v-141a609f93",
    "titel": "Vacature Transportplanner | 40 uur | Borculo | Baks Logistiek",
@@ -44,17 +33,6 @@
    "soort": "stage",
    "link": "https://www.werkenbijforfarmers.nl/vacatures/stage-fysische-stabiliteit-pellet",
    "geplaatst": "2026-12-07",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-20c5c8a368",
-   "titel": "IT Modern Workspace Engineer",
-   "werkgever": "ForFarmers",
-   "plaats": "Lochem",
-   "sector": "food-productie",
-   "soort": "werk",
-   "link": "https://www.werkenbijforfarmers.nl/vacatures/it-modern-workspace-engineer",
-   "geplaatst": "2026-12-03",
    "eerst_gezien": "2026-12-11"
   },
   {

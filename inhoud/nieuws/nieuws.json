@@ -1,7 +1,107 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-11T15:41:31+01:00",
+ "gemaakt_op": "2026-12-12T11:59:18+01:00",
  "berichten": [
+  {
+   "id": 1099,
+   "datum": "2026-12-12",
+   "vakgebied": "AI",
+   "kop": "Google's SynthID Detector herkent nu ook C2PA-herkomstgegevens van AI-beelden",
+   "samenvatting": "De controledienst van Google kijkt naast het eigen SynthID-watermerk nu ook naar C2PA-gegevens over de herkomst van een bestand. Daardoor kan hij meer met AI gemaakte of bewerkte beelden en video's aanwijzen.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+   "trend_id": null
+  },
+  {
+   "id": 1098,
+   "datum": "2026-12-12",
+   "vakgebied": "AI",
+   "kop": "Senator Warren wil AI-bedrijven en hun bestuurders aansprakelijk kunnen stellen",
+   "samenvatting": "Elizabeth Warren, de aankomende voorzitter van de bankencommissie van de Amerikaanse Senaat, zegt die positie te willen gebruiken om de AI-sector aan banden te leggen. Zij vindt dat bedrijven en bestuurders civiel en strafrechtelijk verantwoordelijk moeten kunnen zijn voor schade door hun modellen.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+   "trend_id": null
+  },
+  {
+   "id": 1097,
+   "datum": "2026-12-12",
+   "vakgebied": "AI",
+   "kop": "Amerikaanse senator wil onderzoek of Google zijn positie op scholen gebruikt om AI op te dringen",
+   "samenvatting": "Senator Richard Blumenthal vraagt federale diensten te onderzoeken of Google zijn grote aanwezigheid op Amerikaanse scholen heeft misbruikt om zijn AI in de klas te brengen. Het gaat om de vraag wie bepaalt welke AI leerlingen gebruiken: de school of de leverancier.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/11/business/blumenthal-google-ai-schools.html",
+   "trend_id": null
+  },
+  {
+   "id": 1095,
+   "datum": "2026-12-12",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Albert Heijn en dc-personeel in Geldermalsen botsen over schrappen van zondagavonddienst",
+   "samenvatting": "Albert Heijn wil de zondagavonddienst in het distributiecentrum in Geldermalsen per 1 januari 2027 laten vervallen. Medewerkers, vakbonden en de ondernemingsraad verzetten zich daartegen.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/logistiek/2026/12/11/albert-heijn-in-conflict-met-dc-personeel-over-afschaffen-zondagavonddienst/",
+   "trend_id": null
+  },
+  {
+   "id": 1094,
+   "datum": "2026-12-12",
+   "vakgebied": "AI",
+   "kop": "Australië kampt met een week van cyberaanvallen op winkels, banken en overheid",
+   "samenvatting": "In Australië zijn in een week tijd supermarkten, banken en overheidsdiensten door cyberaanvallen getroffen. De regering wijst op criminele bendes die AI gebruiken, en deskundigen noemen ook tekortkomingen in het eigen beleid.",
+   "bron": "The Guardian",
+   "url": "https://www.theguardian.com/technology/2026/dec/12/supermarkets-banks-government-departments-australia-reels-from-a-week-of-relentless-cyber-attacks",
+   "trend_id": null
+  },
+  {
+   "id": 1093,
+   "datum": "2026-12-12",
+   "vakgebied": "Operations en industrie",
+   "kop": "Houtbedrijf Schilte laat productielijn voor meubelpanelen draaien met vier medewerkers",
+   "samenvatting": "Schilte, een familiebedrijf in houtbewerking, heeft een productielijn voor meubelpanelen ingericht die met vier mensen werkt. Het bedrijf wil zo concurrerend blijven terwijl klanten steeds meer maatwerk vragen.",
+   "bron": "Link Magazine",
+   "url": "https://linkmagazine.nl/vier-mensen-draaien-een-hele-fabriek/?utm_source=rss&utm_medium=rss&utm_campaign=vier-mensen-draaien-een-hele-fabriek",
+   "trend_id": null
+  },
+  {
+   "id": 1092,
+   "datum": "2026-12-12",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Lands' End ziet kosten stijgen na invoering van nieuw warehousemanagementsysteem",
+   "samenvatting": "De invoering van een nieuw WMS leidde bij kledingbedrijf Lands' End tot achterstanden in de verzending en tot extra personeel om hetzelfde werk te doen. Het aangepaste resultaat (EBITDA) daalde in het derde kwartaal met ongeveer 30 miljoen dollar, mede door deze kosten.",
+   "bron": "Supply Chain Dive",
+   "url": "https://www.supplychaindive.com/news/lands-end-fulfillment-costs-rise-in-thick-of-wms-rollout/876918/",
+   "trend_id": null
+  },
+  {
+   "id": 1089,
+   "datum": "2026-12-12",
+   "vakgebied": "AI",
+   "kop": "Maryland roept noodtoestand uit na golf van cyberaanvallen op Amerikaanse overheidssites",
+   "samenvatting": "De gouverneur van Maryland heeft op vrijdag de noodtoestand uitgeroepen, nadat de staat zijn portaal voor werkloosheidsuitkeringen had stilgelegd. Meerdere Amerikaanse staten hebben de afgelopen dagen overheidswebsites offline gehaald vanwege aanvallen die met AI in verband worden gebracht.",
+   "bron": "The Guardian",
+   "url": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
+   "trend_id": null
+  },
+  {
+   "id": 1087,
+   "datum": "2026-12-12",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Voorlopig cao-akkoord wegvervoer: lonen gaan begin 2027 met 4 procent omhoog",
+   "samenvatting": "Werkgevers en werknemers in het beroepsgoederenvervoer hebben op 11 december een voorlopig cao-akkoord gesloten. De lonen van onder meer vrachtwagenchauffeurs stijgen begin volgend jaar met 4 procent, wat de transportkosten verhoogt.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/wegvervoer/2026/12/11/lonen-gaan-4-omhoog-nieuwe-cao-wegvervoer/",
+   "trend_id": null
+  },
+  {
+   "id": 1086,
+   "datum": "2026-12-12",
+   "vakgebied": "AI",
+   "kop": "OpenAI brengt GPT-6.3 Astra uit, een nieuw vlaggenschipmodel dat video en audio direct verwerkt",
+   "samenvatting": "OpenAI heeft GPT-6.3 Astra uitgebracht, dat volgens het bedrijf beeld en geluid zelf kan verwerken zonder ze eerst om te zetten in losse beelden en tekst. OpenAI meldt ook lagere kosten per taak en hogere testscores dan concurrerende modellen; dat zijn eigen metingen van het bedrijf.",
+   "bron": "OpenAI",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "trend_id": null
+  },
   {
    "id": 1081,
    "datum": "2026-12-11",
@@ -1871,106 +1971,6 @@
    "bron": "Link Magazine",
    "url": "https://linkmagazine.nl/wie-goed-voor-mensen-zorgt-krijgt-een-sterker-team/?utm_source=rss&utm_medium=rss&utm_campaign=wie-goed-voor-mensen-zorgt-krijgt-een-sterker-team",
    "trend_id": null
-  },
-  {
-   "id": 820,
-   "datum": "2026-11-28",
-   "vakgebied": "Operations en industrie",
-   "kop": "Pleidooi voor strategische voorraden koper, aluminium en onderdelen voor Nederlandse industrie",
-   "samenvatting": "Europa leunt voor cruciale grondstoffen en componenten sterk op China. Daarom moet Nederland volgens dit stuk strategische voorraden van koper, aluminium en essentiële onderdelen aanleggen. Zo loopt de energietransitie niet vast als de aanvoer verstoord raakt.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/strategische-grondstoffenvoorraden-moeten-industrie-minder-kwetsbaar-maken/?utm_source=rss&utm_medium=rss&utm_campaign=strategische-grondstoffenvoorraden-moeten-industrie-minder-kwetsbaar-maken",
-   "trend_id": null
-  },
-  {
-   "id": 819,
-   "datum": "2026-11-28",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Containertarieven gaan stijgen door piekseizoentoeslagen van rederijen",
-   "samenvatting": "Volgens de World Container Index van Drewry steeg deze week alleen het spottarief Shanghai–Genua, met 8 procent. De tarieven op de routes over de Stille Oceaan en tussen Azië en Europa lopen verder uiteen. Rederijen voeren toeslagen voor het piekseizoen in, waardoor de spottarieven naar verwachting stijgen.",
-   "bron": "The Loadstar",
-   "url": "https://theloadstar.com/container-spot-rates-set-to-rise-as-carriers-launch-peak-season-surcharges/",
-   "trend_id": 12
-  },
-  {
-   "id": 818,
-   "datum": "2026-11-28",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Cargadoors waarschuwen voor knelpunten in bereikbaarheid van Rotterdamse haven",
-   "samenvatting": "De Vereniging van Rotterdamse Cargadoors ziet de bereikbaarheid van de haven onder druk staan. Oorzaken zijn capaciteitsproblemen, achterstallig onderhoud en slechte verbindingen met het achterland. Ook de binnenvaart wordt door klimaatverandering kwetsbaarder, en de vereniging vraagt om concrete actie.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/11/27/vrc-waarschuwt-voor-knelpunten-en-wil-concrete-actie-in-rotterdamse-haven/",
-   "trend_id": null
-  },
-  {
-   "id": 817,
-   "datum": "2026-11-28",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Transportwerkgevers bieden 3,2 procent loonsverhoging, CNV wil 6 procent",
-   "samenvatting": "Werkgevers in het wegtransport willen de lonen in de nieuwe cao met hooguit 3,2 procent verhogen. Vakbond CNV vraagt 6 procent en ziet een akkoord nog niet snel komen. De huidige cao loopt op 1 januari af, wat de kostendruk bij transporteurs verder kan vergroten.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/wegvervoer/2026/11/27/transporteurs-bieden-32-hogere-lonen-in-nieuwe-cao-bond-houdt-vast-aan-6/",
-   "trend_id": null
-  },
-  {
-   "id": 816,
-   "datum": "2026-11-28",
-   "vakgebied": "AI",
-   "kop": "Kabinet overweegt harde tegenmaatregelen als VS ASML-export verder beperkt",
-   "samenvatting": "Minister Sjoerdsma zegt dat Nederland met forse tegenmaatregelen komt als de VS de Match Act aannemen. Die wet beperkt de export van ASML-chipmachines naar China verder. Daarmee gaat het kabinet verder dan alleen verzet tegen de wet.",
-   "bron": "Computable",
-   "url": "https://www.computable.nl/2026/11/27/kabinet-zint-op-harde-reactie-op-us-match-act/",
-   "trend_id": null
-  },
-  {
-   "id": 815,
-   "datum": "2026-11-28",
-   "vakgebied": "AI",
-   "kop": "Eerste aankoop in het VK door een AI-agent zonder bankkaartgegevens",
-   "samenvatting": "Een AI-agent heeft bij Papa John's pizza's besteld en betaald zonder de beveiligingsgegevens van de bank te delen. Het is de eerste aankoop van dit soort in het VK, gedaan met technologie van TrueLayer en onder toezicht van de FCA. Het laat zien hoe agents zelf betalingen gaan doen in de detailhandel.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer",
-   "trend_id": null
-  },
-  {
-   "id": 814,
-   "datum": "2026-11-28",
-   "vakgebied": "AI",
-   "kop": "Belgische overheid legt bouw van Google-datacenter stil vanwege ontbrekende vergunning",
-   "samenvatting": "Belgische autoriteiten hebben Google opgedragen de bouw van een groot datacenter in het zuiden van het land te stoppen. Het bedrijf bouwde door terwijl een beroep over gewijzigde vergunningsvoorwaarden nog loopt; Greenpeace bracht dat naar buiten. Het is een nieuw voorbeeld van verzet tegen datacenters in Europa.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits",
-   "trend_id": 34
-  },
-  {
-   "id": 813,
-   "datum": "2026-11-28",
-   "vakgebied": "AI",
-   "kop": "OpenAI dient tegenaanklacht in tegen Apple over bedrijfsgeheimen",
-   "samenvatting": "OpenAI beschuldigt Apple van diefstal van bedrijfsgeheimen en zegt dat Apple leveranciers onder druk zet om niet met OpenAI te werken. Eerder had Apple OpenAI juist beschuldigd van het weghalen van kennis via oud-medewerkers. De strijd gaat vooral om de hardware die OpenAI wil laten maken.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255024/openai-apple-stal-bedrijfsgeheimen-en-belemmert-onze-toegang-tot-leveranciers.html",
-   "trend_id": null
-  },
-  {
-   "id": 812,
-   "datum": "2026-11-28",
-   "vakgebied": "AI",
-   "kop": "Experts: AI-bedrijven hebben mogelijk wiskundige doorbraken die encryptie bedreigen",
-   "samenvatting": "Volgens deskundigen, en ook volgens de gouverneur van de Bank of England, kunnen AI-bedrijven wiskundige problemen hebben opgelost waarop de beveiliging van banken en overheden rust. Dat zou binnen enkele maanden gevolgen kunnen hebben voor versleutelde gegevens. Het nieuws versterkt de oproep om beveiliging sneller te vernieuwen.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
-   "trend_id": 5
-  },
-  {
-   "id": 810,
-   "datum": "2026-11-27",
-   "vakgebied": "Operations en industrie",
-   "kop": "GXO breidt de inzet van robots in zijn warehouses in 2027 verder uit",
-   "samenvatting": "Logistiek dienstverlener GXO gaat in 2027 meer robots inzetten in zijn distributiecentra. Het bedrijf zegt niet met welke leveranciers. The Robot Report zet op een rij welke technieken GXO nu al gebruikt, zoals mobiele robots en automatisering van het orderpicken. Zo is te zien hoe een grote logistieke partij robotisering stap voor stap opschaalt.",
-   "bron": "The Robot Report",
-   "url": "https://www.therobotreport.com/gxo-doubling-down-on-robotics-in-2027/",
-   "trend_id": null
   }
  ],
  "trends": [
@@ -2045,8 +2045,12 @@
    "titel": "Toezicht op AI",
    "vakgebied": "AI",
    "actief": true,
-   "uitleg": null,
-   "uitleg_datum": null,
+   "uitleg": [
+    "Toezicht op AI gaat over de regels voor AI en de instanties die controleren of organisaties zich daaraan houden. Voorbeelden zijn de Europese AI-verordening en de Autoriteit Persoonsgegevens.",
+    "Sinds 2 december verbiedt de AI-verordening AI-systemen die zonder toestemming intieme beelden van herkenbare personen maken. In Nederland is een proefomgeving geopend waar ontwikkelaars begeleiding van toezichthouders krijgen. Landen kiezen verschillend: Australië voert een meldplicht voor incidenten in, terwijl een Britse minister verplichte tests van AI-modellen afwijst.",
+    "Werk je met AI in een opdracht, stage of baan, ga dan na welke regels gelden. De chatbotleidraad van de Autoriteit Persoonsgegevens en de ACM geldt bijvoorbeeld ook voor onderwijsinstellingen."
+   ],
+   "uitleg_datum": "2026-12-12",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 9 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "berichten": 33,
    "bronnen": 11,
@@ -2419,8 +2423,12 @@
    "titel": "AI in cyberdreiging en -verdediging",
    "vakgebied": "AI",
    "actief": true,
-   "uitleg": null,
-   "uitleg_datum": null,
+   "uitleg": [
+    "AI wordt gebruikt om computersystemen aan te vallen, maar ook om zwakke plekken te vinden en te herstellen.",
+    "Organisaties melden aanvallen met AI-hulpmiddelen, zoals DoorDash. Ook bij het Nederlandse DIVD is ingebroken, waarschijnlijk door zelfstandig werkende AI-agents. Volgens de NCTV blijft de weerbaarheid van Nederlandse organisaties achter bij de groeiende dreiging. Google en Anthropic geven bedrijven minder tijd om gemelde fouten te herstellen.",
+    "Als student of docent bedrijfskunde of logistiek kun je cyberveiligheid meenemen in je kijk op processen. Vraag bij een organisatie hoe snel updates worden doorgevoerd en hoe het werk doorgaat als systemen uitvallen. De Nederlandsche Bank pleit voor oefeningen met zulke uitval."
+   ],
+   "uitleg_datum": "2026-12-12",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 10 van de laatste 12 weken.",
    "berichten": 30,
    "bronnen": 10,
@@ -2765,8 +2773,12 @@
    "titel": "Automatisering en AI in logistiek",
    "vakgebied": "Supply chain en logistiek",
    "actief": true,
-   "uitleg": null,
-   "uitleg_datum": null,
+   "uitleg": [
+    "Deze trend gaat over de inzet van robots, drones, zelfrijdende vrachtwagens en AI-software in magazijnen en transport.",
+    "Bedrijven investeren in automatisering: Walmart legt er 6 miljard dollar voor vast en bij PostNL in Nieuwegein sorteren robots kleine pakketten. Tegelijk blijkt uit onderzoek van MIT en Mecalux dat de financiële baten moeilijk aan te tonen zijn. Ook gebrek aan vertrouwen remt het gebruik van AI.",
+    "Je krijgt in de logistiek waarschijnlijk te maken met processen waarin mensen en machines samenwerken. Let in opdrachten op de kwaliteit van gegevens, de kosten en opbrengsten en de gevolgen voor personeel. Logistieke bedrijven noemen correcte data een voorwaarde."
+   ],
+   "uitleg_datum": "2026-12-12",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 9 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "berichten": 19,
    "bronnen": 7,
@@ -3011,8 +3023,12 @@
    "titel": "AI op de werkvloer en banen",
    "vakgebied": "AI",
    "actief": true,
-   "uitleg": null,
-   "uitleg_datum": null,
+   "uitleg": [
+    "Deze trend gaat over hoe AI het werk verandert: welke taken mensen doen, hoeveel banen er zijn en hoe werknemers worden aangestuurd en gevolgd.",
+    "Volgens het CBS gebruikt 41 procent van de Nederlandse bedrijven AI, tegen 18 procent een jaar eerder. Het UWV ziet minder werk bij klantenservice, op financiële afdelingen en in reclame en marketing. Het World Economic Forum verwacht per saldo meer banen, maar ook veranderingen in de inhoud van veel werk.",
+    "Kijk bij je studiekeuzes, stage of onderwijs welke taken in een functie door AI veranderen. Ook solliciteren verandert: werkzoekenden en recruiters gebruiken allebei steeds vaker AI."
+   ],
+   "uitleg_datum": "2026-12-12",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 7 van de laatste 12 weken.",
    "berichten": 18,
    "bronnen": 8,
@@ -3253,8 +3269,12 @@
    "titel": "Humanoïde robots en physical AI",
    "vakgebied": "Operations en industrie",
    "actief": true,
-   "uitleg": null,
-   "uitleg_datum": null,
+   "uitleg": [
+    "Humanoïde robots hebben een vorm die op die van een mens lijkt. Physical AI is AI die machines en robots aanstuurt in de fysieke wereld.",
+    "Bedrijven testen humanoïden in de praktijk, zoals Bleckmann in distributiecentra en Boston Dynamics bij een halfgeleiderfabrikant. Er zijn ook tegenvallers: de Franse robotmaker Enchanted Tools is in liquidatie. Daarnaast beperkt China de export van robots en onderdelen, wat toeleveringsketens kan verstoren.",
+    "Voor jou als student of docent is dit een onderwerp om kritisch te beoordelen. Kijk of een robot al productief werkt of nog in een test zit, welke gegevens en systeemkoppelingen nodig zijn en van welke leveranciers een bedrijf afhankelijk wordt."
+   ],
+   "uitleg_datum": "2026-12-12",
    "richting": "Nieuw in ons nieuwsoverzicht: alle berichten hierover kwamen in de laatste vier weken binnen, daarvoor nog geen.",
    "berichten": 14,
    "bronnen": 6,
@@ -3455,8 +3475,12 @@
    "titel": "Maatschappelijk verzet tegen datacenters",
    "vakgebied": "AI",
    "actief": true,
-   "uitleg": null,
-   "uitleg_datum": null,
+   "uitleg": [
+    "Omwonenden, actievoerders en overheden verzetten zich tegen de bouw van datacenters, onder meer voor AI.",
+    "De zorgen gaan over stroomverbruik, CO2-uitstoot, geluid, vergunningen en geheimhouding. In Amsterdam betraden demonstranten een bouwterrein van Microsoft en in België moest Google de bouw stilleggen vanwege een vergunning. Door druk op het stroomnet krijgt datacenterbedrijf Goodman in Nederland voorlopig geen aansluiting van TenneT.",
+    "Bij vestigingskeuzes en investeringen kun je dit als praktijkvoorbeeld gebruiken. Een project hangt af van meer dan geld en techniek: ook stroomaansluiting, vergunningen en steun van de omgeving tellen mee. Dat is relevant voor je analyse van risico's en belanghebbenden."
+   ],
+   "uitleg_datum": "2026-12-12",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 7 van de laatste 12 weken.",
    "berichten": 13,
    "bronnen": 5,
@@ -3645,8 +3669,12 @@
    "titel": "Volatiele vrachttarieven zee- en luchtvracht",
    "vakgebied": "Supply chain en logistiek",
    "actief": true,
-   "uitleg": null,
-   "uitleg_datum": null,
+   "uitleg": [
+    "Deze trend gaat over sterke schommelingen in de prijzen voor vervoer van goederen over zee en door de lucht.",
+    "De crisis rond de Straat van Hormuz drijft containertarieven op en door vertragingen is een deel van de scheepscapaciteit niet beschikbaar. Tegelijk bestellen rederijen veel nieuwe schepen. Xeneta houdt voor 2027 rekening met 30 procent lagere spottarieven, en IATA verwacht dalende tarieven voor luchtvracht.",
+    "Voor inkoop en planning van transport kun je niet uitgaan van een vaste prijs of levertijd. Oefen met scenario's en vergelijk contracten op prijs én leveringszekerheid. DHL verwacht dat verladers daar bij de aanbestedingen voor 2027 meer op letten."
+   ],
+   "uitleg_datum": "2026-12-12",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 5 van de laatste 12 weken.",
    "berichten": 11,
    "bronnen": 3,

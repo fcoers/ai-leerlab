@@ -3147,6 +3147,7 @@ NIEUWS_VERSIE = 1
 NIEUWS_OUD_WERKDAGEN = 4      # ouder dan zoveel werkdagen: rustige melding dat het nieuws even niet is bijgewerkt
 NIEUWS_SCHEMA_MAX = 30        # zoveel berichten in de ItemList van schema.org; de pagina toont ze allemaal
 NIEUWS_TREND_LAATSTE = 3      # zoveel berichten onder "De laatste berichten" bij een trend
+TREND_KAART_MAX = 220         # tekens: past de tweede zin van de uitleg hier nog bij, dan staat hij ook op de kaart
 NIEUWS = None                 # de gelezen en gecontroleerde data, of None
 
 
@@ -3507,6 +3508,36 @@ def nieuws_dagen(berichten, trends):
     return "\n".join(uit)
 
 
+# Afkortingen waarna een punt geen zinseinde is, ook als er een hoofdletter of cijfer volgt ("o.a. Amazon", "ca. 30").
+ZIN_AFKORTING = re.compile(r"(?:^|[\s(\"'“‘])(?:(?:[^\W\d_]\.)+|(?:bijv|bv|ca|circa|nr|nrs|art|dr|drs|ir|ing|mr|mw|dhr|prof|st|vs|"
+                           r"incl|excl|resp|max|min|mln|mld|jan|feb|mrt|apr|jun|jul|aug|sep|sept|okt|nov|dec)\.)$", re.I)
+
+
+def zinnen(tekst):
+    """Splitst lopende tekst in hele zinnen. Een einde is . ! of ? (plus sluitteken), een spatie en dan een hoofdletter,
+    cijfer of aanhalingsteken; een punt in een getal (3.500) of na een afkorting telt niet. Bij twijfel niet
+    splitsen: liever een zin te lang dan een halve zin."""
+    uit, begin = [], 0
+    for m in re.finditer(r"[.!?…]+[\"'”’)]*\s+(?=[\"'“‘(]*(?:[^\W\d_]|\d))", tekst):
+        volgend = re.sub(r"^[\"'“‘(]+", "", tekst[m.end():])[:1]
+        if volgend.islower() or ZIN_AFKORTING.search(tekst[begin:m.end()].rstrip()):
+            continue
+        uit.append(tekst[begin:m.end()].strip())
+        begin = m.end()
+    return uit + [tekst[begin:].strip()] if tekst[begin:].strip() else uit
+
+
+def trend_kort(tid):
+    """Waar de trend over gaat, voor de kaart op /nieuws/: de eerste zin van de uitleg op de trendpagina, en de tweede
+    erbij als die in dezelfde alinea staat en het samen kort blijft. Zo lopen kaart en pagina elke vrijdag gelijk.
+    Zonder uitleg leeg: dan staat er alleen het vakgebied en de titel op de kaart (klus 1792)."""
+    t = next((x for x in NIEUWS["trendpaginas"] if x["id"] == tid), None)
+    if not t or not t["uitleg"]:
+        return ""
+    eerste, *rest = zinnen(t["uitleg"][0])
+    return f"{eerste} {rest[0]}" if rest and len(eerste) + 1 + len(rest[0]) <= TREND_KAART_MAX else eerste
+
+
 def nieuws_trend(t, berichten):
     """Een trendkaart op /nieuws/. Heeft de trend een eigen pagina, dan is de titel de link (pijl naar rechts: je
     blijft op de site) en vervalt "De laatste berichten"; die staan allemaal op de trendpagina (mockup Bram)."""
@@ -3521,13 +3552,11 @@ def nieuws_trend(t, berichten):
         <summary>De laatste berichten {PIJL_OPEN}</summary>
         <ul>{regels}</ul>
       </details>"""
-    nb, nr = t["berichten"], t["bronnen"]
-    basis = f'{nb} {"bericht" if nb == 1 else "berichten"} uit {nr} {"bron" if nr == 1 else "bronnen"}'
+    kort = trend_kort(t["id"])
+    over = f"\n      <p>{esc(kort)}</p>" if kort else ""
     return f"""    <li class="tr" id="trend-{t["id"]}" data-vak="{slugify(t["vakgebied"])}">
       <span class="etiket">{esc(t["vakgebied"])}</span>
-      <h3>{titel}</h3>
-      <p>{esc(t["richting"])}</p>
-      <p class="tr-basis">{basis}</p>{laatste}
+      <h3>{titel}</h3>{over}{laatste}
     </li>"""
 
 
@@ -3630,7 +3659,7 @@ def bouw_nieuws():
     <summary>De {n_bronnen} bronnen van de afgelopen twee weken {PIJL_OPEN}</summary>
     <dl>{"".join(bronnen)}</dl>
   </details>
-  <p class="ai-noot">Transparantie GenAI: de berichten op deze pagina worden automatisch met AI geselecteerd, samengevat en aan trends gekoppeld, en zonder controle vooraf geplaatst. De zin bij een trend komt uit het weekoverzicht dat AI maakt, of, zolang dat er niet is, uit een telling van de berichten zonder AI. Frits Coers kiest de onderwerpen en de bronnen. Human-AI Agency Label: <a href="{LABELS_URL}">AI Truster</a>.</p>
+  <p class="ai-noot">Transparantie GenAI: de berichten op deze pagina worden automatisch met AI geselecteerd, samengevat en aan trends gekoppeld, en zonder controle vooraf geplaatst. De uitleg bij een trend schrijft AI elke vrijdag uit die berichten. Frits Coers kiest de onderwerpen en de bronnen. Human-AI Agency Label: <a href="{LABELS_URL}">AI Truster</a>.</p>
 </section>"""
 
     beschrijving = c["beschrijving"]

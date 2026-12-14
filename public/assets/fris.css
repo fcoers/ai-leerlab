@@ -1319,7 +1319,6 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 .tr:target { outline: 3px solid var(--diepgroen); outline-offset: 0; }
 .tr h3 { margin: 12px 0 0; font: 800 clamp(20px, 1.9vw, 24px)/1.18 var(--kop); letter-spacing: -.005em; color: var(--diepgroen); text-wrap: balance; }
 .tr p { margin: 10px 0 0; font: 400 17px/1.62 var(--sans); color: var(--leestekst); }
-.tr .tr-basis { margin-top: 14px; font: 500 15px/1.5 var(--sans); color: var(--tekst-zacht); }
 .tr details { margin-top: 6px; }
 .tr summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 600 16px/1 var(--sans); color: var(--diepgroen); }
 .tr summary::-webkit-details-marker { display: none; }

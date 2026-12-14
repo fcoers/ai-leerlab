@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-12T12:52:43+01:00",
+ "gemaakt_op": "2026-12-14T08:25:12+01:00",
  "vacatures": [
   {
    "id": "v-141a609f93",
@@ -209,17 +209,6 @@
    "soort": "stage",
    "link": "https://gmmluchttechniek.nl/vacatures/stage-hbo/",
    "geplaatst": "2026-06-24",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-49881ede8c",
-   "titel": "QA Stagiair",
-   "werkgever": "Zwanenberg Food Group, lokatie Zwanenberg Lichtenvoorde",
-   "plaats": null,
-   "sector": "food-productie",
-   "soort": "stage",
-   "link": "https://www.werkenbijzwanenberg.nl/vacatures/381643-qa-stagiair/",
-   "geplaatst": "2026-06-12",
    "eerst_gezien": "2026-12-11"
   }
  ]

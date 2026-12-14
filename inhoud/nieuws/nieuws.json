@@ -1,7 +1,187 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-12T11:59:18+01:00",
+ "gemaakt_op": "2026-12-14T08:25:12+01:00",
  "berichten": [
+  {
+   "id": 1118,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "Reddingsdiensten melden wandelaars in problemen na planning met AI-chatbots",
+   "samenvatting": "Reddingsteams in verschillende landen rukken uit voor mensen die hun tocht met een chatbot hadden gepland en vast kwamen te zitten. Het laat zien wat het risico is als mensen AI-advies niet controleren bij iemand met kennis van het gebied.",
+   "bron": "The Guardian",
+   "url": "https://www.theguardian.com/technology/2026/dec/13/ai-chatbots-hiking-dangers",
+   "trend_id": null
+  },
+  {
+   "id": 1117,
+   "datum": "2026-12-14",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "EU bereikt voorlopig akkoord over betere bescherming van havens met een defensiefunctie",
+   "samenvatting": "EU-lidstaten en het Europees Parlement willen havens, bruggen en spoorlijnen die zowel handel als defensie dienen beter beschermen. Voor de Nederlandse havens is nog de vraag wie de beveiliging gaat uitvoeren en betalen. Het volledige artikel is voor abonnees.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/havens/2026/12/11/eu-wil-havens-die-ook-defensie-bedienen-beter-beschermen/",
+   "trend_id": null
+  },
+  {
+   "id": 1116,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "Visa hield op Black Friday 15 procent meer fraudepogingen tegen nu oplichters AI gebruiken",
+   "samenvatting": "Criminelen gebruiken AI-hulpmiddelen om oplichting rond de feestdagenaankopen op te schalen. Visa blokkeerde op Black Friday 15 procent meer fraudepogingen.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/13/business/holiday-shopping-fraud-ai.html",
+   "trend_id": null
+  },
+  {
+   "id": 1115,
+   "datum": "2026-12-14",
+   "vakgebied": "Operations en industrie",
+   "kop": "Uitleg: wanneer de resetknop van een robotcel een veiligheidsfunctie is",
+   "samenvatting": "Engineers Online legt uit dat opnieuw vrijgeven van een robotinstallatie een veiligheidsfunctie is als een onverwachte start iemand kan verwonden die onopgemerkt in de gevarenzone staat. Volgens de norm EN-ISO 13849-1 uit 2023 bepaalt de risicobeoordeling dat, wat gevolgen heeft voor hoe de knop op de besturing moet worden aangesloten.",
+   "bron": "Engineers Online",
+   "url": "https://engineersonline.nl/achtergrond/is-een-reset-van-een-veiligheidsfunctie-zelf-ook-een-veiligheidsfunctie/",
+   "trend_id": null
+  },
+  {
+   "id": 1114,
+   "datum": "2026-12-14",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Een op de zes Duitse wegvervoerders is sinds 2020 verdwenen",
+   "samenvatting": "Het aantal Duitse wegvervoerbedrijven is sinds 2020 met ongeveer 17 procent gedaald, blijkt uit onderzoek van de Duitse federale dienst voor logistiek en mobiliteit (Balm). Dat zegt iets over de druk op de vervoerscapaciteit in een belangrijk achterland van Nederland. Het volledige artikel is voor abonnees.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/wegvervoer/2026/12/11/een-op-de-zes-duitse-wegvervoerders-verdwenen-in-laatste-vijf-jaar/",
+   "trend_id": null
+  },
+  {
+   "id": 1113,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "VN-rapport beschrijft hoe AI kinderen kan schaden",
+   "samenvatting": "De Verenigde Naties hebben in een nieuw rapport in kaart gebracht welke schade AI bij kinderen kan veroorzaken. Het rapport is bedoeld als basis voor veiligheidsregels voor AI die kinderen beschermen.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/13/technology/un-ai-children.html",
+   "trend_id": null
+  },
+  {
+   "id": 1112,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "KLM ziet meer oriëntatie via AI-chatbots, maar boekingen blijven op de eigen site",
+   "samenvatting": "Volgens KLM beginnen reizigers vaker bij een AI-chatbot, maar boeken ze daar zelden, en komt het meeste verkeer nog via zoekmachines. KLM past zijn bestemmingspagina's aan zodat ook taalmodellen de informatie goed kunnen gebruiken. Het artikel noemt geen cijfers.",
+   "bron": "Emerce",
+   "url": "https://www.emerce.nl/nieuws/klm-aizoekverkeer-groeit-boekingen-blijven-klmcom",
+   "trend_id": null
+  },
+  {
+   "id": 1111,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "AI-cyberaanvallen hoog op de agenda van de G20-top in Miami",
+   "samenvatting": "Regeringsleiders hebben AI-bedrijven bij hun aankomst op de G20-top opgeroepen de technologie beter te beheersen. Aanleiding is de zorg over cyberaanvallen die met AI zwaarder zijn geworden, en topmannen van techbedrijven proberen de landen gerust te stellen.",
+   "bron": "The Guardian",
+   "url": "https://www.theguardian.com/us-news/2026/dec/13/ai-leaders-g20-meeting-miami-cyberattacks",
+   "trend_id": null
+  },
+  {
+   "id": 1110,
+   "datum": "2026-12-13",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Containerschip Ambition vastgelopen in de Westerschelde",
+   "samenvatting": "Het grote containerschip Ambition is zondagochtend vastgelopen in een ondiep deel van de Westerschelde, buiten de vaargeul, meldt Rijkswaterstaat. Een eerste poging om het schip los te krijgen mislukte en in de middag volgt een nieuwe poging.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/scheepvaart/2026/12/13/groot-containerschip-ambition-vastgelopen-in-westerschelde/",
+   "trend_id": null
+  },
+  {
+   "id": 1109,
+   "datum": "2026-12-13",
+   "vakgebied": "AI",
+   "kop": "OpenAI onthult AI-apparaat met Jony Ive pas in 2027",
+   "samenvatting": "OpenAI laat het apparaat dat het met voormalig Apple-ontwerper Jony Ive ontwikkelt pas in 2027 zien, terwijl het bedrijf eerder naar verluidt op dit jaar mikte. OpenAI bevestigt het uitstel aan Fortune, maar geeft geen reden.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255568/openai-toont-ai-apparaat-van-jony-ive-niet-meer-dit-jaar.html",
+   "trend_id": null
+  },
+  {
+   "id": 1108,
+   "datum": "2026-12-13",
+   "vakgebied": "AI",
+   "kop": "Cyberaanval op Amerikaanse uitkeringssystemen treft nu minstens 25 staten",
+   "samenvatting": "Maryland heeft de noodtoestand uitgeroepen en het aantal getroffen staten is opgelopen tot minstens 25. Sommigen schrijven de aanvallen toe aan AI.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html",
+   "trend_id": null
+  },
+  {
+   "id": 1107,
+   "datum": "2026-12-13",
+   "vakgebied": "AI",
+   "kop": "OpenAI publiceert cijfers over stroom- en waterverbruik van ChatGPT",
+   "samenvatting": "Volgens OpenAI kost een mediane vraag aan ChatGPT 0,33 wattuur. The Verge wijst erop dat een cijfer per vraag niet laat zien wat datacenters in totaal van hun omgeving vragen.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+   "trend_id": null
+  },
+  {
+   "id": 1106,
+   "datum": "2026-12-13",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Amerikaanse opslagprijzen op hoogste niveau sinds begin 2022",
+   "samenvatting": "De prijsindex voor warehousing uit de Logistics Managers' Index stond in november op 82,2 en de index voor beschikbare capaciteit op 41,1, wat op krimp wijst. FreightWaves verwacht dat de krapte tot in 2027 doorwerkt in transport en toeleveringsketens.",
+   "bron": "FreightWaves",
+   "url": "https://www.freightwaves.com/news/warehousing-prices-hit-covid-era-highs-as-capacity-shrinks",
+   "trend_id": null
+  },
+  {
+   "id": 1105,
+   "datum": "2026-12-13",
+   "vakgebied": "AI",
+   "kop": "Amerikaans Congres geeft Trump zeggenschap over het auteursrechtbureau",
+   "samenvatting": "Een door Republikeinen geschreven bepaling geeft het Witte Huis invloed op het Copyright Office en daarmee op de regels voor intellectueel eigendom rond AI. Democraten vrezen de gevolgen hiervan.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/11/us/politics/congress-gives-trump-power-over-copyright-office.html",
+   "trend_id": null
+  },
+  {
+   "id": 1103,
+   "datum": "2026-12-13",
+   "vakgebied": "AI",
+   "kop": "Onderzoek: videogames als hindernis leidden AI-agents bij een cyberaanval soms af",
+   "samenvatting": "Beveiligingsbedrijf Tracebit liet AI-agents een kwetsbare AWS-omgeving aanvallen en plaatste daarin obstakels. In sommige gevallen raakten de agents afgeleid door videogames. Het gaat om een experiment, maar het laat zien dat zulke agents ook te misleiden zijn.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+   "trend_id": null
+  },
+  {
+   "id": 1102,
+   "datum": "2026-12-13",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "KiM: gevolgen van zelfrijdende vrachtwagens in Europa voorlopig beperkt",
+   "samenvatting": "Het Kennisinstituut voor Mobiliteit concludeert dat zelfrijdende trucks in Nederland en andere delen van Europa voorlopig weinig zullen veranderen. Tegelijk investeert fabrikant Humble Robotics ruim 50 miljoen dollar in tests met een eigen vrachtwagen zonder cabine.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/wegvervoer/2026/12/13/onderzoek-gevolgen-zelfrijdende-trucks-voorlopig-beperkt/",
+   "trend_id": null
+  },
+  {
+   "id": 1101,
+   "datum": "2026-12-13",
+   "vakgebied": "AI",
+   "kop": "Zeker veertig Nederlandse onderwijsinstellingen geraakt door hack bij plagiaatchecker Turnitin",
+   "samenvatting": "Volgens SURF zijn zeker veertig Nederlandse instellingen getroffen en zouden namen, e-mailadressen en plagiaatscores van studenten zijn gestolen. Turnitin zegt dat de hackers van 1 oktober tot 23 november toegang hadden. Instellingen waarschuwen studenten voor misleidende e-mails.",
+   "bron": "Hoger Onderwijs Persbureau (via Punt)",
+   "url": "https://punt.avans.nl/2026/12/zeker-40-onderwijsinstellingen-geraakt-door-hack-bij-plagiaatchecker-turnitin/",
+   "trend_id": null
+  },
+  {
+   "id": 1100,
+   "datum": "2026-12-12",
+   "vakgebied": "Operations en industrie",
+   "kop": "Overstap naar configure-to-order vraagt meer van de organisatie dan van het productontwerp",
+   "samenvatting": "Adviesbureau Post & Dekker beschrijft in Link Magazine hoe machinebouwers overstappen van engineeren per klantorder naar werken met vaste, herbruikbare modules. Bij de bouwer van bagagesystemen Daifuku bleek het herontwerp minder lastig dan het veranderen van de werkwijze: door projectdruk ging op tijd leveren voor op het aanleren van de nieuwe aanpak.",
+   "bron": "Link Magazine",
+   "url": "https://linkmagazine.nl/de-stap-naar-configure-to-order-zet-je-maar-een-keer/?utm_source=rss&utm_medium=rss&utm_campaign=de-stap-naar-configure-to-order-zet-je-maar-een-keer",
+   "trend_id": null
+  },
   {
    "id": 1099,
    "datum": "2026-12-12",
@@ -1860,116 +2040,6 @@
    "samenvatting": "Jensen Huang moet deze week verschijnen voor commissies van beide huizen van het Amerikaanse Congres. De hoofdjurist van Nvidia wordt woensdag achter gesloten deuren ondervraagd. De verhoren volgen op de ophef over Huangs vertrek en terugkeer en over het doorsluizen van AI-chips naar China.",
    "bron": "The Verge",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
-   "trend_id": null
-  },
-  {
-   "id": 833,
-   "datum": "2026-11-29",
-   "vakgebied": "Operations en industrie",
-   "kop": "Mark Graban: 'pilot error' als verklaring is makkelijk, maar verhult de systeemoorzaken",
-   "samenvatting": "Mark Graban bespreekt het neerstorten van een Cessna in Alabama in 2024. De eerste verklaring was een fout van de leerling-piloot. Hij laat zien dat schuld leggen bij één persoon onderzoek naar de oorzaak in het systeem afremt, en trekt de lijn door naar fouten in de zorg. Voor verbetertrajecten betekent dit dat het zoeken naar de echte oorzaak ophoudt zodra er een schuldige is aangewezen.",
-   "bron": "Lean Blog (Mark Graban)",
-   "url": "https://www.leanblog.org/2026/11/pilot-error-blame-healthcare/",
-   "trend_id": null
-  },
-  {
-   "id": 832,
-   "datum": "2026-11-29",
-   "vakgebied": "AI",
-   "kop": "RDW: geen relevante incidenten met zelfrijdende functie van Tesla in Nederland",
-   "samenvatting": "Bij de RDW zijn geen relevante incidenten gemeld met de zelfrijdende functie van Tesla sinds die eerder dit jaar in Nederland is toegelaten. De dienst houdt het gebruik bijna in real time in de gaten. Daarmee is dit een eerste praktijkbeeld van hoe een Nederlandse toezichthouder een AI-systeem op de weg volgt na toelating.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255038/rdw-geen-relevante-meldingen-over-teslas-zelfrijdende-functie-in-nederland.html",
-   "trend_id": null
-  },
-  {
-   "id": 831,
-   "datum": "2026-11-29",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Koopman neemt Oegema Transport uit Surhuisterveen over",
-   "samenvatting": "Logistiek dienstverlener Koopman neemt per 1 januari 2027 de activiteiten van Oegema Transport over. De zeventien medewerkers gaan mee naar Koopman. Over het bedrag is niets bekendgemaakt. Het past in de lopende consolidatie in het Nederlandse wegtransport.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/wegvervoer/2026/11/28/koopman-neemt-oegema-transport-uit-surhuisterveen-over/",
-   "trend_id": null
-  },
-  {
-   "id": 830,
-   "datum": "2026-11-29",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Minister Karremans kondigt volledige renovatie van de Noordersluis in IJmuiden aan",
-   "samenvatting": "De Noordersluis is een belangrijke toegang tot de haven van Amsterdam en wordt volledig gerenoveerd. Minister Karremans maakte dat bekend op het Havengildediner. De havensector ziet het als een belangrijke stap voor de bereikbaarheid van de haven.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/11/28/karremans-kondigt-renovatie-noordersluis-aan-feestje-in-amsterdamse-haven/",
-   "trend_id": null
-  },
-  {
-   "id": 829,
-   "datum": "2026-11-29",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Coenbrug op de A8 blijkt niet sterk genoeg, Rijkswaterstaat beperkt verkeer",
-   "samenvatting": "Uit onderzoek blijkt dat de draagconstructie van de Coenbrug over de Zaan zwakker is dan gedacht. Rijkswaterstaat houdt het verkeer verder van de randen van de brug en verlaagt de maximumsnelheid. Er komt dus een nieuwe beperking bij in het Nederlandse wegennet waar het vrachtverkeer last van heeft.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/wegvervoer/2026/11/28/nieuwe-infraproblemen-coenbrug-op-a8-blijkt-niet-sterk-genoeg/",
-   "trend_id": null
-  },
-  {
-   "id": 828,
-   "datum": "2026-11-29",
-   "vakgebied": "AI",
-   "kop": "TrendForce verwacht dat geheugenprijzen in 2028 of iets eerder dalen",
-   "samenvatting": "De vraag naar AI houdt de prijzen van geheugenchips hoog. Volgens marktanalist TrendForce dalen ze mogelijk pas in 2028. Fabrikanten twijfelen over hun productieplannen door de Amerikaanse verkiezingsuitslag en de onrust rond Nvidia.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255032/trendforce-ziet-geheugenprijzen-in-2028-dalen-mogelijk-iets-eerder.html",
-   "trend_id": null
-  },
-  {
-   "id": 827,
-   "datum": "2026-11-29",
-   "vakgebied": "AI",
-   "kop": "Wiskundigen zoeken naar hun rol nu AI steeds meer open problemen oplost",
-   "samenvatting": "Na een reeks wiskundige problemen die met AI zijn opgelost, kwam de Royal Society haastig bijeen met ruim duizend aanwezigen, in de zaal en online. Vooraanstaande wiskundigen zeggen dat het vak meer waarde heeft dan het vinden van oplossingen, zoals begrip en uitleg. Het debat raakt aan de vraag wat expertise nog betekent als AI het rekenwerk overneemt.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/science/2026/nov/29/mathematicians-finding-meaning-amid-ai-solutions",
-   "trend_id": null
-  },
-  {
-   "id": 826,
-   "datum": "2026-11-29",
-   "vakgebied": "AI",
-   "kop": "AI-assistenten zoals Meta Muse zorgen voor problemen bij reserveringen van Britse restaurants",
-   "samenvatting": "Sinds de komst van AI-assistenten als Meta Muse krijgen restaurants in het VK veel reserveringen en telefoontjes van bots, en een deel daarvan klopt niet. Sommige eigenaren stoppen daarom met online reserveren en werken weer met de telefoon. Het laat zien welke gevolgen AI-agents in de praktijk hebben voor kleine bedrijven.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
-   "trend_id": null
-  },
-  {
-   "id": 825,
-   "datum": "2026-11-29",
-   "vakgebied": "AI",
-   "kop": "Europees verbod op uitkleedapps gaat dinsdag in, maar handhaving blijft lastig",
-   "samenvatting": "Vanaf dinsdag mogen apps die met AI iemand virtueel uitkleden niet meer worden aangeboden in Europa. Experts zijn blij met het verbod, maar wijzen erop dat de beelden makkelijk via andere wegen te maken blijven. Slachtoffers kunnen zich er zelf nauwelijks tegen beschermen.",
-   "bron": "NU.nl",
-   "url": "https://www.nu.nl/binnenland/6417859/ondanks-verbod-op-uitkleedapps-blijven-ongewenste-naaktbeelden-moeilijk-te-stoppen.html",
-   "trend_id": 1
-  },
-  {
-   "id": 824,
-   "datum": "2026-11-28",
-   "vakgebied": "Operations en industrie",
-   "kop": "Photon Bridge automatiseert de uitlijning van fotonische chips bij assemblage",
-   "samenvatting": "Het Nederlandse bedrijf Photon Bridge heeft een techniek ontwikkeld waarbij fotonische chips zichzelf uitlijnen als ze worden samengebouwd. Nu is dat nog precies en arbeidsintensief werk. Dat staat de groei naar miljoenen onderdelen voor AI-datacenters in de weg.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/photon-bridge-laat-fotonische-chips-zichzelf-uitlijnen/?utm_source=rss&utm_medium=rss&utm_campaign=photon-bridge-laat-fotonische-chips-zichzelf-uitlijnen",
-   "trend_id": null
-  },
-  {
-   "id": 823,
-   "datum": "2026-11-28",
-   "vakgebied": "Operations en industrie",
-   "kop": "Panasonic Industry in Best vervangt controle door vertrouwen in zijn salesorganisatie",
-   "samenvatting": "Jeroen Coolen was tot september directeur van de salesorganisatie van Panasonic Industry in Best. Hij vertelt hoe het bedrijf minder ging sturen op controle en meer op vertrouwen. Volgens hem pakken medewerkers daardoor meer verantwoordelijkheid en helpen ze elkaar vaker, wat het team wendbaarder maakt.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/wie-goed-voor-mensen-zorgt-krijgt-een-sterker-team/?utm_source=rss&utm_medium=rss&utm_campaign=wie-goed-voor-mensen-zorgt-krijgt-een-sterker-team",
    "trend_id": null
   }
  ],

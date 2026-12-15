@@ -1,7 +1,147 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-14T08:25:12+01:00",
+ "gemaakt_op": "2026-12-15T10:16:08+01:00",
  "berichten": [
+  {
+   "id": 1135,
+   "datum": "2026-12-15",
+   "vakgebied": "AI",
+   "kop": "Universiteit in Singapore zet AI-coach in die studenten zelf laat programmeren",
+   "samenvatting": "Nanyang Technological University gebruikt de AI-programmeercoach AlgoGPT in een cursus voor 977 studenten. In de ene modus schrijven studenten zelf code met begeleiding in vragen, in de andere moeten ze bewust foute AI-code analyseren. Studenten bleven langer aan opdrachten werken, 87 procent van de sessies verliep zonder hint en het aantal pogingen per goede oplossing daalde van 12,8 naar twee.",
+   "bron": "Times Higher Education",
+   "url": "https://www.timeshighereducation.com/campus/using-ai-foster-productive-struggle-technical-education",
+   "trend_id": null
+  },
+  {
+   "id": 1134,
+   "datum": "2026-12-15",
+   "vakgebied": "AI",
+   "kop": "Ransomwaregroep n0n wordt in twee maanden de actiefste ter wereld door AI",
+   "samenvatting": "Volgens Check Point Research was de groep n0n in twee maanden tijd de actiefste ransomwaregroep ter wereld. Het securitybedrijf ziet hierin dat AI het werk van cybercriminelen versnelt.",
+   "bron": "Computable",
+   "url": "https://www.computable.nl/2026/12/14/record-voor-ransomware-door-ai-bende/",
+   "trend_id": null
+  },
+  {
+   "id": 1133,
+   "datum": "2026-12-15",
+   "vakgebied": "AI",
+   "kop": "Gartner: slechts 41 procent van de organisaties heeft AI-governance formeel geregeld",
+   "samenvatting": "Volgens een enquête van Gartner heeft 41 procent van de organisaties een formeel kader voor AI-governance. Het grootste knelpunt is een tekort aan mensen die zulke programma's kunnen ontwerpen, uitvoeren en verbeteren.",
+   "bron": "AG Connect",
+   "url": "https://www.agconnect.nl/business/artificial-intelligence/gartner-41percent-van-organisaties-regelt-ai-governance-formeel",
+   "trend_id": null
+  },
+  {
+   "id": 1132,
+   "datum": "2026-12-15",
+   "vakgebied": "AI",
+   "kop": "OpenAI lanceert Skydive: ChatGPT bedient je Mac in real time",
+   "samenvatting": "OpenAI brengt Skydive uit, een functie in de ChatGPT-app voor macOS waarmee de AI de computer van de gebruiker bedient. Gebruikers geven getypte of gesproken opdrachten en kunnen tijdens het werk bijsturen. OpenAI zegt dat dit veel sneller gaat dan wanneer een mens het zelf doet.",
+   "bron": "OpenAI",
+   "url": "https://openai.com/index/meet-skydive",
+   "trend_id": null
+  },
+  {
+   "id": 1131,
+   "datum": "2026-12-15",
+   "vakgebied": "AI",
+   "kop": "Nvidia zet levering van vier soorten AI-chips aan China stil",
+   "samenvatting": "Nvidia heeft volgens bronnen van Reuters de export van vier typen AI-chips naar China opgeschort. De chips mogen volgens de Amerikaanse regels wel worden uitgevoerd, maar worden in elk geval deze maand niet geleverd. De reden is niet bekend.",
+   "bron": "NOS",
+   "url": "https://nos.nl/l/2643894",
+   "trend_id": null
+  },
+  {
+   "id": 1128,
+   "datum": "2026-12-14",
+   "vakgebied": "Operations en industrie",
+   "kop": "Toyota voegt personeelszaken en boekhouding samen in nieuwe groep die de werkvloer moet ondersteunen",
+   "samenvatting": "Toyota heft per 1 januari 2027 de aparte groepen voor algemene zaken en personeel en voor boekhouding op en brengt ze onder in een nieuwe Kanri Group, die dichter bij de werkvloer moet werken. Volgens de auteur waren de staffuncties te veel gericht op controle en stuurden ze op gemiddelden, enquêtes en informatie uit de tweede hand. De auteur raadt aan te volgen hoe Toyota dit bijstuurt in plaats van het nieuwe organogram te kopiëren.",
+   "bron": "Lean Enterprise Institute",
+   "url": "https://www.lean.org/the-lean-post/articles/toyotas-new-kanri-learn-from-the-move-not-the-model/",
+   "trend_id": null
+  },
+  {
+   "id": 1127,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "OESO: door generatieve AI is ingeleverd werk minder betrouwbaar bewijs van wat studenten kunnen",
+   "samenvatting": "De OESO adviseert opleidingen hun toetsing opnieuw in te richten, omdat ingeleverd werk door generatieve AI minder goed laat zien wat een student zelf kan. Detectiesoftware, logboeken en surveillance geven elk afzonderlijk te weinig zekerheid. De organisatie wil dat instellingen, overheden, toezichthouders en kwaliteitsorganisaties samen de waarde van diploma's beschermen.",
+   "bron": "ScienceGuide",
+   "url": "https://www.scienceguide.nl/2026/12/oeso-ai-zet-betrouwbaarheid-toetsing-en-diplomas-onder-druk/",
+   "trend_id": null
+  },
+  {
+   "id": 1126,
+   "datum": "2026-12-14",
+   "vakgebied": "Operations en industrie",
+   "kop": "Eerste Nederlandse patiënt in reguliere zorg krijgt 3D-geprinte medicijnen",
+   "samenvatting": "Het Maasstad Ziekenhuis in Rotterdam print voor een patiënt tabletten hydrocortison in de dosis die op het digitale recept staat, met een printer die onder meer TNO en Erasmus MC ontwikkelden. De volgende stap is het productieproces automatiseren en opschalen, zodat meer patiënten medicijnen op maat kunnen krijgen.",
+   "bron": "Engineers Online",
+   "url": "https://engineersonline.nl/nederlandse-patient-krijgt-3d-geprinte-medicijnen-op-maat/",
+   "trend_id": null
+  },
+  {
+   "id": 1125,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "AI zet het systeem van peer review in de wetenschap onder druk",
+   "samenvatting": "Times Higher Education beschrijft dat het aantal inzendingen snel groeit, bij de AI-conferentie ICLR van 19.500 naar ruim 62.000 samenvattingen in een jaar. Volgens een onderzoek uit 2025 gebruikt 53 procent van de ondervraagde beoordelaars al AI, en er wordt gewerkt aan hulpmiddelen die een deel van de beoordeling overnemen.",
+   "bron": "Times Higher Education",
+   "url": "https://www.timeshighereducation.com/depth/where-does-ai-leave-peer-review",
+   "trend_id": null
+  },
+  {
+   "id": 1124,
+   "datum": "2026-12-14",
+   "vakgebied": "Operations en industrie",
+   "kop": "Britse zorginstelling krijgt onvoldoende voor leiderschap, ook om omgang met zorgen van personeel",
+   "samenvatting": "De Britse toezichthouder beoordeelde het leiderschap van Northern Care Alliance als onvoldoende. Meldingen van medewerkers bleven soms meer dan 300 dagen open en in een peiling geloofde 67 procent van 426 medisch specialisten niet dat de top naar zorgen luistert of er iets mee doet. Mark Graban gebruikt de casus om te laten zien wat er misgaat als meldingen niet tot verbetering leiden.",
+   "bron": "Lean Blog (Mark Graban)",
+   "url": "https://www.leanblog.org/2026/12/freedom-to-speak-up-guardians-expediters/",
+   "trend_id": null
+  },
+  {
+   "id": 1123,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "Amerikaanse studie: districten met AI-chatbots voor docenten halen iets hogere toetsscores",
+   "samenvatting": "Economen onderzochten meer dan 350 schooldistricten (groep 5 tot en met de tweede klas, omgerekend) die licenties kochten voor AI-hulpmiddelen voor docenten, zoals MagicSchool en Diffit. Twee jaar later lagen de scores voor rekenen en lezen gemiddeld 0,07 standaarddeviatie hoger dan in districten zonder licentie. Districten kozen zelf of ze die kochten en niet elke docent gebruikte ze, dus het effect van het gebruik zelf is niet bewezen.",
+   "bron": "The Hechinger Report",
+   "url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers/",
+   "trend_id": null
+  },
+  {
+   "id": 1122,
+   "datum": "2026-12-14",
+   "vakgebied": "AI",
+   "kop": "Overzicht 2026: hogeronderwijsinstellingen vaker doelwit van hacks, AI verlaagt de drempel",
+   "samenvatting": "Inside Higher Ed zet de hacks van dit jaar bij onder meer Canvas, Turnitin en verschillende Amerikaanse universiteiten op een rij; volgens cijfers van Comparitech steeg het aantal ransomware-aanvallen op hoger onderwijs van het tweede naar het derde kwartaal met 88 procent. Deskundigen zeggen dat AI het aanvallen makkelijker maakt en dat instellingen zich minder snel aanpassen dan de aanvallers.",
+   "bron": "Inside Higher Ed",
+   "url": "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/12/14/2026-year-higher-ed-cyber-hack",
+   "trend_id": null
+  },
+  {
+   "id": 1120,
+   "datum": "2026-12-14",
+   "vakgebied": "Operations en industrie",
+   "kop": "Evonik wil in Duitsland een fabriek bouwen voor een grondstof van raketbrandstof",
+   "samenvatting": "Het Duitse chemieconcern Evonik wil een fabriek bouwen voor ammoniumperchloraat, een belangrijk bestanddeel van moderne raketbrandstof. De eerste productiemodules moeten binnen drie jaar draaien.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/archief/2026/12/evonik-wil-in-duitsland-fabriek-bouwen-voor-grondstof-raketbrandstof/",
+   "trend_id": null
+  },
+  {
+   "id": 1119,
+   "datum": "2026-12-14",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Iran meldt dat vijf tankers op mijnen zijn gelopen in de Straat van Hormuz, VS ontkent",
+   "samenvatting": "De marine van de Iraanse Revolutionaire Garde zegt dat sinds zondagochtend vijf tankers in de Straat van Hormuz op zeemijnen zijn gelopen en in brand zijn gevlogen. De VS ontkent dit, dus het is nog niet bevestigd; de zeestraat is wel een belangrijke route voor olietransport.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/scheepvaart/2026/12/14/iran-vijf-tankers-op-mijnen-gelopen-in-straat-van-hormuz-vs-ontkent/",
+   "trend_id": null
+  },
   {
    "id": 1118,
    "datum": "2026-12-14",
@@ -1761,286 +1901,6 @@
    "bron": "The Guardian",
    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
    "trend_id": 5
-  },
-  {
-   "id": 870,
-   "datum": "2026-12-01",
-   "vakgebied": "AI",
-   "kop": "Engelfriet: moet je je werkgever vertellen dat je AI gebruikt voor je werk?",
-   "samenvatting": "ICT-jurist Arnoud Engelfriet beantwoordt de vraag van een werknemer die eigen AI-accounts gebruikt, omdat de werkgever geen AI-beleid of AI-tools heeft. Hij bespreekt wat dit betekent voor vertrouwelijke gegevens, persoonsgegevens en de verantwoordelijkheid tegenover de werkgever.",
-   "bron": "Ius Mentis",
-   "url": "https://blog.iusmentis.com/2026/12/01/moet-je-je-werkgever-vertellen-dat-je-ai-gebruikt-voor-je-werk/",
-   "trend_id": null
-  },
-  {
-   "id": 868,
-   "datum": "2026-12-01",
-   "vakgebied": "Operations en industrie",
-   "kop": "Generative Bionics bouwde in zes maanden een humanoïde robot",
-   "samenvatting": "Generative Bionics combineert kennis van menselijke biomechanica met physical AI en een snelle industriële ontwikkelaanpak. Het artikel beschrijft hoe het bedrijf daarmee binnen een half jaar een humanoïde robot ontwikkelde.",
-   "bron": "The Robot Report",
-   "url": "https://www.therobotreport.com/how-generative-bionics-built-a-humanoid-robot-in-six-months/",
-   "trend_id": 58
-  },
-  {
-   "id": 867,
-   "datum": "2026-12-01",
-   "vakgebied": "Operations en industrie",
-   "kop": "China voert exportcontroles in op robots, onderdelen en robotsoftware",
-   "samenvatting": "China beperkt de export van bepaalde robots, waaronder geavanceerde lopende en humanoïde robots, en van onderdelen, software en ondersteunende technologie. Bedrijven buiten China zijn sterk afhankelijk van Chinese toeleveranciers in robotica. Daardoor kunnen de regels toeleveringsketens verstoren.",
-   "bron": "The Robot Report",
-   "url": "https://www.therobotreport.com/china-imposes-export-controls-on-robotics/",
-   "trend_id": 58
-  },
-  {
-   "id": 866,
-   "datum": "2026-12-01",
-   "vakgebied": "Operations en industrie",
-   "kop": "Pleidooi: behandel fouten van AI als kwaliteitsafwijkingen op het dashboard",
-   "samenvatting": "Gleb Tsipursky stelt dat bedrijven het gebruik van AI met dezelfde discipline moeten bewaken als productie of financiën. Uitzonderingen en fouten van AI zouden net als andere afwijkingen op het kwaliteitsdashboard moeten staan. Zo worden ze zichtbaar en kan het bedrijf ze verbeteren.",
-   "bron": "Quality Digest",
-   "url": "https://www.qualitydigest.com/inside/improvement-tools-article/put-ai-exceptions-quality-dashboard-120126.html",
-   "trend_id": null
-  },
-  {
-   "id": 865,
-   "datum": "2026-12-01",
-   "vakgebied": "Operations en industrie",
-   "kop": "Toyota leert van een groot experiment met kleine kei-trucks in Indiana",
-   "samenvatting": "Toyota brengt het merk Scion terug om in Indiana kleine kei-trucks te bouwen. Het Lean Enterprise Institute legt uit hoe dat past in de traditie van Toyota om te leren door gedurfde experimenten. Het stuk laat zien hoe het bedrijf experimenten gebruikt om nieuwe kennis op te bouwen.",
-   "bron": "Lean Enterprise Institute",
-   "url": "https://www.lean.org/the-lean-post/articles/tiny-trucks-giant-lessons-toyotas-mega-experiments-in-learning-by-doing/",
-   "trend_id": null
-  },
-  {
-   "id": 864,
-   "datum": "2026-12-01",
-   "vakgebied": "Operations en industrie",
-   "kop": "Nederlandse industrie groeit het hardst in vierenhalf jaar, productiecapaciteit raakt aan grenzen",
-   "samenvatting": "De Nevi-inkoopmanagersindex steeg in november van 55,0 naar 56,0, vooral door meer nieuwe orders en meer productie. Volgens ABN AMRO komt de groei uit meer sectoren dan eerst. Bedrijven lopen wel tegen hun productiecapaciteit aan.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/nederlandse-industrie-groeit-sneller-grenzen-productiecapaciteit-komen-in-zicht/?utm_source=rss&utm_medium=rss&utm_campaign=nederlandse-industrie-groeit-sneller-grenzen-productiecapaciteit-komen-in-zicht",
-   "trend_id": null
-  },
-  {
-   "id": 863,
-   "datum": "2026-12-01",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Containertarieven Azië–Amerikaanse westkust nog drie keer zo hoog als voor de Hormuz-crisis",
-   "samenvatting": "Volgens Xeneta liggen de spottarieven van Azië naar de westkust van de VS ondanks recente dalingen nog altijd meer dan drie keer zo hoog als voor de oorlog. De crisis rond de Straat van Hormuz drijft de tarieven op.",
-   "bron": "FreightWaves",
-   "url": "https://www.freightwaves.com/news/hormuz-crisis-pushes-container-shipping-spot-rates-up-300-to-us-west-coast",
-   "trend_id": 12
-  },
-  {
-   "id": 862,
-   "datum": "2026-12-01",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Bijna 3 miljoen teu aan containerscheepscapaciteit was in oktober niet beschikbaar door vertragingen",
-   "samenvatting": "Volgens Sea-Intelligence was in oktober bijna 3 miljoen teu aan capaciteit feitelijk niet beschikbaar voor verladers, doordat schepen vertraging hadden. De betrouwbaarheid van dienstregelingen daalde nog eens 3,7 procentpunt. Daardoor is de markt krapper dan de omvang van de vloot doet vermoeden.",
-   "bron": "The Loadstar",
-   "url": "https://theloadstar.com/three-million-teu-of-box-ship-capacity-unavailable-to-shippers-last-month/",
-   "trend_id": 12
-  },
-  {
-   "id": 861,
-   "datum": "2026-12-01",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Havenbedrijf Rotterdam onderzoekt cyberincident waarbij gegevens van medewerkers zijn ingezien",
-   "samenvatting": "Bij een cyberincident zijn namen, functies, zakelijke telefoonnummers en e-mailadressen van medewerkers van Port of Rotterdam ingezien. Het havenbedrijf onderzoekt wat er precies is gebeurd. Het is het zoveelste incident in een reeks cyberaanvallen op de logistiek.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/11/30/port-of-rotterdam-onderzoekt-cyberincident-waarbij-persoonsgegevens-zijn-ingezien/",
-   "trend_id": null
-  },
-  {
-   "id": 860,
-   "datum": "2026-12-01",
-   "vakgebied": "AI",
-   "kop": "Datacenterbedrijf Goodman stopt rechtszaak en krijgt voorlopig geen stroomaansluiting van TenneT",
-   "samenvatting": "Het Australische Goodman trekt zich terug uit het hoger beroep tegen netbeheerder TenneT. Eerder had het bedrijf al een kort geding verloren. Zo laat netcongestie in Nederland ook de groei van datacenters stokken.",
-   "bron": "NOS",
-   "url": "https://nos.nl/l/2641694",
-   "trend_id": 34
-  },
-  {
-   "id": 859,
-   "datum": "2026-12-01",
-   "vakgebied": "AI",
-   "kop": "Amazon brengt kantoorapps met AI-agents uit als concurrent van Microsoft 365",
-   "samenvatting": "AWS introduceert Quick Docs, Quick Sheets en Quick Slides als alternatief voor Word, Excel en PowerPoint. AI-agents kunnen in documenten, spreadsheets en presentaties wijzigingen maken en opmerkingen plaatsen. Quick Docs is vanaf december als preview beschikbaar.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255060/amazon-daagt-microsoft-uit-met-alternatieven-voor-word-excel-en-powerpoint.html",
-   "trend_id": null
-  },
-  {
-   "id": 858,
-   "datum": "2026-12-01",
-   "vakgebied": "AI",
-   "kop": "Britse premier: hack bij uitkeringsinstantie DWP was mogelijk door AI",
-   "samenvatting": "Premier Andy Burnham heeft bevestigd dat AI is gebruikt bij de hack die delen van de IT-systemen van het Britse ministerie van Werk en Pensioenen platlegde. Hij roept op tot internationale afspraken, zodat mensen de controle over AI houden. Uitkeringsontvangers worden gewaarschuwd voor fraude.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/nov/30/dwp-hack-ai-andy-burnham",
-   "trend_id": 5
-  },
-  {
-   "id": 857,
-   "datum": "2026-12-01",
-   "vakgebied": "AI",
-   "kop": "Anthropic zegt dat het een vorm van post-quantumencryptie theoretisch kan kraken",
-   "samenvatting": "Anthropic meldt dat zijn AI een methode heeft gevonden om een veelgebruikte standaard te breken. Die standaard moet gegevens beschermen tegen toekomstige quantumcomputers. Volgens het bedrijf zijn de huidige standaarden in de praktijk nog niet gekraakt. Cryptografen maken zich wel zorgen over de gevolgen voor gegevensbeveiliging.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
-   "trend_id": 5
-  },
-  {
-   "id": 856,
-   "datum": "2026-12-01",
-   "vakgebied": "AI",
-   "kop": "Anthropic stelt training van zijn volgende AI-model uit tot januari 2027",
-   "samenvatting": "Topman Dario Amodei meldt dat Anthropic de pre-training van zijn volgende model uitstelt van november naar januari 2027. Er komt ook een wachttijd van veertien dagen voordat AI wordt ingezet om AI zelf te verbeteren. Het bedrijf noemt zorgen over veiligheid en over AI die zichzelf verbetert als reden.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255090/anthropic-trapt-op-de-rem-en-stelt-training-volgend-ai-model-uit-tot-2027.html",
-   "trend_id": null
-  },
-  {
-   "id": 852,
-   "datum": "2026-11-30",
-   "vakgebied": "Operations en industrie",
-   "kop": "AI-gezant van de Europese Commissie wil dat de EU het voortouw neemt in robotica",
-   "samenvatting": "Jim Hagemann Snabe, door de Europese Commissie aangesteld als AI-gezant, heeft voorlopige aanbevelingen gepresenteerd over waar AI de meeste waarde voor Europa kan opleveren. Volgens hem moet de EU zich vooral richten op robotica en de toepassing van AI in de industrie. Dat kan bepalen waar Europese steun en beleid voor de maakindustrie de komende jaren naartoe gaan.",
-   "bron": "Politico Europe",
-   "url": "https://www.politico.eu/article/eu-must-lead-on-robotics-commission-ai-envoy-says/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "trend_id": 58
-  },
-  {
-   "id": 850,
-   "datum": "2026-11-30",
-   "vakgebied": "Operations en industrie",
-   "kop": "Europese Commissie wil met Quantum Act quantumtechnologie sneller naar industriële productie brengen",
-   "samenvatting": "De Europese Commissie stelt een Quantum Act voor om een eigen Europese quantumindustrie op te bouwen. Europa heeft veel kennis van quantumtechnologie, maar die leidt nog te weinig tot commerciële producten en productie op grote schaal. Het voorstel moet die stap van onderzoek naar fabriek versnellen.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/eu-wil-quantumtechnologie-sneller-naar-industriele-productie-brengen/",
-   "trend_id": null
-  },
-  {
-   "id": 849,
-   "datum": "2026-11-30",
-   "vakgebied": "Operations en industrie",
-   "kop": "Mark Graban: leidinggevenden geven te snel antwoorden en ondermijnen zo eigenaarschap",
-   "samenvatting": "Graban beschrijft de 'righting reflex': goedbedoelende leidinggevenden springen meteen in met een oplossing. Volgens hem kost dat medewerkers eigenaarschap, beperkt het coaching en tast het de psychologische veiligheid aan. Dat raakt aan de vraag waarom lean in de praktijk vaak vastloopt op leiderschap.",
-   "bron": "Lean Blog (Mark Graban)",
-   "url": "https://www.leanblog.org/2026/11/righting-reflex-leaders/",
-   "trend_id": null
-  },
-  {
-   "id": 848,
-   "datum": "2026-11-30",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Luchtvaartmaatschappij Norse Atlantic, ook actief in vracht, is failliet",
-   "samenvatting": "Norse Atlantic heeft zelf zijn faillissement aangevraagd en alle geplande vluchten geannuleerd. Het bedrijf heeft ook een vrachtafdeling en zocht al langer naar nieuwe investeerders. Daardoor verdwijnt er capaciteit voor luchtvracht op de trans-Atlantische routes.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/luchtvracht/2026/11/30/vliegmaatschappij-norse-atlantic-failliet/",
-   "trend_id": 12
-  },
-  {
-   "id": 846,
-   "datum": "2026-11-30",
-   "vakgebied": "AI",
-   "kop": "Lenovo installeert ChatGPT naast Copilot op zakelijke pc's",
-   "samenvatting": "Lenovo zet ChatGPT vooraf op een deel van zijn zakelijke pc's, naast Microsofts Copilot dat standaard bij Windows 11 zit. OpenAI geeft zakelijke Lenovo-gebruikers daarbij 100 dollar aan AI-tegoed. Zo krijgt OpenAI via de grootste pc-maker ter wereld een directe plek op de werkplek, waar Microsoft tot nu toe die plek had.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255050/lenovo-zet-chatgpt-naast-copilot-op-zakelijke-pcs.html",
-   "trend_id": 6
-  },
-  {
-   "id": 845,
-   "datum": "2026-11-30",
-   "vakgebied": "AI",
-   "kop": "AP en ACM publiceren eerste leidraad voor verantwoorde inzet van chatbots",
-   "samenvatting": "De Autoriteit Persoonsgegevens en de Autoriteit Consument & Markt hebben een eerste versie gepubliceerd van een leidraad voor chatbots die klanten en burgers helpen. Volgens de toezichthouders schiet de kwaliteit vaak tekort en worden mensen van het kastje naar de muur gestuurd. De leidraad legt uit wat zij verwachten van organisaties die chatbots inzetten, en dat geldt ook voor onderwijsinstellingen.",
-   "bron": "Autoriteit Persoonsgegevens",
-   "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/chatbot-moet-klanten-en-burgers-helpen-niet-van-het-kastje-naar-de-muur-sturen",
-   "trend_id": 1
-  },
-  {
-   "id": 843,
-   "datum": "2026-11-30",
-   "vakgebied": "AI",
-   "kop": "Blanchett, Winslet en McKellen vragen Britse regering om wettelijke bescherming tegen AI-deepfakes",
-   "samenvatting": "Britse acteurs, onder wie Cate Blanchett, Kate Winslet en Ian McKellen, hebben een open brief van vakbond Equity ondertekend. Ze vragen de regering om 'personality rights' die stem en uiterlijk beschermen tegen nagemaakte AI-versies zonder toestemming. Daarmee komt er meer druk op Britse regels voor het gebruik van iemands gelijkenis door AI.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/nov/30/blanchett-winslet-mckellen-action-against-ai-deepfakes",
-   "trend_id": null
-  },
-  {
-   "id": 842,
-   "datum": "2026-11-30",
-   "vakgebied": "Operations en industrie",
-   "kop": "Industriële AI-agents zetten voordoen op de werkvloer om in werkinstructies",
-   "samenvatting": "Het artikel beschrijft hoe AI-agents demonstraties van medewerkers en bestaande documenten omzetten in gestructureerde werkinstructies. Zo blijft de kennis van ervaren medewerkers behouden en worden nieuwe medewerkers sneller ingewerkt.",
-   "bron": "Quality Digest",
-   "url": "https://www.qualitydigest.com/inside/improvement-tools-article/how-industrial-ai-agents-can-improve-manufacturing-113026.html",
-   "trend_id": null
-  },
-  {
-   "id": 841,
-   "datum": "2026-11-30",
-   "vakgebied": "Operations en industrie",
-   "kop": "Hoe JTEKT standaardwerk liet beklijven op de werkvloer",
-   "samenvatting": "Het artikel laat zien hoe de Japanse toeleverancier JTEKT ervoor zorgde dat standaardwerk ook echt werd gevolgd. De moeilijkste groep om te bereiken bleek de ervaren medewerkers die het werk al goed beheersen. Het stuk legt uit waarom invoering daar vaak vastloopt en hoe JTEKT dat oploste.",
-   "bron": "Quality Digest",
-   "url": "https://www.qualitydigest.com/inside/improvement-tools-article/how-jtekt-made-standard-work-stick-113026.html",
-   "trend_id": null
-  },
-  {
-   "id": 840,
-   "datum": "2026-11-30",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Duitse milieuminister wil de Rijn meer ruimte geven, ook voor de binnenvaart",
-   "samenvatting": "De Duitse milieuminister Carsten Schneider vindt dat de Rijn meer ruimte moet krijgen om klimaatverandering op te vangen. Volgens hem helpt dat ook het goederenvervoer, dat dit jaar opnieuw last had van lage waterstanden door droogte.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/binnenvaart/2026/11/30/rijn-moet-meer-de-ruimte-krijgen-zegt-duitse-minister/",
-   "trend_id": null
-  },
-  {
-   "id": 839,
-   "datum": "2026-11-30",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Scheepvaart op de Oude Maas nog gestremd na aanvaring met de Spijkenisserbrug",
-   "samenvatting": "Een duwboot is zondagavond in de mist tegen de middenpijler van de Spijkenisserbrug gevaren. Maandagochtend konden schepen nog steeds niet onder de brug door, meldt Rijkswaterstaat. De Oude Maas is een belangrijke binnenvaartroute in het Rotterdamse havengebied.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/11/30/scheepvaartverkeer-op-deel-oude-maas-nog-gestremd-na-aanvaring-bij-spijkenisserbrug/",
-   "trend_id": null
-  },
-  {
-   "id": 838,
-   "datum": "2026-11-30",
-   "vakgebied": "AI",
-   "kop": "42 procent van de marketeers gebruikt AI-tools buiten het bedrijfsbeleid om",
-   "samenvatting": "Volgens een achtergrondstuk op Emerce gebruikt 42 procent van de marketeers schaduw-AI, dus tools die hun organisatie niet heeft goedgekeurd. De auteur stelt dat te streng AI-beleid gebruik juist uit het zicht duwt, en pleit voor duidelijke grenzen waarbinnen medewerkers veilig kunnen experimenteren.",
-   "bron": "Emerce",
-   "url": "https://www.emerce.nl/achtergrond/remmen-aiinnovatie-onbedoeld-af",
-   "trend_id": 6
-  },
-  {
-   "id": 837,
-   "datum": "2026-11-30",
-   "vakgebied": "AI",
-   "kop": "AI-belbots met een menselijke stem benaderen Australiërs over hun pensioengeld",
-   "samenvatting": "In Australië bellen AI-stemmen die klinken als echte callcentermedewerkers mensen op om hen over te halen hun pensioenspaargeld anders te beleggen. Toezichthouders en consumentenorganisaties vrezen dat mensen zo grote financiële beslissingen nemen zonder te weten dat ze met een machine praten.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/australia-news/2026/nov/30/hear-the-eerily-human-ai-bots-cold-calling-australians-about-their-super",
-   "trend_id": null
-  },
-  {
-   "id": 836,
-   "datum": "2026-11-30",
-   "vakgebied": "AI",
-   "kop": "Nvidia-topman Jensen Huang getuigt deze week voor het Amerikaanse Congres",
-   "samenvatting": "Jensen Huang moet deze week verschijnen voor commissies van beide huizen van het Amerikaanse Congres. De hoofdjurist van Nvidia wordt woensdag achter gesloten deuren ondervraagd. De verhoren volgen op de ophef over Huangs vertrek en terugkeer en over het doorsluizen van AI-chips naar China.",
-   "bron": "The Verge",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
-   "trend_id": null
   }
  ],
  "trends": [

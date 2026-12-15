@@ -6,7 +6,15 @@
   <atom:link href="https://ai-leerlab.nl/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Tutorials, tools en korte uitleg om te leren werken met AI, voor docenten en studenten in het hoger onderwijs. Van Frits Coers.</description>
   <language>nl</language>
-  <lastBuildDate>Sat, 12 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Vacatures voor je studenten vinden zonder de regels van vacaturesites te overtreden</title>
+    <link>https://ai-leerlab.nl/leren/vacatures-voor-je-studenten-vinden-zonder-de-regels-van-linkedin-te-overtreden/</link>
+    <guid isPermaLink="true">https://ai-leerlab.nl/leren/vacatures-voor-je-studenten-vinden-zonder-de-regels-van-linkedin-te-overtreden/</guid>
+    <pubDate>Tue, 15 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Stages, afstudeeropdrachten en werk op hbo-niveau bij werkgevers in techniek en logistiek op één pagina. Zo heb ik hem gemaakt en dit liep ik tegen aan.</description>
+    <category>AI in de praktijk</category>
+  </item>
   <item>
     <title>Nieuwsoverzicht en nieuwsbrief voor docenten en studenten</title>
     <link>https://ai-leerlab.nl/leren/nieuwsoverzicht-en-nieuwsbrief-voor-docenten-en-studenten/</link>

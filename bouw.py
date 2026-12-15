@@ -4054,10 +4054,14 @@ def lees_vacatures(pad=None):
                     "plaats": _vac_tekst(v, "plaats", waar, of_niets=True), "sector": sector, "soort": soort,
                     "link": link, "geplaatst": _vac_datum(v, "geplaatst", waar),
                     "eerst_gezien": _vac_datum(v, "eerst_gezien", waar)})
-    # Nieuwste eerst op de datum uit de bron; zonder die datum op eerst_gezien (niet getoond), anders achteraan.
-    # Stabiel: bij gelijke datum de volgorde van de export.
-    uit.sort(key=lambda x: x["geplaatst"] or x["eerst_gezien"] or datetime.date.min, reverse=True)
-    return {"gemaakt": gemaakt, "vacatures": uit}
+    # Eerst de vacatures met een datum uit de bron, nieuwste bovenaan; daarna die zonder datum, op de dag dat ze voor
+    # het eerst gezien zijn (niet getoond), nieuwste eerst (klus 1776). Stabiel: bij gelijke datum de volgorde van de export.
+    uit.sort(key=lambda x: (x["geplaatst"] is not None, x["geplaatst"] or x["eerst_gezien"] or datetime.date.min), reverse=True)
+    # Optioneel: copyrightregels die een werkgever als voorwaarde stelt (klus 1776), zoals "© 2026 Abbott".
+    vermeldingen = d.get("vermeldingen", [])
+    if not isinstance(vermeldingen, list) or not all(isinstance(t, str) and t.strip() for t in vermeldingen):
+        raise VacatureFout("vermeldingen is geen lijst met tekst")
+    return {"gemaakt": gemaakt, "vacatures": uit, "vermeldingen": vermeldingen}
 
 
 def vacatures_url():
@@ -4183,6 +4187,10 @@ def bouw_vacatures():
         onbekend = ("\n  <p>Noemt de werkgever niet of het om een stage, een afstudeeropdracht of een baan gaat, dan staat er "
                     "<i>soort niet vermeld</i>. Zo'n vacature zie je onder Alles.</p>")
 
+    vermelding = ""
+    if n and VACATURES["vermeldingen"]:
+        vermelding = f'\n  <p>Voor overgenomen titels geldt: {esc(", ".join(VACATURES["vermeldingen"]))}.</p>'
+
     kop = f'{esc(c["kop"])} <mark>{esc(c["kop_mark"])}</mark>' if c.get("kop_mark") else esc(c["kop"])
     inhoud = f"""<section class="lijst-kop nw-kop-vlak" aria-labelledby="titel">
   <h1 id="titel">{kop}</h1>
@@ -4200,7 +4208,7 @@ def bouw_vacatures():
 
 <section class="nw-over" aria-labelledby="over-kop">
   <h2 id="over-kop">Hoe dit overzicht ontstaat</h2>
-  <p>Elke werkdag lezen we de vacaturepagina's van werkgevers in techniek en logistiek. We nemen alleen stages, afstudeeropdrachten en werk op hbo-niveau over, passend bij Technische Bedrijfskunde of Logistics Engineering, met de titel, de plaats en een link. De vacature zelf staat bij de werkgever: lees daar wat er gevraagd wordt en solliciteer daar.</p>{onbekend}
+  <p>Elke werkdag lezen we de vacaturepagina's van werkgevers in techniek en logistiek. We nemen alleen stages, afstudeeropdrachten en werk op hbo-niveau over, passend bij Technische Bedrijfskunde of Logistics Engineering, met de titel, de plaats en een link. De vacature zelf staat bij de werkgever: lees daar wat er gevraagd wordt en solliciteer daar.</p>{onbekend}{vermelding}
   <p class="ai-noot">Transparantie GenAI: de vacatures worden elke werkdag automatisch verzameld. Een vaste regel deelt ze in op de titel (stage, afstuderen of werk, en of het hbo-niveau is), aan de hand van een woordenlijst van het team. Er beoordeelt geen AI-model per vacature. De regel en deze pagina zijn samen met GenAI gemaakt; Frits Coers kiest de werkgevers en de woorden. Human-AI Agency Label: <a href="{LABELS_URL}">Co-Creator</a>.</p>
 </section>"""
 

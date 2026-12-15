@@ -1490,6 +1490,8 @@ a.alle, .serie-nav .label a { display: inline-flex; align-items: center; min-hei
 .vc-item .nw-kop { font-size: clamp(19px, 1.7vw, 21px); }
 /* Het laatste woord en de pijl blijven bij elkaar; alleen het binnenste woord krijgt de onderstreping. */
 .vc-item .nw-kop .slot { white-space: nowrap; background-image: none; }
+.vc-item .nw-kop { overflow-wrap: anywhere; }   /* een heel lang woord breekt af (klus 1776) */
+.vc-item .nw-kop .slot { display: inline-block; max-width: 100%; white-space: normal; }   /* laatste woord en pijl blijven samen */
 .vc-plaats { font: 600 17px/1.4 var(--sans); color: var(--diepgroen); overflow-wrap: anywhere; }
 .vc-plaats .geen { font-weight: 500; color: var(--tekst-zacht); }
 .vc-datum { font: 500 15px/1.4 var(--sans); color: var(--tekst-zacht); }

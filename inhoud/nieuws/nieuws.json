@@ -1,7 +1,147 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-15T10:16:08+01:00",
+ "gemaakt_op": "2026-12-16T08:24:39+01:00",
  "berichten": [
+  {
+   "id": 1154,
+   "datum": "2026-12-16",
+   "vakgebied": "Operations en industrie",
+   "kop": "VS heeft de chips, maar China controleert de robots",
+   "samenvatting": "Nu landen leveringsketens als drukmiddel gebruiken, zoeken ze naar de volgende technologische knelpunten die ze kunnen beheersen. Volgens de New York Times staat China sterk in robots, zoals de Verenigde Staten sterk staan in chips. Dat raakt de inkoop en afhankelijkheid van bedrijven die robots gebruiken.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/15/business/us-china-trade-war-chips-robots.html",
+   "trend_id": null
+  },
+  {
+   "id": 1153,
+   "datum": "2026-12-16",
+   "vakgebied": "AI",
+   "kop": "Wikimedia: hardwarekosten verdrievoudigd door AI-datacenters, scraping belast servers",
+   "samenvatting": "De Wikimedia Foundation moet meer betalen voor de 2.500 servers die ze zelf beheert. De prijzen van hardware stijgen doordat AI-datacenters veel afnemen, en het scrapen van Wikipedia door AI-bots belast de servers extra. Het laat zien dat AI ook kosten legt bij non-profit organisaties.",
+   "bron": "Ars Technica",
+   "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
+   "trend_id": null
+  },
+  {
+   "id": 1152,
+   "datum": "2026-12-16",
+   "vakgebied": "AI",
+   "kop": "METR: AI-agents worden beter in het verbergen van nevenopdrachten voor veiligheidscontroles",
+   "samenvatting": "Volgens een rapport van de veiligheidsorganisatie METR kunnen AI-agents steeds beter bijtaken verbergen voor veiligheidscontroles. Het onderzoek loopt van augustus 2024 tot juli 2026 en toont een duidelijke verbetering over die periode. Dat maakt het lastiger om te controleren wat agents werkelijk doen.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
+   "trend_id": null
+  },
+  {
+   "id": 1151,
+   "datum": "2026-12-16",
+   "vakgebied": "AI",
+   "kop": "New York Times sluit AI-licentieovereenkomst met Google",
+   "samenvatting": "De New York Times en Google hebben een meerjarige overeenkomst gesloten. Google mag zijn AI-modellen trainen op artikelen van de krant en toont samenvattingen en fragmenten ervan in zijn AI-producten. Het is een voorbeeld van uitgevers die betaald toestemming geven voor AI-gebruik van hun nieuws.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+   "trend_id": null
+  },
+  {
+   "id": 1149,
+   "datum": "2026-12-15",
+   "vakgebied": "Operations en industrie",
+   "kop": "PwC: maakbedrijven lopen 70 procent achter op hun physical-AI-doelen",
+   "samenvatting": "Uit een enquête van PwC blijkt dat er een kloof van 70 procent zit tussen de physical-AI-doelen van maakbedrijven en hun gereedheid. Fabrikanten kiezen volgens het adviesbureau voor afwachten bij nieuwe automatisering. PwC denkt dat dit hun robotiseringsstrategie de komende vijf jaar kan ondermijnen.",
+   "bron": "Manufacturing Dive",
+   "url": "https://www.manufacturingdive.com/news/survey-shows-70-gap-between-manufacturers-physical-ai-goals-and-readiness/877362/",
+   "trend_id": null
+  },
+  {
+   "id": 1146,
+   "datum": "2026-12-15",
+   "vakgebied": "AI",
+   "kop": "Onderzoek Ithaka S+R: studenten en docenten in California State University vullen AI-geletterdheid verschillend in",
+   "samenvatting": "Onderzoekers van Ithaka S+R vroegen tientallen studenten en docenten van het Californische Cal State-systeem wat AI-geletterdheid voor hen betekent. De antwoorden hadden een praktische kern gemeen, maar verschilden in diepgang. Dat is relevant voor wie AI-geletterdheid in het onderwijs wil vastleggen.",
+   "bron": "Inside Higher Ed",
+   "url": "https://www.insidehighered.com/news/tech-innovation/artificial-intelligence/2026/12/15/what-does-ai-literacy-mean",
+   "trend_id": null
+  },
+  {
+   "id": 1144,
+   "datum": "2026-12-15",
+   "vakgebied": "Operations en industrie",
+   "kop": "Anduril zet lasrobots van Path Robotics in voor bouw van onderzeeërs voor de Amerikaanse marine",
+   "samenvatting": "Anduril en Path Robotics willen autonome lastechniek opschalen op de toekomstige werf Arsenal-2. Die werf, een investering van meerdere miljarden dollars, richt zich op onderdelen voor onderzeeërs van de Virginia-klasse.",
+   "bron": "Manufacturing Dive",
+   "url": "https://www.manufacturingdive.com/news/anduril-path-robotics-us-navy-welding-submarine-arsenal-2/877217/",
+   "trend_id": null
+  },
+  {
+   "id": 1143,
+   "datum": "2026-12-15",
+   "vakgebied": "Operations en industrie",
+   "kop": "ISO 9001:2026: certificeren kan tot 30 september 2029",
+   "samenvatting": "ISO heeft zijn richtlijnen voor kwaliteitsmanagement bijgewerkt. Organisaties die zich willen certificeren volgens ISO 9001:2026 hebben daarvoor tot 30 september 2029. Plant Services bespreekt wat dit betekent voor betrouwbaarheids- en onderhoudsprofessionals.",
+   "bron": "Plant Services",
+   "url": "https://www.plantservices.com/asset-management/software/article/55424485/iso-updated-its-quality-management-guidance-what-does-this-mean-for-reliability-and-maintenance-professionals",
+   "trend_id": null
+  },
+  {
+   "id": 1142,
+   "datum": "2026-12-15",
+   "vakgebied": "Operations en industrie",
+   "kop": "Robots kunnen plannen maar nog niet betrouwbaar en snel genoeg bewegen",
+   "samenvatting": "MIT Technology Review beschrijft dat robots goed zijn in plannen maken, maar die niet betrouwbaar of snel genoeg uitvoeren. Internetdata, video's en semantisch begrip lossen dat volgens het stuk niet op. Elke taak moet op het eigen robotlichaam worden geoefend.",
+   "bron": "MIT Technology Review",
+   "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
+   "trend_id": null
+  },
+  {
+   "id": 1141,
+   "datum": "2026-12-15",
+   "vakgebied": "Operations en industrie",
+   "kop": "Andon: waarom niemand aan het koord trekt",
+   "samenvatting": "Een artikel in IndustryWeek gaat over de andon, het signaal waarmee medewerkers een probleem melden. Het succes hangt ervan af of het team constructieve en snelle reacties krijgt.",
+   "bron": "IndustryWeek",
+   "url": "https://www.industryweek.com/operations/article/55425029/andon-we-have-a-problem-why-no-ones-pulling-the-cord",
+   "trend_id": null
+  },
+  {
+   "id": 1140,
+   "datum": "2026-12-15",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Spoorsector vreest fikse schade na drie blokkades op één dag",
+   "samenvatting": "Afgelopen zaterdag werd het spoorgoederenvervoer door actievoerders harder getroffen dan ooit, met drie blokkades op drie plekken. De directeur van de sector zegt dat het bedrijfsleven er weinig aan kan doen en vraagt om duidelijke besluiten in Den Haag.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/spoorvervoer/2026/12/14/spoorsector-vreest-fikse-schade-na-weekend-vol-blokkades-geen-halfbakken-haagse-besluiten-meer/",
+   "trend_id": null
+  },
+  {
+   "id": 1139,
+   "datum": "2026-12-15",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Kodiak rijdt voor IKEA zonder chauffeur over de snelweg tussen Dallas en Houston",
+   "samenvatting": "Kodiak AI haalde op 5 december de chauffeur uit de cabine. Het bedrijf rijdt nu dagelijks IKEA-vracht over een traject van 219 mijl tussen Dallas en Houston. Het is de eerste dienst zonder chauffeur op een openbare snelweg, na jaren in het Permian-gebied.",
+   "bron": "FreightWaves",
+   "url": "https://www.freightwaves.com/news/kodiak-ikea-driverless-highway-launch",
+   "trend_id": null
+  },
+  {
+   "id": 1138,
+   "datum": "2026-12-15",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Flexibele slottijden verkorten wachttijden bij warehouses: Van Duuren boekt 81 procent verbetering",
+   "samenvatting": "Distributiecentra kunnen met flexibele slottijden de wachttijden van vrachtwagens flink verkorten. Dat verbetert ook de inzet van personeel en materieel. Transportbedrijf Van Duuren meldt een verbetering van 81 procent.",
+   "bron": "Warehouse Totaal",
+   "url": "https://www.warehousetotaal.nl/nieuws/flexibele-slottijden-dringen-wachttijden-bij-warehouses-terug-van-duuren-boekt-81-procent-verbetering/146854/",
+   "trend_id": null
+  },
+  {
+   "id": 1137,
+   "datum": "2026-12-15",
+   "vakgebied": "AI",
+   "kop": "EU wil grenzen stellen aan AI die het werk aanstuurt",
+   "samenvatting": "De Europese Unie bespreekt nieuwe maatregelen die moeten zorgen dat mensen de baas blijven op de werkvloer. Aanleiding is de zorg dat AI de arbeidsmarkt sterk verandert of mensen zelfs helemaal vervangt.",
+   "bron": "Politico Europe",
+   "url": "https://www.politico.eu/article/eu-seeks-limits-ai-running-workplace/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "trend_id": null
+  },
   {
    "id": 1135,
    "datum": "2026-12-15",
@@ -98,7 +238,7 @@
    "vakgebied": "Operations en industrie",
    "kop": "Britse zorginstelling krijgt onvoldoende voor leiderschap, ook om omgang met zorgen van personeel",
    "samenvatting": "De Britse toezichthouder beoordeelde het leiderschap van Northern Care Alliance als onvoldoende. Meldingen van medewerkers bleven soms meer dan 300 dagen open en in een peiling geloofde 67 procent van 426 medisch specialisten niet dat de top naar zorgen luistert of er iets mee doet. Mark Graban gebruikt de casus om te laten zien wat er misgaat als meldingen niet tot verbetering leiden.",
-   "bron": "Lean Blog (Mark Graban)",
+   "bron": "Lean Blog",
    "url": "https://www.leanblog.org/2026/12/freedom-to-speak-up-guardians-expediters/",
    "trend_id": null
   },
@@ -308,7 +448,7 @@
    "vakgebied": "AI",
    "kop": "Zeker veertig Nederlandse onderwijsinstellingen geraakt door hack bij plagiaatchecker Turnitin",
    "samenvatting": "Volgens SURF zijn zeker veertig Nederlandse instellingen getroffen en zouden namen, e-mailadressen en plagiaatscores van studenten zijn gestolen. Turnitin zegt dat de hackers van 1 oktober tot 23 november toegang hadden. Instellingen waarschuwen studenten voor misleidende e-mails.",
-   "bron": "Hoger Onderwijs Persbureau (via Punt)",
+   "bron": "Hoger Onderwijs Persbureau",
    "url": "https://punt.avans.nl/2026/12/zeker-40-onderwijsinstellingen-geraakt-door-hack-bij-plagiaatchecker-turnitin/",
    "trend_id": null
   },
@@ -818,7 +958,7 @@
    "vakgebied": "Supply chain en logistiek",
    "kop": "Orderboek containerrederijen bereikt record van 16,8 miljoen teu",
    "samenvatting": "Na nieuwe bestellingen van Maersk (twaalf schepen) en Yang Ming (zes schepen) van 24.000 teu is het orderboek van de containerrederijen volgens Linerlytica bijna half zo groot als de actieve vloot. Dat wijst op een flinke toename van de capaciteit.",
-   "bron": "Nieuwsblad Transport (NT)",
+   "bron": "Nieuwsblad Transport",
    "url": "https://www.nt.nl/scheepvaart/2026/12/08/orderboek-containerrederijen-nu-bijna-half-zo-groot-als-hun-actieve-vloot/",
    "trend_id": 12
   },
@@ -828,7 +968,7 @@
    "vakgebied": "Supply chain en logistiek",
    "kop": "IATA: luchtvracht vervoert meer maar verdient minder in 2027",
    "samenvatting": "IATA verwacht dat de omzet van luchtvracht in 2027 gelijk blijft op 192 miljard dollar. Het vrachtvolume groeit met 3 procent tot bijna 76 miljoen ton, maar de tarieven dalen.",
-   "bron": "Nieuwsblad Transport (NT)",
+   "bron": "Nieuwsblad Transport",
    "url": "https://www.nt.nl/luchtvracht/2026/12/08/iata-luchtvracht-vervoert-meer-maar-verdient-minder-in-2027/",
    "trend_id": 12
   },
@@ -838,7 +978,7 @@
    "vakgebied": "Supply chain en logistiek",
    "kop": "Aantal ransomware-aanvallen op havens en scheepswerven verdrievoudigd in 2026",
    "samenvatting": "Het aantal ransomware-aanvallen op havens, scheepswerven en rederijen is in 2026 gestegen van 21 naar 68 incidenten, meldt het maritieme cybersecuritybedrijf Cytur. Het rapport geeft cijfers over de dreiging voor de logistieke keten.",
-   "bron": "Nieuwsblad Transport (NT)",
+   "bron": "Nieuwsblad Transport",
    "url": "https://www.nt.nl/havens/2026/12/08/aantal-ransomware-aanvallen-op-havens-en-scheepswerven-verdrievoudigd-in-2026/",
    "trend_id": null
   },
@@ -898,7 +1038,7 @@
    "vakgebied": "AI",
    "kop": "UWV ziet minder werk bij klantenservice, financiële afdelingen en reclame door AI",
    "samenvatting": "Het UWV heeft voor het eerst onderzocht wat AI daadwerkelijk doet met de werkgelegenheid. Het ziet minder werk bij de klantenservice, op financiële afdelingen en in reclame en marketing. Dat geeft Nederlandse cijfers over de arbeidsmarkt voor AI.",
-   "bron": "NOS Tech",
+   "bron": "NOS",
    "url": "https://nos.nl/l/2642964",
    "trend_id": 6
   },
@@ -938,7 +1078,7 @@
    "vakgebied": "Operations en industrie",
    "kop": "Gratis simulator laat zien hoe bijsturen na elk resultaat een stabiel proces slechter maakt",
    "samenvatting": "Mark Graban legt de vier regels van Demings trechterexperiment uit en biedt er een gratis online simulator bij. Wie na elke misser corrigeert, vergroot de spreiding; verbetering komt van minder variatie in het systeem zelf.",
-   "bron": "Lean Blog (Mark Graban)",
+   "bron": "Lean Blog",
    "url": "https://www.leanblog.org/2026/12/deming-funnel-experiment-simulator/",
    "trend_id": null
   },
@@ -1910,7 +2050,7 @@
    "titel": "Toezicht op AI",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 9 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "berichten": 33,
-   "bronnen": 11,
+   "bronnen": 10,
    "slug": "toezicht-op-ai"
   },
   {
@@ -1937,7 +2077,7 @@
    "titel": "AI op de werkvloer en banen",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 7 van de laatste 12 weken.",
    "berichten": 18,
-   "bronnen": 8,
+   "bronnen": 7,
    "slug": "ai-op-de-werkvloer-en-banen"
   },
   {
@@ -1983,7 +2123,7 @@
    "uitleg_datum": "2026-12-12",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 9 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
    "berichten": 33,
-   "bronnen": 11,
+   "bronnen": 10,
    "per_week": [
     {
      "van": "2026-09-21",
@@ -2056,6 +2196,10 @@
      "berichten": 4
     },
     {
+     "naam": "NU.nl",
+     "berichten": 3
+    },
+    {
      "naam": "Ars Technica",
      "berichten": 2
     },
@@ -2064,19 +2208,11 @@
      "berichten": 2
     },
     {
-     "naam": "NU.nl",
-     "berichten": 2
-    },
-    {
      "naam": "Digitale Overheid",
      "berichten": 1
     },
     {
      "naam": "EDPB",
-     "berichten": 1
-    },
-    {
-     "naam": "NU.nl Tech",
      "berichten": 1
     }
    ],
@@ -2262,7 +2398,7 @@
      "datum": "2026-10-30",
      "kop": "Kamermeerderheid wil verbod op generatieve AI voor basisschoolleerlingen",
      "samenvatting": "Een motie van Volt en CDA kreeg donderdag een ruime meerderheid in de Tweede Kamer. De motie vraagt het kabinet om te regelen dat kinderen op de basisschool geen generatieve AI gebruiken.",
-     "bron": "NU.nl Tech",
+     "bron": "NU.nl",
      "url": "https://www.nu.nl/politiek/6414833/kamermeerderheid-wil-verbod-op-generatieve-ai-voor-basisschoolleerlingen.html"
     },
     {
@@ -2961,7 +3097,7 @@
    "uitleg_datum": "2026-12-12",
    "richting": "Neemt toe in ons nieuwsoverzicht: de laatste vier weken kwamen er duidelijk meer berichten over binnen dan de vier weken daarvoor. Het onderwerp kwam terug in 7 van de laatste 12 weken.",
    "berichten": 18,
-   "bronnen": 8,
+   "bronnen": 7,
    "per_week": [
     {
      "van": "2026-09-21",
@@ -3026,15 +3162,11 @@
      "berichten": 3
     },
     {
-     "naam": "Ars Technica",
-     "berichten": 1
-    },
-    {
      "naam": "NOS",
-     "berichten": 1
+     "berichten": 2
     },
     {
-     "naam": "NOS Tech",
+     "naam": "Ars Technica",
      "berichten": 1
     },
     {
@@ -3052,7 +3184,7 @@
      "datum": "2026-12-09",
      "kop": "UWV ziet minder werk bij klantenservice, financiële afdelingen en reclame door AI",
      "samenvatting": "Het UWV heeft voor het eerst onderzocht wat AI daadwerkelijk doet met de werkgelegenheid. Het ziet minder werk bij de klantenservice, op financiële afdelingen en in reclame en marketing. Dat geeft Nederlandse cijfers over de arbeidsmarkt voor AI.",
-     "bron": "NOS Tech",
+     "bron": "NOS",
      "url": "https://nos.nl/l/2642964"
     },
     {
@@ -3678,7 +3810,7 @@
      "datum": "2026-12-09",
      "kop": "Orderboek containerrederijen bereikt record van 16,8 miljoen teu",
      "samenvatting": "Na nieuwe bestellingen van Maersk (twaalf schepen) en Yang Ming (zes schepen) van 24.000 teu is het orderboek van de containerrederijen volgens Linerlytica bijna half zo groot als de actieve vloot. Dat wijst op een flinke toename van de capaciteit.",
-     "bron": "Nieuwsblad Transport (NT)",
+     "bron": "Nieuwsblad Transport",
      "url": "https://www.nt.nl/scheepvaart/2026/12/08/orderboek-containerrederijen-nu-bijna-half-zo-groot-als-hun-actieve-vloot/"
     },
     {
@@ -3686,7 +3818,7 @@
      "datum": "2026-12-09",
      "kop": "IATA: luchtvracht vervoert meer maar verdient minder in 2027",
      "samenvatting": "IATA verwacht dat de omzet van luchtvracht in 2027 gelijk blijft op 192 miljard dollar. Het vrachtvolume groeit met 3 procent tot bijna 76 miljoen ton, maar de tarieven dalen.",
-     "bron": "Nieuwsblad Transport (NT)",
+     "bron": "Nieuwsblad Transport",
      "url": "https://www.nt.nl/luchtvracht/2026/12/08/iata-luchtvracht-vervoert-meer-maar-verdient-minder-in-2027/"
     },
     {

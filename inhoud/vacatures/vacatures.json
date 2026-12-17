@@ -1,7 +1,18 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-16T08:24:39+01:00",
+ "gemaakt_op": "2026-12-17T11:48:04+01:00",
  "vacatures": [
+  {
+   "id": "v-460cf5809f",
+   "titel": "Transportplanner Van Triest CirQlar",
+   "werkgever": "ForFarmers",
+   "plaats": "Hoogeveen",
+   "sector": "food-productie",
+   "soort": "werk",
+   "link": "https://www.werkenbijforfarmers.nl/vacatures/transportplanner-van-triest-cirqlar",
+   "geplaatst": "2026-12-16",
+   "eerst_gezien": "2026-12-17"
+  },
   {
    "id": "v-820eebcfed",
    "titel": "Business Intelligence Specialist",
@@ -10,17 +21,6 @@
    "sector": "food-productie",
    "soort": "werk",
    "link": "https://www.werkenbijzwanenberg.nl/vacatures/394240-business-intelligence-specialist/",
-   "geplaatst": "2026-12-07",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-f82da9cffe",
-   "titel": "Stage Fysische Stabiliteit Pellet",
-   "werkgever": "ForFarmers",
-   "plaats": "Lochem",
-   "sector": "food-productie",
-   "soort": "stage",
-   "link": "https://www.werkenbijforfarmers.nl/vacatures/stage-fysische-stabiliteit-pellet",
    "geplaatst": "2026-12-07",
    "eerst_gezien": "2026-12-11"
   },
@@ -124,17 +124,6 @@
    "eerst_gezien": "2026-12-11"
   },
   {
-   "id": "v-37ee806536",
-   "titel": "Cost & Proposal Engineer",
-   "werkgever": "Wagenborg Nedlift",
-   "plaats": "Hengelo",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://nedlift.careersatwagenborg.com/o/cost-proposal-engineer",
-   "geplaatst": "2026-10-12",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
    "id": "v-d0d66efd26",
    "titel": "(Junior) Tekenaar / Engineer",
    "werkgever": "Suplacon",
@@ -199,6 +188,17 @@
    "link": "https://gmmluchttechniek.nl/vacatures/stage-hbo/",
    "geplaatst": "2026-06-24",
    "eerst_gezien": "2026-12-11"
+  },
+  {
+   "id": "v-52420d8e13",
+   "titel": "Solution IVVQ Engineer",
+   "werkgever": "Thales Nederland",
+   "plaats": "Hengelo",
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://werkenbijthales.nl/vacatures/solution-ivvq-engineer-r0351782.html",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-17"
   },
   {
    "id": "v-276f5630f1",

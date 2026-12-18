@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-18T10:53:45+01:00",
+ "gemaakt_op": "2026-12-18T14:21:56+01:00",
  "berichten": [
   {
    "id": 1207,
@@ -1981,16 +1981,6 @@
    "bron": "The Verge",
    "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
    "trend_id": 5
-  },
-  {
-   "id": 943,
-   "datum": "2026-12-04",
-   "vakgebied": "Operations en industrie",
-   "kop": "Medewerkers Vynova Beek probeerden herstart van pvc-fabriek te blokkeren vanwege veiligheidszorgen",
-   "samenvatting": "Een groep huidige en oud-medewerkers van Vynova op Chemelot vroeg de Omgevingsdienst Zuid-Limburg anoniem om de herstart van de pvc-fabriek tegen te houden. Zij wijzen op ernstige veiligheidsrisico's en mogelijke overtredingen van milieuregels. De omgevingsdienst wijst het verzoek af omdat het anoniem is ingediend, maar gaat de meldingen wel onderzoeken.",
-   "bron": "Industrielinqs",
-   "url": "https://www.industrielinqs.nl/chemie/2026/12/groep-medewerkers-vynova-beek-probeerde-heropstart-fabriek-te-blokkeren-om-veiligheid/",
-   "trend_id": null
   }
  ],
  "trends": [
@@ -2066,11 +2056,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "Toezicht op AI gaat over de regels voor AI en de instanties die controleren of organisaties zich daaraan houden. Voorbeelden zijn de Europese AI-verordening en de Autoriteit Persoonsgegevens.",
-    "Sinds 2 december verbiedt de AI-verordening AI-systemen die zonder toestemming intieme beelden van herkenbare personen maken. In Nederland is een proefomgeving geopend waar ontwikkelaars begeleiding van toezichthouders krijgen. Landen kiezen verschillend: Australië voert een meldplicht voor incidenten in, terwijl een Britse minister verplichte tests van AI-modellen afwijst.",
-    "Werk je met AI in een opdracht, stage of baan, ga dan na welke regels gelden. De chatbotleidraad van de Autoriteit Persoonsgegevens en de ACM geldt bijvoorbeeld ook voor onderwijsinstellingen."
+    "Toezicht op AI gaat over de regels voor AI en over wie controleert of bedrijven en organisaties zich daaraan houden.",
+    "Het Europese verbod op AI die zonder toestemming naaktbeelden maakt is ingegaan. In Nederland oefenen organisaties met een grondrechtenbeoordeling en is een AI-sandbox geopend. In de VS klagen staten AI-bedrijven aan, terwijl de Britse minister een nieuwe wet afwijst.",
+    "Als student of docent kun je te maken krijgen met deze regels wanneer je organisatie AI inzet, bijvoorbeeld een chatbot voor klanten. De AP en ACM hebben daarvoor een eerste leidraad gepubliceerd. Kijk dus niet alleen of een toepassing werkt, maar ook of ze mag en wie verantwoordelijk is."
    ],
-   "uitleg_datum": "2026-12-12",
+   "uitleg_datum": "2026-12-18",
    "richting": "Toezicht op AI wordt praktischer: naast verboden komen er begeleiding en proeven waarmee organisaties de regels leren toepassen.",
    "berichten": 36,
    "bronnen": 12,
@@ -2472,11 +2462,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "AI wordt gebruikt om computersystemen aan te vallen, maar ook om zwakke plekken te vinden en te herstellen.",
-    "Organisaties melden aanvallen met AI-hulpmiddelen, zoals DoorDash. Ook bij het Nederlandse DIVD is ingebroken, waarschijnlijk door zelfstandig werkende AI-agents. Volgens de NCTV blijft de weerbaarheid van Nederlandse organisaties achter bij de groeiende dreiging. Google en Anthropic geven bedrijven minder tijd om gemelde fouten te herstellen.",
-    "Als student of docent bedrijfskunde of logistiek kun je cyberveiligheid meenemen in je kijk op processen. Vraag bij een organisatie hoe snel updates worden doorgevoerd en hoe het werk doorgaat als systemen uitvallen. De Nederlandsche Bank pleit voor oefeningen met zulke uitval."
+    "Deze trend gaat over AI als hulpmiddel bij cyberaanvallen en bij de verdediging ertegen.",
+    "Aanvallen die met AI in verband worden gebracht troffen onder meer uitkeringssystemen in de VS en winkels en banken in Australië. In Nederland is bij het DIVD ingebroken, volgens extern onderzoek met AI-agents. Regeringsleiders en DNB maken zich zorgen, ook over de toekomst van versleuteling.",
+    "Als je een bedrijfsproces of keten ontwerpt, moet je rekening houden met uitval door een aanval. Denk na over hoe het werk doorgaat als systemen plat liggen, wie dan beslist en hoe snel kwetsbaarheden worden hersteld. DNB pleit ervoor zulke situaties te oefenen."
    ],
-   "uitleg_datum": "2026-12-12",
+   "uitleg_datum": "2026-12-18",
    "richting": "Sterke hackvaardigheden komen ook in vrij beschikbare AI-modellen, waardoor overheden en banken onder druk staan hun verdediging te versterken.",
    "berichten": 36,
    "bronnen": 11,
@@ -2874,11 +2864,11 @@
    "vakgebied": "Supply chain en logistiek",
    "actief": true,
    "uitleg": [
-    "Deze trend gaat over de inzet van robots, drones, zelfrijdende vrachtwagens en AI-software in magazijnen en transport.",
-    "Bedrijven investeren in automatisering: Walmart legt er 6 miljard dollar voor vast en bij PostNL in Nieuwegein sorteren robots kleine pakketten. Tegelijk blijkt uit onderzoek van MIT en Mecalux dat de financiële baten moeilijk aan te tonen zijn. Ook gebrek aan vertrouwen remt het gebruik van AI.",
-    "Je krijgt in de logistiek waarschijnlijk te maken met processen waarin mensen en machines samenwerken. Let in opdrachten op de kwaliteit van gegevens, de kosten en opbrengsten en de gevolgen voor personeel. Logistieke bedrijven noemen correcte data een voorwaarde."
+    "Automatisering en AI in de logistiek omvat robots in magazijnen, drones voor voorraadtelling en vrachtwagens zonder chauffeur.",
+    "Bedrijven investeren veel. Reebok en GXO zetten in Roermond robots in, PostNL laat robots pakketten sorteren en Kodiak rijdt zonder chauffeur voor IKEA in Texas. Tegelijk blijkt uit onderzoek van MIT en Mecalux dat het rendement lastig is aan te tonen.",
+    "Voor jou is dit lesstof over investeringskeuzes. Vraag bij elke casus wat het probleem is, wat de oplossing kost, welke data nodig zijn en wat het betekent voor het personeel. Volgens Nederlands onderzoek van het KiM veranderen zelfrijdende trucks in Europa voorlopig weinig."
    ],
-   "uitleg_datum": "2026-12-12",
+   "uitleg_datum": "2026-12-18",
    "richting": "AI en robots komen in steeds meer logistieke taken, maar grootschalige inzet in transport is nog beperkt.",
    "berichten": 22,
    "bronnen": 8,
@@ -3152,11 +3142,11 @@
    "vakgebied": "Operations en industrie",
    "actief": true,
    "uitleg": [
-    "Humanoïde robots hebben een vorm die op die van een mens lijkt. Physical AI is AI die machines en robots aanstuurt in de fysieke wereld.",
-    "Bedrijven testen humanoïden in de praktijk, zoals Bleckmann in distributiecentra en Boston Dynamics bij een halfgeleiderfabrikant. Er zijn ook tegenvallers: de Franse robotmaker Enchanted Tools is in liquidatie. Daarnaast beperkt China de export van robots en onderdelen, wat toeleveringsketens kan verstoren.",
-    "Voor jou als student of docent is dit een onderwerp om kritisch te beoordelen. Kijk of een robot al productief werkt of nog in een test zit, welke gegevens en systeemkoppelingen nodig zijn en van welke leveranciers een bedrijf afhankelijk wordt."
+    "Humanoïde robots lijken qua vorm op mensen. Physical AI is AI die machines in de echte wereld laat waarnemen en handelen.",
+    "Er gaat veel geld naar en bedrijven testen robots in fabrieken en magazijnen. Toch bewegen robots volgens MIT Technology Review nog niet betrouwbaar en snel genoeg. China beperkt de export van robots en onderdelen, en sommige robotbedrijven hebben geldproblemen.",
+    "Als je nadenkt over robotisering, kijk dan verder dan de demonstratiefilmpjes. Beoordeel of de taak geschikt is, of je data en koppelingen op orde zijn, wie het onderhoud doet en van welke leveranciers en landen je afhankelijk wordt."
    ],
-   "uitleg_datum": "2026-12-12",
+   "uitleg_datum": "2026-12-18",
    "richting": "Robotica trekt veel investeringen en overnames aan, terwijl exportbeperkingen de toelevering van onderdelen onzekerder maken.",
    "berichten": 19,
    "bronnen": 8,
@@ -3406,9 +3396,9 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "AI-agents zijn programma's die namens mensen of bedrijven handelingen uitvoeren, zoals zoeken, reserveren, bestellen, betalen of documenten aanpassen.",
-    "Volgens een rapport kwam in het derde kwartaal van 2026 5,3 procent van het verkeer op zakelijke websites van AI-agents, tegen 0,1 procent in het eerste kwartaal. Bedrijven reageren verschillend: Walmart laat agents toe, terwijl United Airlines en Amazon ze weren. Ook over aansprakelijkheid en verzekering bestaan vragen.",
-    "Bij het ontwerpen van processen, webwinkels of marketing moet je er rekening mee houden dat de bezoeker of koper een agent kan zijn. Bedenk dan wat die mag doen, wie dat controleert en wie verantwoordelijk is voor fouten."
+    "AI-agents zijn programma's die zelfstandig taken uitvoeren, zoals reserveren, bestellen, betalen of documenten aanpassen.",
+    "Agents verschijnen in kantoorsoftware en winkels, en Cloudflare meldt dat geautomatiseerd verkeer het menselijke verkeer overtreft. Tegelijk blokkeren sommige bedrijven agents, krijgen restaurants onjuiste reserveringen en is aansprakelijkheid onduidelijk.",
+    "In een bedrijfsproces kan je klant of leverancier straks een agent zijn. Bedenk dan welke handelingen je toestaat, waar een mens moet goedkeuren, welke uitgavenlimiet geldt en wie betaalt als het misgaat. Kijk ook kritisch naar cijfers van aanbieders over hun eigen producten."
    ],
    "uitleg_datum": "2026-12-18",
    "richting": "Bedrijven gaan hun systemen en websites inrichten op AI-agents, en aanbieders werken aan standaarden om die agents te laten samenwerken.",
@@ -3652,9 +3642,9 @@
    "vakgebied": "Supply chain en logistiek",
    "actief": true,
    "uitleg": [
-    "Wegvervoerders hebben te maken met hoge en wisselende kosten, vooral voor diesel en personeel. Die kosten kunnen ze niet altijd eenvoudig doorberekenen aan klanten.",
-    "Panteia berekende dat de kosten van wegvervoer in 2026 met 6,2 tot 11,5 procent zijn gestegen. In het voorlopige cao-akkoord gaan de lonen begin 2027 met 4 procent omhoog. De dieselprijs daalde in november, maar het Internationaal Energieagentschap verwacht tot ver in 2027 een krap aanbod. In de eerste helft van 2026 gingen meer Nederlandse wegtransportbedrijven failliet.",
-    "Bij het inkopen of plannen van transport moet je rekening houden met hogere tarieven en mogelijk uitvallende vervoerders. Leer kosten onderbouwen, want klanten vragen daar vaker om."
+    "Kostendruk in wegtransport gaat over de stijging van kosten zoals diesel en lonen, en de gevolgen voor vervoerders en hun klanten.",
+    "Diesel was lang duur en is daarna in prijs gedaald, maar het voorlopige cao-akkoord verhoogt de lonen begin volgend jaar met 4 procent. In Nederland en België gingen veel transportbedrijven failliet en in Duitsland is het aantal wegvervoerders sterk gedaald.",
+    "Voor je lessen en projecten is dit een casus over kostprijs en tarieven. Reken na hoe brandstof en loon doorwerken in de prijs per rit, en wat er gebeurt met een keten als een vervoerder wegvalt. Klanten vragen vaker om onderbouwing van hogere tarieven."
    ],
    "uitleg_datum": "2026-12-18",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 10 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
@@ -3874,9 +3864,9 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "Opleidingen bekijken opnieuw wat studenten moeten leren, hoe zij leren en hoe je toetst wat zij zelf kunnen, nu generatieve AI veel werk kan overnemen.",
-    "De OESO stelt dat ingeleverd werk minder betrouwbaar laat zien wat een student kan. Sommige Australische universiteiten voegen daarom mondelinge onderdelen toe aan scripties. Onderzoekers wijzen erop dat docenten toerusting nodig hebben om met AI in toetsing om te gaan.",
-    "Als student kun je verwachten dat je vaker moet uitleggen hoe je tot een antwoord kwam en of je je eigen werk begrijpt. Als docent is het zinvol om opdrachten en toetsen te controleren: laten ze nog zien wat de student zelf kan?"
+    "Deze trend gaat over het aanpassen van onderwijs en toetsing nu studenten met AI studeren.",
+    "Generatieve AI maakt ingeleverd werk minder betrouwbaar als bewijs van wat een student kan, stelt de OESO. Instellingen zoeken oplossingen, zoals mondelinge toetsing, andere opdrachten en AI-coaches die studenten zelf laten nadenken. Onderzoekers vinden dat docenten hierin niet alleen mogen staan.",
+    "Als student moet je kunnen laten zien dat je je eigen werk begrijpt en zelf een goede vraag kunt stellen. Als docent is het zinvol om met collega's te bespreken wat een toets werkelijk meet, welk AI-gebruik past en welke ondersteuning jullie daarvoor nodig hebben."
    ],
    "uitleg_datum": "2026-12-18",
    "richting": "De aandacht gaat van het gebruik van AI door studenten naar de vraag wat zij zelf moeten leren en wat instellingen moeten regelen, zodat dit niet alleen bij docenten ligt.",
@@ -4363,8 +4353,8 @@
     "Bij vestigingskeuzes en investeringen kun je dit als praktijkvoorbeeld gebruiken. Een project hangt af van meer dan geld en techniek: ook stroomaansluiting, vergunningen en steun van de omgeving tellen mee. Dat is relevant voor je analyse van risico's en belanghebbenden."
    ],
    "uitleg_datum": "2026-12-12",
-   "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 7 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
-   "berichten": 13,
+   "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 8 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
+   "berichten": 14,
    "bronnen": 5,
    "per_week": [
     {
@@ -4413,7 +4403,7 @@
     },
     {
      "van": "2026-12-11",
-     "berichten": 0
+     "berichten": 1
     }
    ],
    "bronnenlijst": [
@@ -4422,11 +4412,11 @@
      "berichten": 7
     },
     {
-     "naam": "The New York Times",
-     "berichten": 2
+     "naam": "The Verge",
+     "berichten": 3
     },
     {
-     "naam": "The Verge",
+     "naam": "The New York Times",
      "berichten": 2
     },
     {
@@ -4439,6 +4429,14 @@
     }
    ],
    "gekoppeld": [
+    {
+     "id": 1107,
+     "datum": "2026-12-13",
+     "kop": "OpenAI publiceert cijfers over stroom- en waterverbruik van ChatGPT",
+     "samenvatting": "Volgens OpenAI kost een mediane vraag aan ChatGPT 0,33 wattuur. The Verge wijst erop dat een cijfer per vraag niet laat zien wat datacenters in totaal van hun omgeving vragen.",
+     "bron": "The Verge",
+     "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+    },
     {
      "id": 1003,
      "datum": "2026-12-08",

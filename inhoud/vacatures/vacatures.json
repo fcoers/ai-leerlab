@@ -1,7 +1,18 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-17T11:48:04+01:00",
+ "gemaakt_op": "2026-12-18T11:54:02+01:00",
  "vacatures": [
+  {
+   "id": "v-2d75badc4c",
+   "titel": "Graduation Assignment: Learning & Development/ Designing Technical Training",
+   "werkgever": "Nedap",
+   "plaats": "Groenlo",
+   "sector": "maakindustrie",
+   "soort": "afstuderen",
+   "link": "https://www.nedap.com/en/careers/vacancies/graduation-assignment-learning-development-designing-technical-training-a0tsl00000jywmtia2",
+   "geplaatst": "2026-12-17",
+   "eerst_gezien": "2026-12-18"
+  },
   {
    "id": "v-460cf5809f",
    "titel": "Transportplanner Van Triest CirQlar",
@@ -188,6 +199,17 @@
    "link": "https://gmmluchttechniek.nl/vacatures/stage-hbo/",
    "geplaatst": "2026-06-24",
    "eerst_gezien": "2026-12-11"
+  },
+  {
+   "id": "v-c48a238d47",
+   "titel": "Microbiologisch Analist",
+   "werkgever": "Abbott",
+   "plaats": "Zwolle",
+   "sector": "food-productie",
+   "soort": "werk",
+   "link": "https://www.jobs.abbott/us/en/job/31170166/",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-18"
   },
   {
    "id": "v-52420d8e13",
@@ -542,6 +564,17 @@
    "eerst_gezien": "2026-12-15"
   },
   {
+   "id": "v-5847548308",
+   "titel": "Proces Improvement Specialist Logistics",
+   "werkgever": "KLM Catering Services",
+   "plaats": "Schiphol-Centrum",
+   "sector": "logistiek",
+   "soort": "werk",
+   "link": "https://werkenbijkcs.nl/o/proces-improvement-specialist-logistics",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-15"
+  },
+  {
    "id": "v-791685945c",
    "titel": "Process Engineer",
    "werkgever": "Plastchem Produktie",
@@ -549,17 +582,6 @@
    "sector": "maakindustrie",
    "soort": "werk",
    "link": "https://plastchem.nl/vacature/proces-engineer",
-   "geplaatst": null,
-   "eerst_gezien": "2026-12-15"
-  },
-  {
-   "id": "v-5847548308",
-   "titel": "Process Improvement Developer Apron Distribution",
-   "werkgever": "KLM Catering Services",
-   "plaats": "Schiphol-Centrum",
-   "sector": "logistiek",
-   "soort": "werk",
-   "link": "https://werkenbijkcs.nl/o/process-improvement-developer-apron-distribution-2027",
    "geplaatst": null,
    "eerst_gezien": "2026-12-15"
   },

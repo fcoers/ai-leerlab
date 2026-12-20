@@ -67,6 +67,7 @@
     if (!d.stand || typeof d.stand !== 'object') d.stand = {};
     if (!d.prive || typeof d.prive !== 'object') d.prive = {};
     if (!d.laatste || typeof d.laatste !== 'object') d.laatste = {};
+    if (!d.kaart || typeof d.kaart !== 'object') d.kaart = {};   // klus 2028: per woord en richting de dag van het kaartje
     if (!isTaal(d.taal)) d.taal = 'frans';   // een eerder opgeslagen ongeldige taal valt terug op Frans
     return d;
   }
@@ -92,6 +93,8 @@
     });
     r.prive = Object.assign({}, schijf.prive, ons.prive);
     Object.keys(vervallen).forEach(function (c) { delete r.prive[c]; });
+    r.kaart = Object.assign({}, schijf.kaart);
+    Object.keys(ons.kaart).forEach(function (k) { if (!r.kaart[k] || ons.kaart[k] > r.kaart[k]) r.kaart[k] = ons.kaart[k]; });
     r.laatste = Object.assign({}, schijf.laatste);
     Object.keys(ons.laatste).forEach(function (t) {
       if (ons.laatste[t] !== oud.laatste[t] || !(t in r.laatste)) r.laatste[t] = ons.laatste[t];
@@ -502,6 +505,20 @@
         startSessie(modus, lijst, P.themas, b);
       });
     });
+    groepjes = $$('[data-groepje]').map(function (el, i) {
+      var ids = [];
+      try { ids = JSON.parse(el.getAttribute('data-groepje')); } catch (e) {}
+      var g = { i: i, el: el, ids: ids, naam: el.getAttribute('data-naam'), knop: {} };
+      $$('[data-groep-start]', el).forEach(function (b) {
+        var modus = b.getAttribute('data-groep-start');
+        g.knop[modus] = b;
+        b.addEventListener('click', function () {
+          var lijst = P.thema ? schud(groepVragen(g, modus === 'kaartjes')) : [];
+          if (lijst.length) startSessie(modus, lijst, P.themas, b, { groep: g });
+        });
+      });
+      return g;
+    });
     var laden = code
       ? Promise.all([haal('/apps/taaloefenen/api/inhoud.php?code=' + encodeURIComponent(code)), laadTaal(taal)]).then(function (r) {
           if (!r[0].ok) throw new Error('weg');
@@ -522,11 +539,61 @@
       stilleStempels(P.themas, taal);
       tekenThema();
     }).catch(function () {
+      $('[data-groep-uitleg]') && ($('[data-groep-uitleg]').textContent = 'De woorden laden niet. Controleer je internet en probeer het opnieuw.');
       $('[data-stand-tekst]').textContent = 'Dit thema laadt niet. Controleer je internet, of vraag om een nieuwe link.';
     });
   }
 
+  /* ---------------------------------------------------------------- groepjes van 10 woorden (klus 2028) */
+  /* De verdeling komt van de server (to_groepjes in kern.php). Een groepje gebruikt dezelfde kaartjes- en
+     overhoorronde als de rest. De stand hangt aan het woord, niet aan het groepje: overhoord komt uit de bakjes,
+     gedane kaartjes uit d.kaart. Wordt de lijst langer, dan blijft alles kloppen. */
+  var groepjes = [];
+  function groepVragen(g, kaartjes) {
+    return oefeningen([P.thema], kaartjes, ['woord']).filter(function (o) { return g.ids.indexOf(o.item.id) >= 0; });
+  }
+  function aantalWoorden(n) { return n + (n === 1 ? ' woord' : ' woorden'); }
+  /** Per groepje het aantal woorden, en hoeveel daarvan in alle richtingen als kaartje gedaan en overhoord zijn. */
+  function groepStand(g) {
+    var d = leesOpslag(), kaart = {}, over = {}, n = 0;
+    groepVragen(g, true).forEach(function (o) {
+      var id = o.item.id;
+      if (!(id in kaart)) { kaart[id] = over[id] = true; n++; }
+      if (!d.kaart[o.k]) kaart[id] = false;
+      if (!d.stand[o.k]) over[id] = false;
+    });
+    function tel(m) { return Object.keys(m).filter(function (id) { return m[id]; }).length; }
+    var r = { n: n, kaart: tel(kaart), over: tel(over) };
+    r.kaartAf = n > 0 && r.kaart === n;
+    r.overAf = n > 0 && r.over === n;
+    return r;
+  }
+  function tekenGroepjes() {
+    if (!groepjes.length) return;
+    var eerste = true;   // één groene knop op het scherm: de volgende stap
+    groepjes.forEach(function (g) {
+      var st = groepStand(g);
+      $('[data-groep-regel]', g.el).textContent = st.overAf ? 'Overhoord'
+        : st.over ? st.over + ' van ' + st.n + ' woorden overhoord'
+        : st.kaartAf ? 'Kaartjes gedaan, nu overhoren'
+        : st.kaart ? st.kaart + ' van ' + st.n + ' woorden bekeken' : 'Nog niet geoefend';
+      var stap = eerste && !st.overAf ? (st.kaartAf ? 'overhoren' : 'kaartjes') : null;
+      if (stap) eerste = false;
+      [['kaartjes', st.kaartAf], ['overhoren', st.overAf]].forEach(function (x) {
+        var b = g.knop[x[0]];
+        b.className = 'knop ' + (stap === x[0] ? 'knop-primair' : 'knop-secundair');
+        /* De tekst van de knop blijft staan: vervang je die terwijl iemand drukt, dan geeft WebKit geen klik. */
+        var vink = $('svg', b);
+        if (x[1] && !vink) b.insertBefore(rondje('goed'), b.firstChild);
+        else if (!x[1] && vink) b.removeChild(vink);
+        $('.to-sr', b).textContent = ', ' + g.naam + (x[1] ? ', gedaan' : '');
+      });
+    });
+    $('[data-start="overhoren"]').className = 'knop ' + (eerste ? 'knop-primair' : 'knop-secundair');
+  }
+
   function tekenThema() {
+    tekenGroepjes();
     var t = P.thema;
     var c = telThema(t);
     $('[data-ken]').textContent = c.ken;
@@ -582,7 +649,7 @@
   var S = null;
 
   function startSessie(modus, lijst, themas, bron, extra) {
-    S = { modus: modus, rij: lijst.slice(), alle: themas, totaal: lijst.length, gezien: {}, klaar: 0, eerste: {}, keer: {},
+    S = { modus: modus, rij: lijst.slice(), alle_vragen: lijst, alle: themas, totaal: lijst.length, gezien: {}, klaar: 0, eerste: {}, keer: {},
           naarVijf: 0, stappen: 0, nieuweSpullen: [], bron: bron, huidige: null, fase: 'vraag', leeg: false };
     if (extra) Object.assign(S, extra);
     var pagina = $('[data-pagina]'), sessie = $('[data-sessie]');
@@ -792,7 +859,8 @@
   }
 
   function gevolgP(t) { return t ? maak('p', { klasse: 'to-gevolg', tekst: t }) : null; }
-  function gevolgTekst(uitkomst, oud, nieuw, terug) {
+  function gevolgTekst(uitkomst, oud, nieuw, terug, rust) {
+    if (rust) return 'Blijft in bakje ' + nieuw + '. Vandaag was dit extra.';
     if (S.dec && S.huidige && S.huidige.item.synth) return terug ? 'Komt aan het eind nog een keer.' : '';
     if (S.dec && terug) return (uitkomst === 'fout' ? 'Terug naar bakje 1. ' : '') + 'Komt aan het eind nog een keer.';
     if (S.modus === 'toets') return 'Telt niet mee voor je bakjes.' + (terug ? ' Komt in deze ronde nog een keer.' : '');
@@ -824,12 +892,16 @@
     var d = verversOpslag();   // wat een ander tabblad intussen deed, telt mee
     var oud = d.stand[o.k] ? d.stand[o.k].b : 1;
     var nieuwB = oud;
-    var verdien = null;
+    var verdien = null, rust = false;
     if (S.modus === 'overhoren' && !o.item.synth) {
       var beloning = beloont(P.taal);   // scheikunde: wel bakjes, geen reizigerstap (klus 1430)
       var dag = vandaag();
       var aanDeBeurt = !d.stand[o.k] || d.stand[o.k].v <= dag;
       var s = N.naUitkomst(d.stand[o.k], r.uitkomst, dag);
+      /* Groepje nog eens overhoren (klus 2028): een woord dat nog niet aan de beurt is, schuift niet door en houdt zijn
+         datum, anders ken je het na vier rondes op één dag. Fout telt wel. */
+      rust = !!S.groep && !aanDeBeurt && r.uitkomst !== 'fout';
+      if (rust) { s.b = d.stand[o.k].b; s.v = d.stand[o.k].v; }
       s.t = Date.now();   // tijd van dit antwoord: bij samenvoegen wint de nieuwste stand
       d.stand[o.k] = s; bewaar();
       nieuwB = s.b;
@@ -860,7 +932,7 @@
       ? maak('p', { klasse: 'to-stap' + (verdien.nieuw ? ' nieuw' : '') }, [R.voetstap(), verdien.nieuw ? 'Je reiziger heeft iets nieuws' : 'Een stap voor je reiziger'])
       : null;
     var uitkomst = maak('div', { klasse: 'to-uitkomst', role: 'status' }, [rondje(r.uitkomst),
-      maak('div', null, [maak('p', { klasse: 'to-wat', tekst: kop }), gevolgP(gevolgTekst(r.uitkomst, oud, nieuwB, terug)), stapRegel])]);
+      maak('div', null, [maak('p', { klasse: 'to-wat', tekst: kop }), gevolgP(gevolgTekst(r.uitkomst, oud, nieuwB, terug, rust)), stapRegel])]);
     // Luisterknop bij het goede antwoord, alleen als dat Duits of Frans is (klus 952).
     var goedeVorm = r.goed || goedeAntwoorden(o)[0];
     function goedKnop() { return lang === 'nl' ? null : luister(uitspraakVan(o.item, goedeVorm), { houdFocus: true }); }
@@ -940,6 +1012,13 @@
     return maak('div', { klasse: 'to-rijtje', lang: T.lang }, [maak('p', { klasse: 'to-etiket', tekst: kop }), tabel]);
   }
 
+  /** Onthoudt dat dit kaartje gedaan is (klus 2028): alleen Franse woorden, want alleen die hebben groepjes. */
+  function kaartGedaan(o) {
+    if (P.taal !== 'frans' || o.item.soort !== 'woord') return;
+    verversOpslag().kaart[o.k] = vandaag();
+    bewaar();
+  }
+
   /* kaartjes: lezen, nadenken, omdraaien, zelf zeggen of je het wist. Telt niet mee. */
   function tekenKaartje(o) {
     var it = o.item, T = TALEN[P.taal];
@@ -999,12 +1078,13 @@
     flip.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); draai(); } });
     draaiKnop.addEventListener('click', draai);
     nogNiet.addEventListener('click', function () {
+      kaartGedaan(o);
       if (!S.eerste[o.k]) S.eerste[o.k] = 'nog';
       var keer = S.keer[o.k] || 0;
       if (keer < MAX_HERHALEN) { S.keer[o.k] = keer + 1; S.rij.push(o); } else S.klaar++;
       volgende(false);
     });
-    wistIk.addEventListener('click', function () { if (!S.eerste[o.k]) S.eerste[o.k] = 'wist'; S.klaar++; volgende(false); });
+    wistIk.addEventListener('click', function () { kaartGedaan(o); if (!S.eerste[o.k]) S.eerste[o.k] = 'wist'; S.klaar++; volgende(false); });
     E.inh.appendChild(maak('p', { klasse: 'to-etiket', tekst: etiket(o) }));
     E.inh.appendChild(houder);
     E.inh.appendChild(voorKnop);
@@ -1016,6 +1096,7 @@
     var s = S;
     zetBalk(E.balk, 1);
     if (s.dec) { eindeDag(s); return; }
+    if (s.groep) { eindeGroep(s); return; }
     var oefen = s.modus === 'kaartjes';
     var opDeze = document.body.getAttribute('data-scherm') === 'thema';
     var keys = Object.keys(s.eerste);
@@ -1040,10 +1121,7 @@
       kinderen.push(maak('p', { klasse: 'lede', tekst: zin }));
       var verdiend = s.modus === 'overhoren' && R && beloont(P.taal) ? eindeVerdiend(s) : null;
       if (verdiend) verdiend.kaarten.forEach(function (k) { kinderen.push(k); });
-      kinderen.push(maak('ul', { klasse: 'to-telling' }, [
-        maak('li', null, [rondje('goed'), maak('span', { tekst: 'Goed' }), maak('b', { tekst: String(tel.goed) })]),
-        maak('li', null, [rondje('bijna'), maak('span', { tekst: 'Bijna goed' }), maak('b', { tekst: String(tel.bijna) })]),
-        maak('li', null, [rondje('fout'), maak('span', { tekst: 'Nog niet, daarna wel' }), maak('b', { tekst: String(tel.fout) })])]));
+      kinderen.push(tellingLijst(tel));
       if (verdiend) kinderen.push(verdiend.route);
     }
     if (lastig.length) {
@@ -1079,6 +1157,67 @@
       h.focus();
       if (verdiendNa) verdiendNa();
     });
+  }
+
+  /** De drie regels Goed, Bijna goed en Nog niet. */
+  function tellingLijst(tel) {
+    return maak('ul', { klasse: 'to-telling' }, [
+      maak('li', null, [rondje('goed'), maak('span', { tekst: 'Goed' }), maak('b', { tekst: String(tel.goed) })]),
+      maak('li', null, [rondje('bijna'), maak('span', { tekst: 'Bijna goed' }), maak('b', { tekst: String(tel.bijna) })]),
+      maak('li', null, [rondje('fout'), maak('span', { tekst: 'Nog niet, daarna wel' }), maak('b', { tekst: String(tel.fout) })])]);
+  }
+
+  /** Einde van een groepje (klus 2028): na de kaartjes dezelfde woorden overhoren; daarna wat fout ging nog eens, of
+      door naar het volgende groepje. Telt in woorden: een woord is zo goed als zijn slechtste richting. */
+  function eindeGroep(s) {
+    var g = s.groep, volgend = groepjes[g.i + 1] || null, kinderen = [], knoppen = [], h;
+    var ids = {};
+    s.alle_vragen.forEach(function (o) { ids[o.item.id] = 'goed'; });
+    var n = Object.keys(ids).length;
+    function knop(tekst, doe) {
+      var b = maak('button', { type: 'button', klasse: 'knop ' + (knoppen.length ? 'knop-secundair' : 'knop-primair'), tekst: tekst });
+      b.addEventListener('click', doe);
+      knoppen.push(b);
+    }
+    function start(modus, gr, lijst) {
+      S = null;
+      startSessieZonderGeschiedenis(modus, schud(lijst), s.alle, gr.knop[modus], { groep: gr });
+    }
+    kinderen.push(maak('p', { klasse: 'to-etiket', tekst: g.naam }));
+    var verdiend = null, lastig = [];
+    if (s.modus === 'kaartjes') {
+      h = maak('h1', { tekst: 'Kaartjes klaar', tabindex: '-1' });
+      kinderen.push(h, maak('p', { klasse: 'lede', tekst: 'Nu dezelfde ' + aantalWoorden(n) + ' overhoren.' }));
+      knop('Overhoor deze ' + aantalWoorden(n), function () { start('overhoren', g, groepVragen(g, false)); });
+      knop('Kaartjes nog een keer', function () { start('kaartjes', g, groepVragen(g, true)); });
+    } else {
+      var ernst = { goed: 0, bijna: 1, fout: 2 };
+      s.alle_vragen.forEach(function (o) {
+        var u = s.eerste[o.k];
+        if (ernst[u] > ernst[ids[o.item.id]]) ids[o.item.id] = u;
+        if (ernst[u] && !lastig.some(function (x) { return x.item === o.item; })) lastig.push(o);   // elk woord één regel
+      });
+      var tel = { goed: 0, bijna: 0, fout: 0 };
+      Object.keys(ids).forEach(function (id) { tel[ids[id]]++; });
+      var mis = tel.bijna + tel.fout;
+      h = maak('h1', { tekst: mis ? 'Overhoren klaar' : 'Alles goed', tabindex: '-1' });
+      kinderen.push(h);
+      verdiend = R ? eindeVerdiend(s) : null;
+      if (verdiend) verdiend.kaarten.forEach(function (k) { kinderen.push(k); });
+      kinderen.push(tellingLijst(tel));
+      if (mis) knop(mis === 1 ? 'Dit woord nog eens' : 'Deze ' + mis + ' woorden nog eens', function () {
+        start('overhoren', g, groepVragen(g, false).filter(function (o) { return ids[o.item.id] && ids[o.item.id] !== 'goed'; }));
+      });
+      if (volgend) knop('Door naar ' + volgend.naam.toLowerCase(), function () { start('kaartjes', volgend, groepVragen(volgend, true)); });
+    }
+    knop('Terug naar het thema', function () { stopSessie(false); });
+    kinderen.push(maak('div', { klasse: 'to-stapel' }, knoppen));
+    if (lastig.length) {
+      kinderen.push(maak('h2', { tekst: 'Nog lastig' }));
+      kinderen.push(maak('ul', { klasse: 'to-lastig' }, lastig.map(function (o) { return lastigRegel(o); })));
+    }
+    if (verdiend) kinderen.push(verdiend.route);
+    toonEinde(s, kinderen, h, function () { if (verdiendNa) verdiendNa(); }, 'to-einde');
   }
 
   /* ---------------------------------------------------------------- verdienen op het eindscherm */
@@ -1160,7 +1299,7 @@
   }
   /** Nieuwe sessie vanaf het einde van een sessie: de geschiedenis heeft al een sessie-stap. */
   function startSessieZonderGeschiedenis(modus, lijst, themas, bron, extra) {
-    S = { modus: modus, rij: lijst.slice(), alle: themas, totaal: lijst.length, gezien: {}, klaar: 0, eerste: {}, keer: {},
+    S = { modus: modus, rij: lijst.slice(), alle_vragen: lijst, alle: themas, totaal: lijst.length, gezien: {}, klaar: 0, eerste: {}, keer: {},
           naarVijf: 0, stappen: 0, nieuweSpullen: [], bron: bron, huidige: null, fase: 'vraag', leeg: false };
     if (extra) Object.assign(S, extra);
     E.veld = null;
@@ -1643,8 +1782,8 @@
     kinderen.push(maak('div', { klasse: 'to-stapel' }, [klaarKnop, maandLink, opnieuw]));
     toonEinde(s, kinderen, h, tekenBoomMoment);
   }
-  function toonEinde(s, kinderen, h, na) {
-    var blok = maak('div', { klasse: 'to-einde to-dec-einde' }, kinderen);
+  function toonEinde(s, kinderen, h, na, klasse) {
+    var blok = maak('div', { klasse: klasse || 'to-einde to-dec-einde' }, kinderen);
     weg(E.inh).then(function () {
       E.inh.textContent = '';
       E.veld = null;

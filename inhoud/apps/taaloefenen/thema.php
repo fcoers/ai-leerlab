@@ -94,6 +94,9 @@ if (is_string($o_tekst) && $o_tekst !== '') {
     }
 }
 
+// Groepjes van 10 woorden (klus 2028): alleen Frans, en alleen als het thema losse woorden heeft.
+$groepjes = $t['taal'] === 'frans' ? to_groepjes($t) : [];
+
 to_kop(['titel' => $titel . ' · AI-leerlab', 'omschrijving' => $omschrijving,
         'pad' => $pad, 'indexeren' => !$prive, 'prive' => $prive,
         'schema' => $prive ? null : to_schema($titel, $omschrijving, $pad),
@@ -110,11 +113,36 @@ to_kop(['titel' => $titel . ' · AI-leerlab', 'omschrijving' => $omschrijving,
 
     <div class="to-stand" data-stand>
       <p class="to-getal"><span data-ken>&nbsp;</span> <span class="to-van" data-van><?= to_esc(to_aantal_tekst($t)) ?></span></p>
+<?php if (!$groepjes): ?>
       <p data-stand-tekst>Je kent een item als het vier keer op rij goed ging, met dagen ertussen.</p>
+<?php endif; ?>
     </div>
 
+<?php if ($groepjes): ?>
+    <section aria-labelledby="kop-groepjes">
+      <h2 id="kop-groepjes"><?= count($groepjes) > 1 ? 'Per 10 woorden' : 'De woorden' ?></h2>
+      <p data-groep-uitleg>Eerst de kaartjes, daarna overhoort de app je dezelfde woorden.</p>
+      <ol class="to-groepjes">
+<?php foreach ($groepjes as [$van, $tot, $ids]): $naam = count($groepjes) > 1 ? "Woord $van t/m $tot" : ($tot > 1 ? "Alle $tot woorden" : "1 woord"); ?>
+        <li class="to-kaart to-groepje" data-groepje="<?= to_esc(json_encode($ids)) ?>" data-naam="<?= to_esc($naam) ?>">
+          <h3><?= to_esc($naam) ?></h3>
+          <p class="to-regel" data-groep-regel><?= count($ids) ?> woorden</p>
+          <div class="to-groep-knoppen">
+            <button type="button" class="knop knop-secundair" data-groep-start="kaartjes">Kaartjes<span class="to-sr">, <?= to_esc($naam) ?></span></button>
+            <button type="button" class="knop knop-secundair" data-groep-start="overhoren">Overhoren<span class="to-sr">, <?= to_esc($naam) ?></span></button>
+          </div>
+        </li>
+<?php endforeach; ?>
+      </ol>
+    </section>
+
+    <h2>Alles tegelijk</h2>
+    <p data-stand-tekst>Je kent een item als het vier keer op rij goed ging, met dagen ertussen.</p>
+<?php endif; ?>
 <?php if (count($soorten) > 1): ?>
+<?php if (!$groepjes): ?>
     <h2>Wat oefen je</h2>
+<?php endif; ?>
     <div class="to-soorten" role="group" aria-label="Soorten">
 <?php foreach ($soorten as [$s, $label, $n]): ?>
       <button type="button" class="to-soort" data-soort="<?= $s ?>" aria-pressed="true"><span class="v" aria-hidden="true"></span><?= $label ?> <small><?= $n ?></small></button>
@@ -130,7 +158,7 @@ to_kop(['titel' => $titel . ' · AI-leerlab', 'omschrijving' => $omschrijving,
 <?php endif; ?>
 
     <div class="to-stapel">
-      <button type="button" class="knop knop-primair" data-start="overhoren">Overhoor wat klaarstaat <span data-klaar-aantal></span></button>
+      <button type="button" class="knop <?= $groepjes ? 'knop-secundair' : 'knop-primair' ?>" data-start="overhoren">Overhoor wat klaarstaat <span data-klaar-aantal></span></button>
       <button type="button" class="knop knop-secundair" data-start="kaartjes">Oefen met kaartjes</button>
       <button type="button" class="knop knop-secundair to-twee" data-start="toets">Overhoor het hele thema<span class="sub">Voor een toets. Telt niet mee voor je bakjes.</span></button>
     </div>

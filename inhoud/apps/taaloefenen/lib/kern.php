@@ -31,6 +31,7 @@ const TO_SCHEMA = '3';                // 2: tabel to_grammatica (klus 952); 3: k
 const TO_CODE_ALFABET = 'abcdefghijkmnpqrstuvwxyz23456789';
 const TO_CODE_LENGTE = 24;                     // 24 tekens uit 32 = 120 bits
 const TO_MAX_ITEMS = 600;
+const TO_GROEPJE = 10;                 // woorden per groepje bij Frans (klus 2028)
 const TO_MAX_RIJTJES = 80;
 const TO_MAX_ALT = 10;
 const TO_MAX_HOOFDSTUK = 40;           // "Chapitre 2", "Kapitel 1" (klus 1066)
@@ -215,6 +216,32 @@ function to_inhoud(array $t): array
 {
     $i = json_decode((string)$t['inhoud'], true);
     return is_array($i) ? $i + ['items' => [], 'rijtjes' => []] : ['items' => [], 'rijtjes' => []];
+}
+
+/**
+ * Groepjes van 10 woorden (klus 2028), in de volgorde van de lijst: [[van, tot, [item-id, ...]], ...].
+ * Telt woorden, geen kaartjes. Een rest van een of twee woorden hoort bij het vorige groepje.
+ */
+function to_groepjes(array $t): array
+{
+    $ids = [];
+    foreach (to_inhoud($t)['items'] as $it) {
+        if (is_array($it) && ($it['soort'] ?? '') === 'woord' && is_string($it['id'] ?? null)) {
+            $ids[] = $it['id'];
+        }
+    }
+    $delen = array_chunk($ids, TO_GROEPJE);
+    if (count($delen) > 1 && count(end($delen)) <= 2) {
+        $rest = array_pop($delen);
+        $delen[] = array_merge(array_pop($delen), $rest);
+    }
+    $uit = [];
+    $van = 1;
+    foreach ($delen as $deel) {
+        $uit[] = [$van, $van + count($deel) - 1, $deel];
+        $van += count($deel);
+    }
+    return $uit;
 }
 
 function to_aantallen(array $t): array

@@ -1,7 +1,18 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-18T11:54:02+01:00",
+ "gemaakt_op": "2026-12-21T10:02:16+01:00",
  "vacatures": [
+  {
+   "id": "v-ce56561770",
+   "titel": "Stage Procesverbetering",
+   "werkgever": "Scania Production Zwolle",
+   "plaats": "Zwolle",
+   "sector": "maakindustrie",
+   "soort": "stage",
+   "link": "https://jobs.scania.com/job/Zwolle-Stage-Procesverbetering-8041AL/1467730033/",
+   "geplaatst": "2026-12-18",
+   "eerst_gezien": "2026-12-21"
+  },
   {
    "id": "v-2d75badc4c",
    "titel": "Graduation Assignment: Learning & Development/ Designing Technical Training",
@@ -44,28 +55,6 @@
    "soort": "werk",
    "link": "https://www.nedap.com/en/careers/vacancies/technical-adoption-engineer-a0tsl00000i5muniam",
    "geplaatst": "2026-12-03",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-abef2083e3",
-   "titel": "Logistiek Planner",
-   "werkgever": "Foreco Dalfsen",
-   "plaats": null,
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://werkenbijforeco.nl/vacatures/logistiek-planner/",
-   "geplaatst": "2026-12-02",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-5eddf2c433",
-   "titel": "Internship / Graduation Project: AI and Emerging Technologies",
-   "werkgever": "Nedap",
-   "plaats": "Groenlo",
-   "sector": "maakindustrie",
-   "soort": "afstuderen",
-   "link": "https://www.nedap.com/en/careers/vacancies/internship-graduation-project-ai-and-emerging-technologies-a0tsl00000ixupdiaw",
-   "geplaatst": "2026-11-19",
    "eerst_gezien": "2026-12-11"
   },
   {
@@ -201,15 +190,15 @@
    "eerst_gezien": "2026-12-11"
   },
   {
-   "id": "v-c48a238d47",
-   "titel": "Microbiologisch Analist",
-   "werkgever": "Abbott",
-   "plaats": "Zwolle",
-   "sector": "food-productie",
+   "id": "v-8c75503e57",
+   "titel": "IVVQ Engineer",
+   "werkgever": "Thales Nederland",
+   "plaats": "Hengelo",
+   "sector": "maakindustrie",
    "soort": "werk",
-   "link": "https://www.jobs.abbott/us/en/job/31170166/",
+   "link": "https://werkenbijthales.nl/vacatures/ivvq-engineer-r0348790.html",
    "geplaatst": null,
-   "eerst_gezien": "2026-12-18"
+   "eerst_gezien": "2026-12-21"
   },
   {
    "id": "v-52420d8e13",

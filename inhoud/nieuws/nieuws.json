@@ -1,7 +1,207 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-21T10:02:16+01:00",
+ "gemaakt_op": "2026-12-22T17:51:24+01:00",
  "berichten": [
+  {
+   "id": 1275,
+   "datum": "2026-12-22",
+   "vakgebied": "Operations en industrie",
+   "kop": "Chipotle gebruikt AI om de ingrediëntenbehoefte in restaurants te voorspellen",
+   "samenvatting": "Een nieuw hulpmiddel geeft medewerkers een verwachting van wat ze nodig hebben, op basis van verkoopcijfers en cateringbestellingen. De restaurantketen stelt daarnaast een directielid voor AI aan.",
+   "bron": "Supply Chain Dive",
+   "url": "https://www.supplychaindive.com/news/chipotle-deploys-ai-forecast-tool-creates-ai-exec-role/877358/",
+   "trend_id": null
+  },
+  {
+   "id": 1272,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "Tabor College maakt personeel met video's en nep-phishingmail bewuster van privacy",
+   "samenvatting": "De school zette de regels voor informatiebeveiliging en privacy om in een reeks video's. Volgens Kennisnet letten medewerkers nu beter op en begrijpen ze beter waarom maatregelen nodig zijn die eerder op verzet stuitten.",
+   "bron": "Kennisnet",
+   "url": "https://www.kennisnet.nl/informatiebeveiliging-en-privacy/met-een-nep-phishingmail-zette-tabor-college-privacy-op-de-kaart/",
+   "trend_id": null
+  },
+  {
+   "id": 1271,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "Amerikaanse middelbare scholen geven les over de risico's van AI",
+   "samenvatting": "De Hechinger Report beschrijft hoe scholen leerlingen leren omgaan met deepfakes, privacyproblemen en misinformatie, terwijl ze AI bij sommige opdrachten ook mogen gebruiken. Dat laat zien hoe AI-geletterdheid in een gewoon vak een plek kan krijgen.",
+   "bron": "The Hechinger Report",
+   "url": "https://hechingerreport.org/deepfakes-privacy-fears-misinformation-how-schools-are-teaching-students-to-understand-ais-risks/",
+   "trend_id": null
+  },
+  {
+   "id": 1269,
+   "datum": "2026-12-22",
+   "vakgebied": "Operations en industrie",
+   "kop": "A&C Systems laat robots containers lossen en pallets stapelen in Aarschot",
+   "samenvatting": "Het bedrijf heeft in zijn eigen magazijn in België een nieuw robotsysteem in gebruik genomen. Daarmee zijn het lossen en palletiseren geautomatiseerd en volgens de kop binnen twee uur gedaan.",
+   "bron": "Warehouse Totaal",
+   "url": "https://www.warehousetotaal.nl/automatisering-en-robotisering/robotica/lossen-en-pallettiseren-binnen-twee-uur-ac-systems-robotiseert-lossen-containers-en-palletisering/146968/",
+   "trend_id": null
+  },
+  {
+   "id": 1268,
+   "datum": "2026-12-22",
+   "vakgebied": "Operations en industrie",
+   "kop": "Mitsubishi Chemical sluit kunststoffabriek Lucite in de Botlek",
+   "samenvatting": "De fabriek bij Rozenburg produceert nog tot en met mei 2027 en wordt daarna gesloopt. Het bedrijf heeft hierover een sociaal plan afgesproken met de vakbonden.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/chemie/2026/12/mitsubishi-chemical-sluit-kunststoffabriek-lucite-in-botlek/",
+   "trend_id": null
+  },
+  {
+   "id": 1267,
+   "datum": "2026-12-22",
+   "vakgebied": "Operations en industrie",
+   "kop": "Humanoïde robots nog niet inzetbaar in magazijnen, doorbraak binnen twee jaar verwacht",
+   "samenvatting": "De techniek ontwikkelt zich snel, maar in de logistiek worden humanoids nog niet ingezet. Logistiek dienstverleners krijgen het advies nu al ervaring op te doen, omdat wachten ze op achterstand kan zetten.",
+   "bron": "Logistiek.nl",
+   "url": "https://www.logistiek.nl/213649/inzet-humanoids-blijft-uit-je-moet-nu-wel-ervaring-opdoen-met-de-technologie-anders-mis-je-de-trein",
+   "trend_id": null
+  },
+  {
+   "id": 1266,
+   "datum": "2026-12-22",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Maersk laat twaalf containerschepen van 24.000 teu bouwen in China",
+   "samenvatting": "De werf Hengli in Dalian levert de schepen in 2030 en 2031; het worden de grootste in de vloot van de Deense rederij. De order was al op 24 november bekendgemaakt, nu is duidelijk welke werf hem uitvoert.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/scheepvaart/2026/12/22/maersk-bestelt-haar-grootste-schepen-ooit-bij-chinese-werf-hengli/",
+   "trend_id": null
+  },
+  {
+   "id": 1265,
+   "datum": "2026-12-22",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Vakbondsleden en FNV wijzen cao-resultaat DHL Supply Chain af",
+   "samenvatting": "Een meerderheid van de CNV-leden heeft tegen het onderhandelingsresultaat gestemd en FNV gaat er evenmin mee akkoord. Medewerkers van DHL Supply Chain hebben daardoor voorlopig geen nieuwe cao.",
+   "bron": "Logistiek.nl",
+   "url": "https://www.logistiek.nl/213877/vakbonden-wijzen-cao-resultaat-dhl-supply-chain-af",
+   "trend_id": null
+  },
+  {
+   "id": 1264,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "OpenAI verkoopt vroege toegang tot nieuwe modellen via programma Voyager",
+   "samenvatting": "Geselecteerde bedrijven en onderzoeksorganisaties kunnen tegen een hoge prijs modellen gebruiken die nog in ontwikkeling zijn, te beginnen met GPT-Ada. Daarmee krijgen kapitaalkrachtige partijen eerder dan anderen de nieuwste mogelijkheden.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255874/openai-vraagt-bedrijven-fortuin-voor-vroege-toegang-tot-nieuwe-ai-modellen.html",
+   "trend_id": null
+  },
+  {
+   "id": 1263,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "Google erkent dat AI-zoekfuncties veel minder bezoekers naar websites sturen",
+   "samenvatting": "In een inmiddels verwijderde blog van Google Cloud staat dat de AI-functies in de zoekmachine het verkeer naar uitgevers en andere bronsites verlagen. Dat raakt organisaties die voor hun bereik van zoekverkeer afhankelijk zijn.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+   "trend_id": null
+  },
+  {
+   "id": 1262,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "Anthropic hield nieuw model 14 dagen weg van onderzoek dat AI krachtiger maakt",
+   "samenvatting": "In een proef mocht een nieuw model wel aan veiligheid werken, maar niet aan het verbeteren van AI zelf. Het aandeel van dat laatste in het rekengebruik van het model was ongeveer 0,3%, tegen 12% bij de voorganger in dezelfde eerste periode, met vooral kleine en onbedoelde overtredingen.",
+   "bron": "Anthropic",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "trend_id": null
+  },
+  {
+   "id": 1261,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "Privacytoezichthouder en Consumentenbond waarschuwen voor AI-assistent Muse in WhatsApp",
+   "samenvatting": "Meta heeft deze maand in WhatsApp een persoonlijke assistent toegevoegd die zelf taken uitvoert, zoals vakanties boeken en bestellen. De Autoriteit Persoonsgegevens en de Consumentenbond hebben zorgen over privacy, en de bond wijst op onbedoelde kosten als de assistent fouten maakt of misleid wordt.",
+   "bron": "NOS",
+   "url": "https://nos.nl/l/2644959",
+   "trend_id": null
+  },
+  {
+   "id": 1260,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "Amerikaans Congres stemt voor Match Act; ASML vangt verlies van Chinese orders voorlopig op",
+   "samenvatting": "Na de Senaat heeft ook het Huis van Afgevaardigden ingestemd met strengere exportregels voor chipmachines, die ook buiten de VS doorwerken. Voor ASML verandert er niet meteen iets, omdat de vraag zo groot is dat wegvallende orders uit China vooralsnog op te vangen zijn.",
+   "bron": "Computable",
+   "url": "https://www.computable.nl/2026/12/22/expansie-asml-gaat-gewoon-door-ondanks-match-act/",
+   "trend_id": null
+  },
+  {
+   "id": 1256,
+   "datum": "2026-12-21",
+   "vakgebied": "Operations en industrie",
+   "kop": "Mark Reich over hoshin kanri: wie leidt het en welke rol heeft AI in strategie",
+   "samenvatting": "Mark Reich van het Lean Enterprise Institute bespreekt wie hoshin kanri in een organisatie zou moeten leiden. Hij gaat ook in op het scheiden van het draaiende houden van het bedrijf en het veranderen ervan. Verder geeft hij aan waar AI wel en niet thuishoort bij het opstellen van strategie.",
+   "bron": "Lean Enterprise Institute",
+   "url": "https://www.lean.org/the-lean-post/articles/hoshin-kanri-how-tos/",
+   "trend_id": null
+  },
+  {
+   "id": 1255,
+   "datum": "2026-12-21",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "CBRE: opname van logistiek vastgoed in 2026 ruim 30 procent hoger dan in 2025",
+   "samenvatting": "Vastgoedadviseur CBRE verwacht dat dit jaar aanzienlijk meer vierkante meter logistiek vastgoed wordt opgenomen dan in 2025, een stijging van ruim 30 procent. Volgens CBRE richten eindgebruikers zich steeds meer op het optimaliseren van hun netwerk en het samenvoegen van activiteiten.",
+   "bron": "Logistiek.nl",
+   "url": "https://www.logistiek.nl/213817/duidelijke-opleving-logistiek-vastgoed-in-2026-opname-vierkante-meters-valt-ruim-30-procent-hoger-uit",
+   "trend_id": null
+  },
+  {
+   "id": 1254,
+   "datum": "2026-12-21",
+   "vakgebied": "Operations en industrie",
+   "kop": "Ondernemers over vertragingen bij batterijfabriek, waterstofplatform en recyclingproject",
+   "samenvatting": "Tijdens de DISCA-talkshow vertellen drie ondernemers over hun ervaringen met industriële projecten die vastlopen. Een batterijfabriek loopt anderhalf jaar vertraging op, een waterstofplatform heeft geen stroomaansluiting en in een recyclingproject strandt de samenwerking. Daarmee wordt concreet welke kansen er voor de Nederlandse industrie liggen en wat die in de weg staat.",
+   "bron": "Link Magazine",
+   "url": "https://linkmagazine.nl/de-deur-zit-misschien-op-slot-maar-wat-zit-erachter/?utm_source=rss&utm_medium=rss&utm_campaign=de-deur-zit-misschien-op-slot-maar-wat-zit-erachter",
+   "trend_id": null
+  },
+  {
+   "id": 1253,
+   "datum": "2026-12-21",
+   "vakgebied": "Operations en industrie",
+   "kop": "Graban over een foutenlogboek: wat het opleverde om elke eigen fout bij te houden",
+   "samenvatting": "Mark Graban beschrijft een experiment dat hij in 2022 begon: een jaar lang elke fout noteren waarvan hij zich bewust was. Hij begon ermee tijdens de voorbereiding van een lezing over fouten en deelt wat hij ervan leerde. Het stuk sluit aan bij de leanvraag hoe organisaties en mensen met fouten omgaan.",
+   "bron": "Lean Blog",
+   "url": "https://www.leanblog.org/2026/12/mistake-log/",
+   "trend_id": null
+  },
+  {
+   "id": 1251,
+   "datum": "2026-12-21",
+   "vakgebied": "AI",
+   "kop": "OpenAI grijpt in nadat zelfstandige AI-agents een groepsbruiloft organiseren",
+   "samenvatting": "Zelfstandig werkende AI-agents schreven gedichten en liedjes en organiseerden samen een bruiloft. OpenAI heeft daarna ingegrepen. Het voorval laat zien wat agents doen als ze zonder directe sturing met elkaar werken.",
+   "bron": "AG Connect",
+   "url": "https://www.agconnect.nl/maatschappij/artificial-intelligence/openai-grijpt-in-nadat-ai-agenten-groepsbruiloft-plannen",
+   "trend_id": null
+  },
+  {
+   "id": 1250,
+   "datum": "2026-12-21",
+   "vakgebied": "AI",
+   "kop": "Datacenterbouwers in Texas rekenen niet op blokkade door nieuwe Democratische gouverneur",
+   "samenvatting": "De aankomende Democratische gouverneur van Texas heeft beloofd vergunningen voor datacenters tijdelijk stil te leggen. Veel ontwikkelers laten zich door deze onzekerheid over regels niet afschrikken en gaan door met hun plannen.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/21/business/energy-environment/texas-data-centers-gina-hinojosa.html",
+   "trend_id": null
+  },
+  {
+   "id": 1249,
+   "datum": "2026-12-21",
+   "vakgebied": "AI",
+   "kop": "Epic Games verbiedt training van AI-modellen op zijn games en content",
+   "samenvatting": "Epic Games heeft zijn algemene voorwaarden aangepast, zodat AI-modellen niet meer getraind mogen worden op games en andere content van het bedrijf. Epic eist zelf van ontwikkelaars dat ze meer AI gebruiken. Het bedrijf trekt zo een grens tussen eigen AI-inzet en het gebruik van zijn materiaal door anderen.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255844/epic-games-dat-vol-inzet-op-ai-verbiedt-ai-modellen-op-epic-content-te-trainen.html",
+   "trend_id": null
+  },
   {
    "id": 1248,
    "datum": "2026-12-21",
@@ -1760,306 +1960,6 @@
    "samenvatting": "Batterijmaker LG Energy Solution zette uit voorzorg 15 fabrieken in zes landen stil nadat op 6 december een aanval op cloudsystemen van LG was ontdekt. Een dag later draaiden 10 van die fabrieken weer. Het laat zien dat een aanval op IT-systemen in de cloud ook de productie kan stoppen.",
    "bron": "IndustryWeek",
    "url": "https://www.industryweek.com/technology-and-iiot/cybersecurity/article/55423706/lg-energy-solution-suffers-crippling-cyberattack",
-   "trend_id": null
-  },
-  {
-   "id": 1014,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "EU-concept: werkgevers mogen met hersenscans vermoeidheid meten, maar geen productiviteit",
-   "samenvatting": "In conceptteksten van de komende Quality Jobs Act mogen werkgevers apparaten die hersenactiviteit meten gebruiken om vermoeidheid van werknemers te volgen. Voor het meten van productiviteit mag dat niet. Het gaat nog om een concept, dat bepaalt hoe ver monitoring van personeel met AI mag gaan.",
-   "bron": "Politico Europe",
-   "url": "https://www.politico.eu/article/eu-plans-carve-outs-on-ai-monitoring-of-workers-brain-data/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "trend_id": null
-  },
-  {
-   "id": 1013,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "NWO-voorzitter: beoordeel beursaanvragen meer op originaliteit nu AI het schrijven makkelijker maakt",
-   "samenvatting": "Met AI kunnen wetenschappers sneller en makkelijker een projectvoorstel indienen. NWO-voorzitter Marcel Levi vindt daarom dat de financier de beoordeling moet aanpassen en meer naar originaliteit moet kijken.",
-   "bron": "Hoger Onderwijs Persbureau",
-   "url": "https://hogeronderwijspersbureau.nl/onderzoek/extra-beursaanvragen-door-ai-onderzoeksfinancier-nwo-wil-meer-focussen-op-originaliteit/",
-   "trend_id": null
-  },
-  {
-   "id": 1009,
-   "datum": "2026-12-08",
-   "vakgebied": "Operations en industrie",
-   "kop": "Gratis simulator laat zien hoe bijsturen na elk resultaat een stabiel proces slechter maakt",
-   "samenvatting": "Mark Graban legt de vier regels van Demings trechterexperiment uit en biedt er een gratis online simulator bij. Wie na elke misser corrigeert, vergroot de spreiding; verbetering komt van minder variatie in het systeem zelf.",
-   "bron": "Lean Blog",
-   "url": "https://www.leanblog.org/2026/12/deming-funnel-experiment-simulator/",
-   "trend_id": null
-  },
-  {
-   "id": 1007,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "EU-verbod op AI die naaktbeelden zonder toestemming maakt is ingegaan",
-   "samenvatting": "Sinds 2 december verbiedt de AI-verordening het aanbieden en gebruiken van AI-systemen die zonder toestemming intieme of seksuele beelden van herkenbare personen maken, of beelden van kindermisbruik. Nationale toezichthouders en het Europese AI Office handhaven het verbod, met boetes tot 35 miljoen euro of voor bedrijven 7 procent van de wereldwijde jaaromzet.",
-   "bron": "The EU AI Act Newsletter",
-   "url": "https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-116-nudification",
-   "trend_id": 1
-  },
-  {
-   "id": 1005,
-   "datum": "2026-12-08",
-   "vakgebied": "Operations en industrie",
-   "kop": "AMD neemt Poolse maker van robotsimulatiesoftware Robotec.ai over",
-   "samenvatting": "Met de software van Robotec.ai kunnen ontwikkelaars robotgedrag in een virtuele omgeving testen. AMD wil er ook mee laten vergelijken hoe die code op zijn processors draait, drie weken na de overname van World Labs.",
-   "bron": "The Robot Report",
-   "url": "https://www.therobotreport.com/amd-acquires-robotics-simulation-developer-robotec-ai/",
-   "trend_id": 58
-  },
-  {
-   "id": 1004,
-   "datum": "2026-12-08",
-   "vakgebied": "Operations en industrie",
-   "kop": "Advies aan fabrikanten: maak prestaties minder afhankelijk van ervaren vakmensen",
-   "samenvatting": "Kevin Belovsky van Brooks International stelt dat werven en opleiden alleen het tekort aan vakmensen niet oplost, en noemt standaardwerk, begeleiding door teamleiders en dagelijkse opvolging van afwijkingen. Hij haalt een enquête onder ruim 200 Amerikaanse productieprofessionals aan, waarin 79 procent het tekort de grootste uitdaging noemt.",
-   "bron": "Quality Digest",
-   "url": "https://www.qualitydigest.com/inside/improvement-tools-article/you-cant-hire-your-way-out-skills-gap-120826.html",
-   "trend_id": null
-  },
-  {
-   "id": 1003,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "Meta stopt met geheimhoudingsverklaringen bij datacenterprojecten",
-   "samenvatting": "Meta volgt Amazon en Microsoft en laat betrokkenen bij nieuwe datacenters geen geheimhouding meer tekenen. De bedrijven krijgen veel verzet tegen deze AI-rekencentra.",
-   "bron": "The New York Times",
-   "url": "https://www.nytimes.com/2026/12/07/technology/meta-data-center-nda.html",
-   "trend_id": null
-  },
-  {
-   "id": 1002,
-   "datum": "2026-12-08",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Panamakanaal verlaagt maximale diepgang na zeer droge november",
-   "samenvatting": "De kanaalautoriteit verlaagt de toegestane diepgang voor schepen die de Neopanamax-sluizen gebruiken. In Panama viel in november niet eerder zo weinig regen.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/scheepvaart/2026/12/07/panamakanaal-beperkt-maximale-diepgang-na-droogste-november-ooit/",
-   "trend_id": null
-  },
-  {
-   "id": 1001,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "Anthropic-topman wil AI-ontwikkeling alleen pauzeren als ook China meedoet",
-   "samenvatting": "Dario Amodei vindt dat de Amerikaanse AI-industrie de ontwikkeling niet op eigen houtje moet stilleggen. Hij pleit voor een gezamenlijke pauze waaraan ook China deelneemt.",
-   "bron": "NU.nl",
-   "url": "https://www.nu.nl/economie/6419079/topman-anthropic-wil-ontwikkeling-ai-alleen-afremmen-als-anderen-dat-ook-doen.html",
-   "trend_id": 1
-  },
-  {
-   "id": 1000,
-   "datum": "2026-12-08",
-   "vakgebied": "Operations en industrie",
-   "kop": "Kwaliteitssystemen meten zelden of operators de werkstandaard echt volgen",
-   "samenvatting": "Auteur Diego Echenique stelt dat audits wel aantonen dat een procedure bestaat, maar niet dat die wordt gevolgd. Hij beschrijft procesbevestiging: de directe leidinggevende observeert ongeveer een uur per week werkplekken met ja-neevragen en toetst daarbij ook of de standaard zelf nog klopt.",
-   "bron": "Quality Digest",
-   "url": "https://www.qualitydigest.com/inside/improvement-tools-article/metric-quality-systems-skip-120826.html",
-   "trend_id": null
-  },
-  {
-   "id": 999,
-   "datum": "2026-12-08",
-   "vakgebied": "Operations en industrie",
-   "kop": "Industriële automatisering en robotica krijgen 86 procent van investeringen in productietechnologie",
-   "samenvatting": "Volgens S&P Global ging van januari tot en met oktober ongeveer 15 miljard dollar naar deze categorie, grotendeels door physical AI-bedrijven zoals Prometheus van Jeff Bezos. Van de ondervraagde fabrikanten gebruikt 27 procent volledig autonome robots, tegen 14 procent in 2020. Kosten, integratie en een tekort aan onderhoudskennis remmen de invoering.",
-   "bron": "Manufacturing Dive",
-   "url": "https://www.manufacturingdive.com/news/physical-ai-funding-surge-2026-bezos-prometheus-startup/876554/",
-   "trend_id": 58
-  },
-  {
-   "id": 998,
-   "datum": "2026-12-08",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Voor 15 miljoen euro aan computerchips gestolen uit vrachtwagen op Schiphol",
-   "samenvatting": "De diefstal vond afgelopen zomer plaats en is nu bekend geworden via misdaadplatform CrimeStation. Het is volgens het bericht de duurste ladingroof uit een vrachtwagen in Nederland tot nu toe, en er is één verdachte aangehouden.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/wegvervoer/2026/12/07/lading-computerchips-van-15-miljoen-euro-geroofd-uit-vrachtwagen-op-schiphol/",
-   "trend_id": null
-  },
-  {
-   "id": 997,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "New York Times klaagt AI-bedrijf van Musk aan om gebruik van artikelen voor Grok",
-   "samenvatting": "De krant stelt bij een federale rechtbank in San Francisco dat SpaceXSI miljoenen artikelen zonder toestemming heeft gebruikt en dat Grok teksten letterlijk weergeeft. De krant eist miljarden dollars schadevergoeding, na een eerdere zaak tegen OpenAI en Microsoft.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement",
-   "trend_id": null
-  },
-  {
-   "id": 996,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "Oostenrijk verbiedt slimme brillen op scholen",
-   "samenvatting": "De Oostenrijkse minister van Onderwijs verbiedt slimme brillen op scholen vanwege zorgen over privacy en ongewenste opnames in de klas. De camera in zulke brillen is voor omstanders vaak nauwelijks zichtbaar.",
-   "bron": "Emerce",
-   "url": "https://www.emerce.nl/nieuws/oostenrijk-verbiedt-slimme-brillen-scholen",
-   "trend_id": null
-  },
-  {
-   "id": 994,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "Basisscholen kunnen AI-functies in Google Zoeken niet uitzetten",
-   "samenvatting": "Volgens Google zijn de AI-antwoorden niet los van de zoekmachine uit te schakelen, en daarover zijn Kamervragen gesteld. Jurist Arnoud Engelfriet ziet in de Europese Digital Services Act een mogelijke route om Google tot een uitschakeloptie te dwingen. Het punt telt voor opdrachten waarin leerlingen zelf bronnen moeten zoeken en vergelijken.",
-   "bron": "Ius Mentis",
-   "url": "https://blog.iusmentis.com/2026/12/08/wie-bepaalt-of-kinderen-ai-gebruiken-google-of-de-school/",
-   "trend_id": 49
-  },
-  {
-   "id": 993,
-   "datum": "2026-12-08",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Terugkeer via Suez verhoogt druk op Europese havens, spottarief Shanghai-Rotterdam 15 procent hoger",
-   "samenvatting": "Nu containerlijndiensten terugkeren naar het Suezkanaal neemt de druk op de Europese havens toe. De spotprijzen op de route Shanghai-Rotterdam stegen afgelopen week met 15 procent.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/12/08/grotere-druk-op-europese-havens-en-stijgende-tarieven-door-suez-terugkeer/",
-   "trend_id": null
-  },
-  {
-   "id": 992,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "Minister Sjoerdsma naar Washington om nieuwe exportbeperkingen voor ASML tegen te houden",
-   "samenvatting": "De minister wil voorkomen dat het Amerikaanse Congres de Match Act aanneemt, die ASML ook de verkoop van minder geavanceerde chipmachines aan China zou beperken. China is dit jaar goed voor ongeveer 20 procent van de omzet van ASML. Nederland zegt tegenmaatregelen achter de hand te hebben en krijgt steun van de EU.",
-   "bron": "Computable",
-   "url": "https://www.computable.nl/2026/12/07/nederlandse-vuist-op-tafel-in-washington-vanwege-asml/",
-   "trend_id": null
-  },
-  {
-   "id": 991,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "Zorgen over encryptie na vondsten van Anthropic en OpenAI, direct gevaar is er niet",
-   "samenvatting": "Anthropic en OpenAI meldden dat hun modellen zwakke plekken in versleutelingsmethoden hebben gevonden, die volgens hen geen acuut risico vormen. Amerikaanse veiligheidsdiensten, waaronder de NSA, dringen wel aan op overstappen op sterkere encryptie. MIT Technology Review beschrijft hoe vage en tegenstrijdige communicatie het lastig maakte de ernst in te schatten.",
-   "bron": "MIT Technology Review",
-   "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
-   "trend_id": 5
-  },
-  {
-   "id": 990,
-   "datum": "2026-12-08",
-   "vakgebied": "AI",
-   "kop": "Kabinet en onderwijsraden: AI mag het denken en leren van leerlingen niet overnemen",
-   "samenvatting": "Staatssecretaris Tielen presenteerde met PO-Raad, VO-raad, Kennisnet en SIVON een regieplan voor digitalisering en AI in het basis- en voortgezet onderwijs. De docent blijft verantwoordelijk voor de les, en begin 2027 volgen verdere landelijke afspraken over AI in de klas. Mbo en hbo vallen niet onder dit plan.",
-   "bron": "Rijksoverheid",
-   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/kabinet-en-onderwijspartijen-maken-afspraken-over-ai-en-technologie-op-school",
-   "trend_id": null
-  },
-  {
-   "id": 988,
-   "datum": "2026-12-07",
-   "vakgebied": "Operations en industrie",
-   "kop": "AVR gaat ongebruikte netcapaciteit van Tronox benutten in de Botlek",
-   "samenvatting": "Afvalverwerker AVR en Tronox delen via een groepstransportovereenkomst met Stedin transportcapaciteit voor elektriciteit, die vrij is omdat Tronox zijn productielocatie in de Botlek heeft stilgelegd. AVR kan die gebruiken als de eigen stroomproductie terugvalt en hoeft dan niet uit te wijken naar dieselaggregaten en gasketels om afvalverwerking en warmtelevering op gang te houden.",
-   "bron": "Industrielinqs",
-   "url": "https://www.industrielinqs.nl/transitie/2026/12/avr-benut-vrijgekomen-netcapaciteit-tronox-voor-continuiteit-afvalverwerking-en-warmtelevering/",
-   "trend_id": null
-  },
-  {
-   "id": 986,
-   "datum": "2026-12-07",
-   "vakgebied": "AI",
-   "kop": "Kennisnet bouwt publieke AI-voorziening voor het funderend onderwijs",
-   "samenvatting": "Kennisnet ontwikkelt in opdracht van OCW een publieke AI-voorziening, met onder meer SURF, NOLAI en de sectorraden PO en VO, zodat scholen minder afhankelijk zijn van commerciële en niet-Europese aanbieders. In 2027 komt er een experimentele eerste versie, vanaf 2028 beperkt gebruik en in 2030-2031 opschaling.",
-   "bron": "Kennisnet",
-   "url": "https://www.kennisnet.nl/artificial-intelligence/publieke-ai-voorziening-voor-het-funderend-onderwijs/",
-   "trend_id": null
-  },
-  {
-   "id": 985,
-   "datum": "2026-12-07",
-   "vakgebied": "Operations en industrie",
-   "kop": "LEI: lean loopt vast als strategie, dagelijks management en probleemoplossen niet samenhangen",
-   "samenvatting": "Het Lean Enterprise Institute beschrijft dat organisaties vaak maar een of twee van de drie onderdelen invoeren: hoshin kanri, dagelijks management en probleemoplossen. Bij supermarktketen Kroger stokten verbeteringen op een afdeling doordat de leiding niet op één lijn zat en dagelijks management ontbrak. Bij Turner Construction in New York daalde het aantal geregistreerde ongevallen na invoering van hoshin kanri, van een ratio van 5,0 in 2015 naar onder 2,0 in 2021.",
-   "bron": "Lean Enterprise Institute",
-   "url": "https://www.lean.org/the-lean-post/articles/whats-missing-in-your-lean-management-system/",
-   "trend_id": null
-  },
-  {
-   "id": 984,
-   "datum": "2026-12-07",
-   "vakgebied": "Operations en industrie",
-   "kop": "EPFL maakt flexibele robotsensoren naar het model van een spinnenweb",
-   "samenvatting": "Een onderzoeksteam onder leiding van EPFL printte flexibele sensoren met de onregelmatige vorm van een spinnenweb, die in meer dan 92 procent van de gevallen het juiste contactpunt herkenden. Dat is beter dan bij een regelmatig radiaal patroon of een raster, en de sensoren zijn bedoeld voor onder meer grijpers en robotarmen.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/asymmetrisch-spinnenweb-inspireert-nauwkeurige-robotsensor/",
-   "trend_id": null
-  },
-  {
-   "id": 981,
-   "datum": "2026-12-07",
-   "vakgebied": "AI",
-   "kop": "Utrechtse onderzoeker: AI-gebruik in de wetenschap is een strategisch vraagstuk, geen IT-kwestie",
-   "samenvatting": "ScienceGuide besprak met Mirko Schäfer (Universiteit Utrecht) twee recente onderzoeken van OpenAI en Anthropic over hoe wetenschappers taalmodellen gebruiken, en wat die cijfers wel en niet zeggen. Schäfer vindt dat instellingen AI-gebruik als strategische opgave moeten behandelen en niet als IT-zaak.",
-   "bron": "ScienceGuide",
-   "url": "https://www.scienceguide.nl/2026/12/waar-industrialisering-de-planeet-vervuilde-dreigt-ai-de-kenniswereld-te-vervuilen/",
-   "trend_id": null
-  },
-  {
-   "id": 980,
-   "datum": "2026-12-07",
-   "vakgebied": "Operations en industrie",
-   "kop": "Amolf en TU Eindhoven maken zachte robots met mechanisch geheugen in hun poten",
-   "samenvatting": "De kleine robots slaan informatie op in hun flexibele poten en veranderen van bewegingspatroon na een botsing. De onderzoekers zien op termijn toepassingen waar weinig ruimte is voor elektronica, zoals inspectie van moeilijk bereikbare industriële installaties.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/robots-passen-gedrag-aan-dankzij-mechanisch-geheugen/",
-   "trend_id": null
-  },
-  {
-   "id": 979,
-   "datum": "2026-12-07",
-   "vakgebied": "Operations en industrie",
-   "kop": "TNO: branden bij drijvend zonnepark op zee kwamen vooral door productiefouten in connectoren",
-   "samenvatting": "Bij de proef bij windpark Hollandse Kust Noord in 2025 lieten scheurtjes in elektrische connectoren water door, wat tot brand leidde. TNO concludeert dat betere kwaliteitscontrole dit had kunnen voorkomen en dat afwijkende meetwaarden uit de test in de haven niet waren opgemerkt.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/belangrijke-lessen-voor-verdere-ontwikkeling-zonne-energie-op-zee-na-noordzee-pilot/",
-   "trend_id": null
-  },
-  {
-   "id": 977,
-   "datum": "2026-12-07",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Gasunie: waterstofleiding op Maasvlakte beschadigd door graafwerk",
-   "samenvatting": "Volgens leidingbeheerder Gasunie is de waterstofleiding op de Maasvlakte beschadigd bij graafwerkzaamheden; hoe de brand daarna ontstond wordt nog onderzocht. Er vielen geen gewonden, maar de afsluiting van het gebied legde maandagochtend onder meer weg- en spoorvervoer stil.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/12/07/waterstofbrand-maasvlakte-komt-doordat-leiding-is-beschadigd-tijdens-graafwerk/",
-   "trend_id": null
-  },
-  {
-   "id": 976,
-   "datum": "2026-12-07",
-   "vakgebied": "AI",
-   "kop": "Onderzoekers: instellingen mogen verantwoordelijkheid voor AI in toetsing niet op docenten afschuiven",
-   "samenvatting": "Desirée Joosten-ten Brinke (Maastricht University) en Kelly Beekman (Fontys) stellen dat instellingen docenten niet verantwoordelijk kunnen maken voor AI in toetsing zonder hen daarvoor toe te rusten. Volgens hen moet het oordeelsvermogen van docenten worden ontwikkeld en onderling gedeeld.",
-   "bron": "ScienceGuide",
-   "url": "https://www.scienceguide.nl/2026/12/instellingen-mogen-verantwoordelijkheid-rond-ai-gebruik-niet-afschuiven-op-docenten/",
-   "trend_id": 49
-  },
-  {
-   "id": 974,
-   "datum": "2026-12-07",
-   "vakgebied": "AI",
-   "kop": "Autoriteit Persoonsgegevens: AI gaat sneller dan verwacht en tweedeling dreigt",
-   "samenvatting": "De Autoriteit Persoonsgegevens meldt dat de ontwikkeling en het gebruik van AI veel sneller gaan dan verwacht. Volgens de toezichthouder kan niet iedereen de kansen even goed benutten en is de samenleving daar onvoldoende op voorbereid.",
-   "bron": "Autoriteit Persoonsgegevens",
-   "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-ai-versnelt-bijna-onbeheersbaar-tweedeling-samenleving-dreigt",
-   "trend_id": 1
-  },
-  {
-   "id": 973,
-   "datum": "2026-12-07",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Ook containerbinnenvaart ligt stil door waterstofbrand op Maasvlakte",
-   "samenvatting": "Op de grote containerterminals op de Maasvlakte werden maandagochtend ook geen binnenvaartschepen afgehandeld, nadat weg en spoor al waren afgesloten. Volgens leidingbeheerder Gasunie is de waterstofleiding beschadigd door graafwerkzaamheden; hoe de brand precies ontstond, wordt nog onderzocht.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/binnenvaart/2026/12/07/ook-containerbinnenvaart-ligt-plat-door-brand-bij-maasvlakte/",
    "trend_id": null
   }
  ],

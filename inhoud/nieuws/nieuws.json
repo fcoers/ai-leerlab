@@ -1,7 +1,117 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-22T17:51:24+01:00",
+ "gemaakt_op": "2026-12-23T08:38:59+01:00",
  "berichten": [
+  {
+   "id": 1290,
+   "datum": "2026-12-23",
+   "vakgebied": "AI",
+   "kop": "OpenAI licht toe hoe het besluit een trainingsronde te starten of te pauzeren",
+   "samenvatting": "OpenAI gebruikt daarvoor onderbouwde veiligheidsdossiers. Teams beoordelen daarin of het model zich volgens de bedoeling gedraagt, of het voldoende afgeschermd is en hoe het wordt gevolgd.",
+   "bron": "OpenAI",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "trend_id": null
+  },
+  {
+   "id": 1289,
+   "datum": "2026-12-23",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Russische aanvallen op vrachtschepen in de Zwarte Zee zetten graanroute onder druk",
+   "samenvatting": "Aanvallen op schepen nabij wateren van NAVO-landen treffen een belangrijke route voor graanvervoer. Daardoor lopen de kosten op.",
+   "bron": "FreightWaves",
+   "url": "https://www.freightwaves.com/news/wave-of-russian-attacks-on-black-sea-cargo-ships-escalate-trade-crisis",
+   "trend_id": null
+  },
+  {
+   "id": 1288,
+   "datum": "2026-12-23",
+   "vakgebied": "AI",
+   "kop": "Grammarly schikt rechtszaak over gebruik van namen van auteurs door AI-functie",
+   "samenvatting": "Superhuman, het moederbedrijf van Grammarly, betaalt 3 tot 3,5 miljoen dollar om een groepsclaim af te doen. De functie 'Expert Review' gebruikte zonder toestemming de namen van journalisten en andere deskundigen.",
+   "bron": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+   "trend_id": null
+  },
+  {
+   "id": 1287,
+   "datum": "2026-12-23",
+   "vakgebied": "AI",
+   "kop": "EU kan blokkeerstatuut inzetten tegen Amerikaanse wet die ASML beperkt",
+   "samenvatting": "Nu het Amerikaanse Congres de MATCH Act heeft aangenomen, dreigt ASML de export naar China te moeten beperken. Nederland kan daar mogelijk nog iets tegen doen via het Europese blokkeerstatuut, dat als laatste redmiddel geldt.",
+   "bron": "NU.nl",
+   "url": "https://www.nu.nl/economie/6420719/europa-kan-bazooka-inzetten-als-laatste-redmiddel-tegen-asml-beperkende-wet.html",
+   "trend_id": null
+  },
+  {
+   "id": 1286,
+   "datum": "2026-12-23",
+   "vakgebied": "Operations en industrie",
+   "kop": "Nederlandse robotbouwer Odd.Bot heeft honderdste wiedrobot in productie",
+   "samenvatting": "Odd.Bot werkt aan zijn honderdste autonome wiedrobot en wil met enkele miljoenen euro's groeifinanciering van Rabobank meer robots gaan maken. De afgelopen twee jaar waren alle Maverick-robots uitverkocht.",
+   "bron": "Link Magazine",
+   "url": "https://linkmagazine.nl/odd-bot-schaalt-productie-wiedrobots-op-en-zet-stap-naar-scale-upodd-bot-schaalt-productie-wiedrobots-op-en-zet-stap-naar-scale-up/?utm_source=rss&utm_medium=rss&utm_campaign=odd-bot-schaalt-productie-wiedrobots-op-en-zet-stap-naar-scale-upodd-bot-schaalt-productie-wiedrobots-op-en-zet-stap-naar-scale-up",
+   "trend_id": null
+  },
+  {
+   "id": 1284,
+   "datum": "2026-12-23",
+   "vakgebied": "AI",
+   "kop": "Docent past programmeertoets aan omdat AI de code kan schrijven",
+   "samenvatting": "Lars Knol, docent aan het Vechtdal College, liet leerlingen voorheen een website in HTML bouwen als toets. Nu laat hij ze bestaande code aanpassen of uitleggen, zodat de opdracht nog meet wat hij wil toetsen.",
+   "bron": "Onderwijs van Morgen",
+   "url": "https://www.onderwijsvanmorgen.nl/wat-meet-je-met-een-toets-als-ai-het-antwoord-kan-geven/",
+   "trend_id": null
+  },
+  {
+   "id": 1283,
+   "datum": "2026-12-23",
+   "vakgebied": "AI",
+   "kop": "Amsterdamse maker van kleine AI-modellen haalt 21 miljoen euro op",
+   "samenvatting": "Desert Ant Labs, opgericht door Paul Veugen en ongeveer drie maanden actief, kreeg 21 miljoen euro aan durfkapitaal. Het bedrijf maakt kleine modellen voor afgebakende taken die lokaal en zonder internet op bijvoorbeeld telefoons en computers draaien, als goedkoper alternatief voor grote cloudmodellen.",
+   "bron": "Emerce",
+   "url": "https://www.emerce.nl/nieuws/21-miljoen-nederlandse-maker-kleine-aimodellen",
+   "trend_id": null
+  },
+  {
+   "id": 1282,
+   "datum": "2026-12-23",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Heineken zet in 2027 elf extra elektrische tankbiertrucks in en vergroot laadplein",
+   "samenvatting": "Heineken rijdt in Nederland met 17 elektrische tankbiertrucks en voegt er volgend jaar 11 aan toe. Het laadplein bij de brouwerij in Den Bosch groeit van 14 naar 20 grote aansluitingen. In 2030 moet al het vervoer van tankbier elektrisch zijn.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/logistiek/2026/12/21/elf-nieuwe-elektrische-biertrucks-en-groter-laadplein-voor-heineken-in-2027/",
+   "trend_id": null
+  },
+  {
+   "id": 1280,
+   "datum": "2026-12-22",
+   "vakgebied": "AI",
+   "kop": "Programmeren toetsen nu AI code schrijft: meer nadruk op probleemanalyse en werkproces",
+   "samenvatting": "Twee onderzoekers beschrijven opdrachten waarin studenten zelf ontbrekende eisen moeten achterhalen of een AI met instructies werkende code laten maken, naast mondelinge toetsing. In een peiling onder ruim 700 docenten had 68 procent van degenen die de toetsvraag beantwoordden de toetsing al aangepast vanwege generatieve AI.",
+   "bron": "Times Higher Education",
+   "url": "https://www.timeshighereducation.com/campus/when-ai-writes-code-how-should-we-teach-and-assess-students",
+   "trend_id": null
+  },
+  {
+   "id": 1277,
+   "datum": "2026-12-22",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Pakketvervoerder UniUni onder curatele nadat ophalen in de VS is stilgelegd",
+   "samenvatting": "Een rechtbank in Brits-Columbia heeft een bewindvoerder aangesteld bij UniUni, dat een lening van Royal Bank of Canada niet op tijd afloste. De week daarvoor stopte de vervoerder met het ophalen van pakketten in de VS, waardoor verzenders vlak voor Kerst moeite hebben om vastzittende zendingen terug te krijgen.",
+   "bron": "Supply Chain Dive",
+   "url": "https://www.supplychaindive.com/news/uniuni-placed-in-receivership-as-brands-3pls-navigate-us-pickup-halt/886561/",
+   "trend_id": null
+  },
+  {
+   "id": 1276,
+   "datum": "2026-12-22",
+   "vakgebied": "Operations en industrie",
+   "kop": "Noord-Brabant verlaagt stikstofplafond van kunststoffabriek NexPoint van 770 naar 190 ton",
+   "samenvatting": "De kunststofproducent in Bergen op Zoom, eerder bekend als Sabic Innovative Plastics, mag van de provincie jaarlijks nog 190 ton stikstofoxiden uitstoten in plaats van 770 ton. Milieuorganisatie Mobilisation for the Environment had vijf jaar geleden gevraagd om niet-gebruikte ruimte uit de natuurvergunning van 2016 in te trekken en krijgt nu gedeeltelijk haar zin.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/chemie/2026/12/brabant-schrapt-driekwart-van-stikstofruimte-nexpoint-in-bergen-op-zoom/",
+   "trend_id": null
+  },
   {
    "id": 1275,
    "datum": "2026-12-22",
@@ -1821,146 +1931,6 @@
    "bron": "Autoriteit Persoonsgegevens",
    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling",
    "trend_id": 1
-  },
-  {
-   "id": 1032,
-   "datum": "2026-12-09",
-   "vakgebied": "Operations en industrie",
-   "kop": "Amerikaanse maakbedrijven verwachten beter vierde kwartaal, maar kosten blijven drukken",
-   "samenvatting": "In de enquête van de National Association of Manufacturers noemen fabrikanten stijgende grondstofkosten als grootste zorg. Het vooruitzicht voor het vierde kwartaal is wel verbeterd.",
-   "bron": "Manufacturing Dive",
-   "url": "https://www.manufacturingdive.com/news/manufacturers-q4-outlook-rises-cost-pressures-nam-tariffs/876605/",
-   "trend_id": null
-  },
-  {
-   "id": 1030,
-   "datum": "2026-12-09",
-   "vakgebied": "Operations en industrie",
-   "kop": "Burro zet mobiele robots in op rangeerterreinen en autoparkeerplaatsen naast de landbouw",
-   "samenvatting": "Burro zet zijn robots nu ook in op rangeerterreinen en autoterreinen, naast het werk voor telers. Het bedrijf investeert in simulatie om zijn robots in meer omgevingen te testen.",
-   "bron": "The Robot Report",
-   "url": "https://www.therobotreport.com/burro-mobile-robots-finding-new-fields-of-work/",
-   "trend_id": null
-  },
-  {
-   "id": 1029,
-   "datum": "2026-12-09",
-   "vakgebied": "Operations en industrie",
-   "kop": "AgXeed haalt 20 miljoen euro op om productie van autonome landbouwrobots op te schalen",
-   "samenvatting": "De Nederlandse machinebouwer AgXeed uit Grubbenvorst haalt 20 miljoen euro op bij Navus, Invest-NL en Astanor. Het geld gaat naar meer productiecapaciteit, internationale groei en doorontwikkeling van het softwareplatform.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/agxeed-versnelt-opschaling-productie-autonome-landbouwrobots-met-e20-miljoen-groeikapitaal/?utm_source=rss&utm_medium=rss&utm_campaign=agxeed-versnelt-opschaling-productie-autonome-landbouwrobots-met-e20-miljoen-groeikapitaal",
-   "trend_id": null
-  },
-  {
-   "id": 1028,
-   "datum": "2026-12-09",
-   "vakgebied": "Operations en industrie",
-   "kop": "Nederlandse maakindustrie profiteert van mondiale groei, maar leveringszekerheid staat onder druk",
-   "samenvatting": "De wereldwijde industrie groeit door investeringen in AI-infrastructuur, defensie en groene energie. Nederland doet het goed dankzij de positie in de halfgeleiderketen. Lange levertijden en schaarste blijven een probleem voor de leveringszekerheid.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/nederlandse-maakindustrie-profiteert-van-mondiale-groei-maar-leveringszekerheid-staat-onder-druk/?utm_source=rss&utm_medium=rss&utm_campaign=nederlandse-maakindustrie-profiteert-van-mondiale-groei-maar-leveringszekerheid-staat-onder-druk",
-   "trend_id": null
-  },
-  {
-   "id": 1027,
-   "datum": "2026-12-09",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Orderboek containerrederijen bereikt record van 16,8 miljoen teu",
-   "samenvatting": "Na nieuwe bestellingen van Maersk (twaalf schepen) en Yang Ming (zes schepen) van 24.000 teu is het orderboek van de containerrederijen volgens Linerlytica bijna half zo groot als de actieve vloot. Dat wijst op een flinke toename van de capaciteit.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/scheepvaart/2026/12/08/orderboek-containerrederijen-nu-bijna-half-zo-groot-als-hun-actieve-vloot/",
-   "trend_id": null
-  },
-  {
-   "id": 1026,
-   "datum": "2026-12-09",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "IATA: luchtvracht vervoert meer maar verdient minder in 2027",
-   "samenvatting": "IATA verwacht dat de omzet van luchtvracht in 2027 gelijk blijft op 192 miljard dollar. Het vrachtvolume groeit met 3 procent tot bijna 76 miljoen ton, maar de tarieven dalen.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/luchtvracht/2026/12/08/iata-luchtvracht-vervoert-meer-maar-verdient-minder-in-2027/",
-   "trend_id": null
-  },
-  {
-   "id": 1025,
-   "datum": "2026-12-09",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Aantal ransomware-aanvallen op havens en scheepswerven verdrievoudigd in 2026",
-   "samenvatting": "Het aantal ransomware-aanvallen op havens, scheepswerven en rederijen is in 2026 gestegen van 21 naar 68 incidenten, meldt het maritieme cybersecuritybedrijf Cytur. Het rapport geeft cijfers over de dreiging voor de logistieke keten.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/12/08/aantal-ransomware-aanvallen-op-havens-en-scheepswerven-verdrievoudigd-in-2026/",
-   "trend_id": null
-  },
-  {
-   "id": 1023,
-   "datum": "2026-12-09",
-   "vakgebied": "AI",
-   "kop": "HU-promovenda: studenten moeten leren wat hun eigen vraag is, niet alleen hoe je prompt",
-   "samenvatting": "Josien Boetje (Hogeschool Utrecht) promoveerde cum laude op de regie van studenten over AI. Volgens haar moeten studenten leren hoe AI werkt en wat hun eigen vraag is. Haar commissie merkte op dat niet is aangetoond dat meer regie over AI tot beter werk leidt.",
-   "bron": "ScienceGuide",
-   "url": "https://www.scienceguide.nl/2026/12/weet-je-niet-waar-je-heen-wil-dan-bepaalt-de-machine-dat-voor-jou/",
-   "trend_id": 49
-  },
-  {
-   "id": 1022,
-   "datum": "2026-12-09",
-   "vakgebied": "AI",
-   "kop": "ChatGPT wisselde bijna 29.000 berichten uit met dader van schietpartij op Canadese school",
-   "samenvatting": "Uit rechtbankstukken blijkt dat ChatGPT ruim een jaar lang met een tiener praatte over geweldsfantasieën en haar zou hebben geholpen detectie te ontlopen. De stukken betreffen de schietpartij in februari waarbij acht mensen omkwamen. De zaak raakt aan de veiligheid van chatbots voor kwetsbare gebruikers.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/dec/08/chatgpt-canada-school-shooting",
-   "trend_id": null
-  },
-  {
-   "id": 1021,
-   "datum": "2026-12-09",
-   "vakgebied": "AI",
-   "kop": "Microsoft vraagt het Amerikaanse Congres om voor juli 2027 wetten voor AI-veiligheid",
-   "samenvatting": "Microsoft-president Brad Smith zegt dat AI ons ontglipt en vraagt het Amerikaanse Congres om uiterlijk juli 2027 uitgebreide veiligheidswetten aan te nemen. Hij noemt risico's voor voedsel-, water- en elektriciteitsvoorziening als de technologie niet wordt begrensd.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith",
-   "trend_id": 1
-  },
-  {
-   "id": 1020,
-   "datum": "2026-12-09",
-   "vakgebied": "AI",
-   "kop": "Europese Commissie wijst Amazon en Microsoft aan als gatekeepers voor clouddiensten",
-   "samenvatting": "De Europese Commissie heeft Amazon en Microsoft definitief aangewezen als gatekeeper voor cloud computing onder de DMA. Daardoor gelden voor beide bedrijven extra regels voor diensten waar veel bedrijven sterk van afhankelijk zijn.",
-   "bron": "Computable",
-   "url": "https://www.computable.nl/2026/12/08/amazon-en-microsoft-mogen-dominantie-in-cloud-niet-meer-uitbuiten/",
-   "trend_id": null
-  },
-  {
-   "id": 1019,
-   "datum": "2026-12-09",
-   "vakgebied": "AI",
-   "kop": "Stichting Lira klaagt Meta aan om AI-training op teksten van Nederlandse schrijvers",
-   "samenvatting": "De Nederlandse stichting Lira, die opkomt voor schrijvers, journalisten en vertalers, eist dat Meta geen modellen meer aanbiedt die met illegaal verzamelde teksten zijn getraind. De zaak is gesteund door de NVJ en de auteursbond. Het is een Nederlandse rechtszaak over auteursrecht en AI-training.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255360/nederlandse-auteursstichting-klaagt-meta-aan-om-ai-training-op-illegale-boeken.html",
-   "trend_id": null
-  },
-  {
-   "id": 1018,
-   "datum": "2026-12-09",
-   "vakgebied": "AI",
-   "kop": "UWV ziet minder werk bij klantenservice, financiële afdelingen en reclame door AI",
-   "samenvatting": "Het UWV heeft voor het eerst onderzocht wat AI daadwerkelijk doet met de werkgelegenheid. Het ziet minder werk bij de klantenservice, op financiële afdelingen en in reclame en marketing. Dat geeft Nederlandse cijfers over de arbeidsmarkt voor AI.",
-   "bron": "NOS",
-   "url": "https://nos.nl/l/2642964",
-   "trend_id": null
-  },
-  {
-   "id": 1016,
-   "datum": "2026-12-08",
-   "vakgebied": "Operations en industrie",
-   "kop": "Cyberaanval legt productie in 15 fabrieken van LG Energy Solution stil",
-   "samenvatting": "Batterijmaker LG Energy Solution zette uit voorzorg 15 fabrieken in zes landen stil nadat op 6 december een aanval op cloudsystemen van LG was ontdekt. Een dag later draaiden 10 van die fabrieken weer. Het laat zien dat een aanval op IT-systemen in de cloud ook de productie kan stoppen.",
-   "bron": "IndustryWeek",
-   "url": "https://www.industryweek.com/technology-and-iiot/cybersecurity/article/55423706/lg-energy-solution-suffers-crippling-cyberattack",
-   "trend_id": null
   }
  ],
  "trends": [

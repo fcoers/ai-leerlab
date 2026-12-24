@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-24T12:53:48+01:00",
+ "gemaakt_op": "2026-12-24T14:11:54+01:00",
  "berichten": [
   {
    "id": 1318,
@@ -1961,16 +1961,6 @@
    "bron": "Autoriteit Persoonsgegevens",
    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/grote-belangstelling-voor-eerste-pilot-grondrechtenbeoordeling-ai-fria",
    "trend_id": 1
-  },
-  {
-   "id": 1060,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "SURF: meeste privacyrisico's van studentsysteem Osiris zijn aangepakt",
-   "samenvatting": "Uit een bijgewerkte DPIA blijkt dat de meeste maatregelen uit 2025 voor Osiris zijn uitgevoerd en dat instellingen het systeem kunnen blijven gebruiken. Er staat nog een hoog risico open bij gebruik voor taken onder de wet op de geneeskundige behandelingsovereenkomst (WGBO), en een middelhoog risico bij het beheer van back-upsleutels. Instellingen moeten de adviezen zelf toepassen op hun eigen situatie, onder meer bij het inrichten van autorisaties.",
-   "bron": "SURF",
-   "url": "https://www.surf.nl/nieuws/update-dpia-osiris-toont-aan-meeste-risicos-zijn-aangepakt",
-   "trend_id": null
   }
  ],
  "trends": [

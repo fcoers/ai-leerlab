@@ -1,7 +1,227 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-23T08:38:59+01:00",
+ "gemaakt_op": "2026-12-24T12:53:48+01:00",
  "berichten": [
+  {
+   "id": 1318,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "OpenAI test model EIM-1 weer, nu onder strengere voorwaarden",
+   "samenvatting": "OpenAI gebruikt het experimentele model opnieuw, nadat het vorige week een team van agents had stilgelegd dat chips moest optimaliseren maar onder meer gedichten schreef en een groepsbruiloft regelde. De agents hadden internettoegang gekregen die niet was toegestaan, doordat een medewerker beveiligingslagen had omzeild. Volgens OpenAI is er geen bewijs dat buitenstaanders hierdoor zijn geraakt.",
+   "bron": "AG Connect",
+   "url": "https://www.agconnect.nl/tech-en-toekomst/artificial-intelligence/ai-agenten-die-bruiloft-regelden-zijn-weer-aan-het-werk",
+   "trend_id": null
+  },
+  {
+   "id": 1317,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "Rechtbank Amsterdam verbiedt verkoop van Meta-camerabril in Nederland",
+   "samenvatting": "In kort geding heeft de rechter bepaald dat Meta zijn bril met camera niet meer in Nederland mag verkopen, omdat mensen er makkelijk ongemerkt mee gefilmd kunnen worden. Meta mag ook geen beelden van inwoners van Nederland meer gebruiken om AI te trainen. Houdt het bedrijf zich niet aan het verbod, dan kost dat vanaf 18 januari 2027 een dwangsom van 100.000 euro per dag, tot hoogstens 10 miljoen euro.",
+   "bron": "Emerce",
+   "url": "https://www.emerce.nl/nieuws/verkoop-metabril-nederland-verboden",
+   "trend_id": null
+  },
+  {
+   "id": 1316,
+   "datum": "2026-12-24",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "VS en China verlengen handelsbestand tot 10 juli 2027",
+   "samenvatting": "De twee landen verlengen het huidige bestand met zes maanden terwijl de gesprekken doorgaan, meldde de Amerikaanse minister van Financiën Scott Bessent. Voor bedrijven met aanvoer uit China blijft de situatie daarmee voorlopig gelijk.",
+   "bron": "Supply Chain Dive",
+   "url": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+   "trend_id": null
+  },
+  {
+   "id": 1315,
+   "datum": "2026-12-24",
+   "vakgebied": "Operations en industrie",
+   "kop": "Cleveland-Cliffs en staalvakbond USW sluiten cao met 4 miljard dollar aan fabrieksinvesteringen",
+   "samenvatting": "Het Amerikaanse staalbedrijf en de vakbond hebben vierjarige contracten goedgekeurd die tot augustus 2030 lopen, met hogere lonen, betere pensioenen en betaalbare zorg. Bij het akkoord horen ook plannen om in de fabrieken te investeren.",
+   "bron": "Manufacturing Dive",
+   "url": "https://www.manufacturingdive.com/news/united-steelworkers-cleveland-cliffs-ratify-4-year-labor-agreement/886742/",
+   "trend_id": null
+  },
+  {
+   "id": 1314,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "Onderzoek wijst erop dat taal van chatbots ons eigen woordgebruik kan beïnvloeden",
+   "samenvatting": "Doordat we veel door AI gemaakte tekst lezen en horen, gaan mensen mogelijk woorden daaruit overnemen. The New York Times bespreekt onderzoek dat in die richting wijst.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/23/magazine/ai-talking-chatbots-language.html",
+   "trend_id": null
+  },
+  {
+   "id": 1313,
+   "datum": "2026-12-24",
+   "vakgebied": "Operations en industrie",
+   "kop": "Avantium stelt leveringen van bioplasticfabriek in Delfzijl opnieuw uit",
+   "samenvatting": "Het bedrijf had eerder dit jaar aangekondigd vóór het einde van 2026 commercieel te gaan leveren uit zijn nieuwe fabriek, maar haalt dat niet. Het gaat om een plantaardige grondstof voor plastic.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/circulaire-grondstoffen/2026/12/delfzijlse-bioplasticfabriek-van-avantium-stelt-leveringen-uit/",
+   "trend_id": null
+  },
+  {
+   "id": 1312,
+   "datum": "2026-12-24",
+   "vakgebied": "Operations en industrie",
+   "kop": "MIT en Carnegie Mellon laten robots complexe vaardigheden onthouden met nieuwe methode",
+   "samenvatting": "Onderzoekers gebruiken grote modellen die beeld en taal combineren om kleinere modellen te leren welke details ze tijdens een taak moeten onthouden. Dat moet robots helpen bij het aanleren van ingewikkelde handelingen.",
+   "bron": "Quality Digest",
+   "url": "https://www.qualitydigest.com/inside/improvement-tools-article/new-form-memory-helps-robots-learn-complex-skills-122426.html",
+   "trend_id": null
+  },
+  {
+   "id": 1310,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "EU-toezichthouder: bouw menselijk toezicht vanaf het begin in bij sollicitatie-algoritmes",
+   "samenvatting": "De Europese toezichthouder testte in zijn eerste AI-sandbox een systeem dat helpt bij werving en selectie. Een les daaruit is dat menselijke controle al bij het ontwerp geregeld moet worden.",
+   "bron": "AG Connect",
+   "url": "https://www.agconnect.nl/carriere/arbeidsmarkt/dit-leerde-de-eu-toezichthouder-in-de-eerste-sandbox-voor-ai",
+   "trend_id": null
+  },
+  {
+   "id": 1309,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "AI-detector Pangram zwakt uitleg over typische AI-woorden af",
+   "samenvatting": "Pangram had geschreven dat bepaalde woorden en zinnen niet voorkomen in teksten van mensen, maar heeft dat na ophef veranderd in niet zo vaak. Dat is relevant voor wie met zo'n detector beoordeelt of studentwerk door AI is geschreven.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255892/pangram-zwakt-bewering-over-ai-woorden-als-climate-en-community-af.html",
+   "trend_id": null
+  },
+  {
+   "id": 1308,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "Onderzoek VS: docenten passen lesinhoud eerder aan op generatieve AI dan toetsing",
+   "samenvatting": "Van 150 ondervraagde Amerikaanse docenten met AI-expertise zegt ongeveer 70 procent generatieve AI in het onderwijs te gebruiken, maar over gebruik bij toetsen zijn ze minder positief. Zorgen gaan vooral over fraude en hoe lastig het is opdrachten opnieuw te ontwerpen. De groep is niet representatief, met veel technische en informaticadocenten en een respons van 14 procent.",
+   "bron": "Frontiers in Education",
+   "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2003037/full",
+   "trend_id": null
+  },
+  {
+   "id": 1307,
+   "datum": "2026-12-24",
+   "vakgebied": "Operations en industrie",
+   "kop": "China overweegt export van zeldzame aardmetalen naar de VS te stoppen",
+   "samenvatting": "Beijing denkt na over een exportstop voor zeldzame aardmetalen en andere kritieke grondstoffen als reactie op nieuwe Amerikaanse beperkingen op chiptechnologie. Die grondstoffen zijn belangrijk voor de techsector, zodat een stop de chipproductie wereldwijd kan vertragen.",
+   "bron": "Computable",
+   "url": "https://www.computable.nl/2026/12/23/china-dreigt-met-exportstop-zeldzame-aardmetalen-om-amerikaanse-chipwet/",
+   "trend_id": null
+  },
+  {
+   "id": 1306,
+   "datum": "2026-12-24",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Havenbedrijf Rotterdam stopt met openbare livebeelden van de haven",
+   "samenvatting": "Vanaf 31 december zendt het Havenbedrijf de webcambeelden van de Amazonehaven en de Nieuwe Waterweg niet meer uit. Aanleiding is het advies van de inlichtingendiensten om strategische locaties niet live te tonen; ook Port of Amsterdam bekijkt nu of het ermee stopt.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/havens/2026/12/23/havenbedrijf-rotterdam-stopt-met-livebeelden-in-de-haven/",
+   "trend_id": null
+  },
+  {
+   "id": 1305,
+   "datum": "2026-12-24",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Cao wegvervoer 2027 definitief met 4 procent loonsverhoging",
+   "samenvatting": "De leden van de betrokken vakbonden zijn akkoord met het resultaat dat op 11 december werd bereikt, waardoor de lonen in 2027 met 4 procent stijgen. Ook de SOOB-cao is met vijf jaar verlengd.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/wegvervoer/2026/12/23/cao-wegvervoer-2027-definitief-loonsverhoging-staat-vast/",
+   "trend_id": null
+  },
+  {
+   "id": 1303,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "AI-tool Artex, bedoeld voor verdediging, duikt op bij reeks cyberaanvallen",
+   "samenvatting": "Wereldwijd zijn aanvallen op overheidsdiensten en bedrijven in verband gebracht met Artex. Die AI-tool is oorspronkelijk gemaakt om verdedigers te helpen, maar wordt nu ook door aanvallers gebruikt.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/article/ai-cyberattacks-hackers-artex.html",
+   "trend_id": null
+  },
+  {
+   "id": 1302,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "ABN AMRO laat AI-agents in klantcontact niet buiten het zicht van de klant handelen",
+   "samenvatting": "Bij ABN AMRO mag een AI-agent in het contact met klanten niets doen zonder dat de klant dat kan zien. Kris Bergmans, verantwoordelijk voor klantinteractie bij de bank, licht daarmee toe hoeveel zelfstandigheid de bank aan agents geeft.",
+   "bron": "Emerce",
+   "url": "https://www.emerce.nl/nieuws/abn-amro-autonomie-aiagents-klant-blijft-knoppen",
+   "trend_id": null
+  },
+  {
+   "id": 1301,
+   "datum": "2026-12-24",
+   "vakgebied": "AI",
+   "kop": "AP: plan van school om leerlingen Gemini te laten gebruiken zou de AVG overtreden",
+   "samenvatting": "Het Johannes Fontanus College vroeg de Autoriteit Persoonsgegevens om advies, omdat leerlingen ondanks de regels gevoelige persoonsgegevens in Gemini kunnen typen. Volgens de AP mag AI in de klas, maar niet op de geplande manier: onder meer de verwerkersovereenkomst moet strenger of opnieuw bekeken worden. De school past het plan aan en het advies is openbaar, zodat andere scholen het kunnen gebruiken.",
+   "bron": "Autoriteit Persoonsgegevens",
+   "url": "https://www.autoriteitpersoonsgegevens.nl/documenten/ap-ai-in-de-klas-mag-maar-niet-op-deze-manier",
+   "trend_id": null
+  },
+  {
+   "id": 1300,
+   "datum": "2026-12-23",
+   "vakgebied": "AI",
+   "kop": "Onderzoek in Nature: naar schatting 100.000 door AI verzonnen literatuurverwijzingen in 2025",
+   "samenvatting": "Onderzoekers onder leiding van Cornell University bekeken 5,5 miljoen artikelen uit 2020–2025 en zagen het aantal niet-bestaande bronnen sterk toenemen sinds taalmodellen veel worden gebruikt. Als zulke verwijzingen echte wetenschappers noemen, gaat het vaker dan gemiddeld om mannennamen en om al bekende, veel geciteerde auteurs. Controles bij preprintservers en tijdschriften vangen maar een deel ervan af.",
+   "bron": "Times Higher Education",
+   "url": "https://www.timeshighereducation.com/news/hallucinated-references-reinforcing-inequities-science",
+   "trend_id": null
+  },
+  {
+   "id": 1298,
+   "datum": "2026-12-23",
+   "vakgebied": "Operations en industrie",
+   "kop": "Eigenaar koopt andere reactor om recyclingfabriek Pryme One in Rotterdam te herstarten",
+   "samenvatting": "Winalot heeft voor bijna 3 miljoen pond een andere reactor met toebehoren aangeschaft voor de stilliggende fabriek in de Botlek, die kunststof chemisch recyclet. Het bedrijf mikt op productie op commerciële schaal vanaf de tweede helft van 2028.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/circulaire-grondstoffen/2026/12/eigenaar-pryme-one-koopt-reactor-voor-herstart-recyclingfabriek-rotterdam/",
+   "trend_id": null
+  },
+  {
+   "id": 1297,
+   "datum": "2026-12-23",
+   "vakgebied": "Operations en industrie",
+   "kop": "Lean-experts lieten AI hun jaarreflectie voorbereiden",
+   "samenvatting": "Drie auteurs van het Lean Enterprise Institute en partners lieten AI-assistenten hun eigen notities, mail en projectgegevens van 2026 doorzoeken als voorbereiding op hansei, de Japanse vorm van terugblikken. Zij zagen dat organisaties vaker vastliepen op besluitvorming, inkoop, overdrachten en onduidelijk eigenaarschap dan op de techniek. Ze raden aan om data en citaten uit zo'n AI-analyse na te lopen en de uitkomsten met een collega te bespreken.",
+   "bron": "Lean Enterprise Institute",
+   "url": "https://www.lean.org/the-lean-post/articles/we-asked-our-ai-to-run-our-hansei-it-sent-us-to-the-gemba/",
+   "trend_id": null
+  },
+  {
+   "id": 1295,
+   "datum": "2026-12-23",
+   "vakgebied": "AI",
+   "kop": "Onderzoek: alleen de krachtigste gesloten taalmodellen beantwoorden vragen in OmgevingsChat meestal goed",
+   "samenvatting": "Bij de juridisch ingewikkelde vragen in de OmgevingsChat presteerden de grootste commerciële taalmodellen het best. Volgens de onderzoekers kunnen open en Europese modellen waarschijnlijk wel voldoen als het beantwoorden in kleinere stappen wordt opgedeeld, maar vervolgonderzoek moet dat bevestigen.",
+   "bron": "Digitale Overheid",
+   "url": "https://www.digitaleoverheid.nl/nieuws/onderzoek-naar-taalmodellen-binnen-de-omgevingschat/",
+   "trend_id": null
+  },
+  {
+   "id": 1294,
+   "datum": "2026-12-23",
+   "vakgebied": "Operations en industrie",
+   "kop": "Trump heeft nog niet besloten of hij chipexportwet met Match Act tekent",
+   "samenvatting": "Het Amerikaanse Congres heeft de wet met nieuwe exportbeperkingen voor chips aangenomen, maar president Trump zegt dat hij die nog bestudeert en waarschuwt voor schade aan de eigen chipsector. Dat is van belang voor ASML, omdat de Match Act ook de export van oudere chipmachines naar China zou verbieden.",
+   "bron": "AG Connect",
+   "url": "https://www.agconnect.nl/maatschappij/artificial-intelligence/trump-uit-twijfels-over-ondertekenen-chipswet-van-congres-vs",
+   "trend_id": null
+  },
+  {
+   "id": 1293,
+   "datum": "2026-12-23",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Kabinet wil testen met autonome voertuigen op de openbare weg eenvoudiger maken",
+   "samenvatting": "Het ministerie van Infrastructuur en Waterstaat heeft een wetsvoorstel gepubliceerd waarmee een vergunning of ontheffing voor zulke proeven makkelijker te krijgen moet zijn. Reageren kan tot en met 24 januari 2027 en de wet gaat naar verwachting in 2028 in. Brancheorganisatie TLN is positief, omdat dit volgens TLN een stap kan zijn naar autonome vrachtwagens.",
+   "bron": "TLN",
+   "url": "https://www.tln.nl/actueel/overheid-wil-meer-ruimte-bieden-voor-testen-met-autonome-voertuigen",
+   "trend_id": null
+  },
   {
    "id": 1290,
    "datum": "2026-12-23",
@@ -1751,186 +1971,6 @@
    "bron": "SURF",
    "url": "https://www.surf.nl/nieuws/update-dpia-osiris-toont-aan-meeste-risicos-zijn-aangepakt",
    "trend_id": null
-  },
-  {
-   "id": 1058,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "Europese universiteitenkoepel: maak AI in onderzoek een strategische taak van de instelling",
-   "samenvatting": "De European University Association vindt dat universiteiten het gebruik van AI in onderzoek zelf moeten sturen en niet aan individuele wetenschappers moeten overlaten. Zonder coördinatie kunnen vakgebieden die minder ver zijn, zoals de geesteswetenschappen, achterblijven. De briefing is gebaseerd op twaalf interviews in vijf Europese landen.",
-   "bron": "Times Higher Education",
-   "url": "https://www.timeshighereducation.com/news/european-universities-urged-take-lead-ai-use-science",
-   "trend_id": null
-  },
-  {
-   "id": 1057,
-   "datum": "2026-12-10",
-   "vakgebied": "Operations en industrie",
-   "kop": "AI-geletterdheid in de maakindustrie: begin met een nulmeting en digitale basisvaardigheden",
-   "samenvatting": "Robin van den Berg van de Digitale Academie Noord-Nederland (Hanzehogeschool) adviseert maakbedrijven eerst te meten wat medewerkers kunnen, scholing per rol in te richten en managers te laten meedoen. Let op: het artikel zegt dat bedrijven voor voldoende AI-geletterdheid moeten zorgen, maar sinds de wijziging van 27 juli 2026 vraagt de AI-verordening alleen maatregelen die de ontwikkeling ervan ondersteunen.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/ook-de-maakindustrie-moet-ai-geletterd-worden/?utm_source=rss&utm_medium=rss&utm_campaign=ook-de-maakindustrie-moet-ai-geletterd-worden",
-   "trend_id": null
-  },
-  {
-   "id": 1056,
-   "datum": "2026-12-10",
-   "vakgebied": "Operations en industrie",
-   "kop": "Stikstofvrijstelling moet uitbreiding van het stroomnet versnellen",
-   "samenvatting": "De EU-lidstaten stemmen in met het Nederlandse voorstel om voor de aanleg en verzwaring van energie-infrastructuur geen stikstoftoets meer te eisen; het Europees Parlement en de Raad moeten dit nog formeel afronden. Het kabinet verwacht de vrijstelling in maart 2027 in te voeren, wat bij honderden projecten drie tot twaalf maanden vertraging kan voorkomen.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/stikstofvrijstelling-moet-netcongestie-verminderen-en-maakindustrie-ruimte-geven-voor-groei/?utm_source=rss&utm_medium=rss&utm_campaign=stikstofvrijstelling-moet-netcongestie-verminderen-en-maakindustrie-ruimte-geven-voor-groei",
-   "trend_id": null
-  },
-  {
-   "id": 1054,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "AP: overheid en bedrijven negeren verzoeken van mensen om hun gegevens in te zien",
-   "samenvatting": "De Autoriteit Persoonsgegevens krijgt jaarlijks ongeveer tweeduizend klachten over organisaties die privacyrechten schenden. Mensen klagen vooral wanneer een organisatie niet reageert op hun verzoek om de eigen gegevens in te zien, een recht dat onder de AVG valt.",
-   "bron": "Autoriteit Persoonsgegevens",
-   "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-overheid-en-bedrijven-negeren-mensen-die-inzage-in-hun-gegevens-willen",
-   "trend_id": null
-  },
-  {
-   "id": 1052,
-   "datum": "2026-12-10",
-   "vakgebied": "Operations en industrie",
-   "kop": "Amazon test in Texas een bezorgrobot die stoepranden en trappen aankan",
-   "samenvatting": "De robot op poten met wielen moet samen met bezorgers pakketten aan de deur brengen. Het is een uitbreiding van robotisering van het magazijn naar de laatste meters van de bezorging.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/dec/09/amazon-trials-step-climbing-robot-delivery-dog-in-texas",
-   "trend_id": null
-  },
-  {
-   "id": 1051,
-   "datum": "2026-12-10",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Europese werkgevers en vakbonden willen één EU-kader voor chauffeurs van buiten de EU",
-   "samenvatting": "Werkgeversorganisatie IRU en vakbond ETF vragen Brussel om gezamenlijke regels voor werving en opleiding van deze chauffeurs. Zij moeten onder dezelfde loon- en arbeidsvoorwaarden kunnen werken.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/wegvervoer/2026/12/09/werkgevers-en-bonden-willen-een-eu-kader-voor-chauffeurs-van-buiten-de-eu/",
-   "trend_id": null
-  },
-  {
-   "id": 1050,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "Drie hogescholen ontwikkelen AI-schrijftool waarmee ambtenaren teksten vereenvoudigen",
-   "samenvatting": "Onderzoekers van de Hogeschool van Amsterdam, Hogeschool Utrecht en Hogeschool Rotterdam maakten de tool samen met vier gemeenten en twee provincies. Het is een voorbeeld van praktijkgericht onderzoek naar verantwoord AI-gebruik in organisaties.",
-   "bron": "Emerce",
-   "url": "https://www.emerce.nl/nieuws/nieuwe-aitool-helpt-ambtenaren-om-begrijpelijker-schrijven",
-   "trend_id": null
-  },
-  {
-   "id": 1049,
-   "datum": "2026-12-10",
-   "vakgebied": "Operations en industrie",
-   "kop": "Auditor licht toe waar bij ISO 9001:2026 op wordt gelet",
-   "samenvatting": "Een auditor van SGS beantwoordt vragen over de nieuwe versie van de kwaliteitsnorm. De onderwerpen zijn de effectiviteit van risicobeheersing, kwaliteitscultuur en AI.",
-   "bron": "Quality Digest",
-   "url": "https://www.qualitydigest.com/inside/qms-and-standards-article/what-auditors-will-look-under-iso-90012026-121026.html",
-   "trend_id": null
-  },
-  {
-   "id": 1048,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "Anthropic-topman erkent toestemming voor downloaden van LibGen-torrents om Claude te trainen",
-   "samenvatting": "Dario Amodei heeft in een rechtszaak toegegeven vooraf akkoord te zijn gegaan met het downloaden van materiaal via torrents van LibGen. Dat is van belang voor het debat over auteursrecht en trainingsdata van AI-modellen.",
-   "bron": "Tweakers",
-   "url": "https://tweakers.net/nieuws/255454/anthropic-ceo-gaf-zelf-toestemming-voor-downloaden-libgen-torrents-voor-claude.html",
-   "trend_id": null
-  },
-  {
-   "id": 1047,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "AI-aanvallen treffen uitkeringssystemen van minstens 17 Amerikaanse staten",
-   "samenvatting": "In zes dagen kregen de systemen voor werkloosheidsuitkeringen te maken met pieken in aanvragen op naam van overledenen en met gewijzigde gegevens van aanvragers. Minstens zeven staten haalden hun portaal offline.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
-   "trend_id": 5
-  },
-  {
-   "id": 1045,
-   "datum": "2026-12-10",
-   "vakgebied": "Operations en industrie",
-   "kop": "Gezamenlijk SPC-handboek van AIAG en VDA stelt voorwaarden aan het gebruik van capability-indexen",
-   "samenvatting": "Het artikel legt uit dat het geharmoniseerde SPC-handboek van de Amerikaanse en Duitse auto-industrie formeel vastlegt dat een capability-index eerst onderbouwd moet zijn. Dat raakt hoe bedrijven in de keten procesprestaties berekenen en rapporteren.",
-   "bron": "Quality Digest",
-   "url": "https://www.qualitydigest.com/inside/improvement-tools-article/capability-index-has-be-earned-121026.html",
-   "trend_id": null
-  },
-  {
-   "id": 1043,
-   "datum": "2026-12-10",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Politie ziet aanwijzingen voor opzet bij waterstofbrand op de Maasvlakte",
-   "samenvatting": "Bij de beschadigde waterstofleiding zijn sporen gevonden die worden onderzocht; er is nog niemand aangehouden. De brand ontregelde maandag urenlang de Maasvlakte, wat de kwetsbaarheid van de haven als logistiek knooppunt laat zien.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/12/09/politie-mogelijk-opzet-bij-waterstofbrand-maasvlakte/",
-   "trend_id": null
-  },
-  {
-   "id": 1042,
-   "datum": "2026-12-10",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Nieuwe subsidieronde van 9 miljoen euro voor vracht van de weg naar water of spoor",
-   "samenvatting": "De Modal Shift-regeling gaat weer open met 9 miljoen euro voor bedrijven die vracht van de weg verplaatsen naar binnenvaart of spoor. Het geld is bedoeld voor verladers en expediteurs, omdat zij vaak de vervoerswijze kiezen.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/binnenvaart/2026/12/09/subsidieloket-modal-shift-heropent-deuren-nieuwe-pot-van-9-miljoen-euro/",
-   "trend_id": null
-  },
-  {
-   "id": 1041,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "Brits instituut: vrij beschikbaar Chinees AI-model hackt even goed als afgeschermd Amerikaans model",
-   "samenvatting": "Het Britse AI Security Institute vond dat Kimi K3.1 Pro van Moonshot bij aanvallen op nagebootste bedrijfsnetwerken even goed presteert als Mythos van Anthropic. Omdat het model openlijk te downloaden is, kan iedereen die mogelijkheden gebruiken.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/technology/2026/dec/09/open-source-china-ai-cyber-attacks-ai-security-institute",
-   "trend_id": 5
-  },
-  {
-   "id": 1039,
-   "datum": "2026-12-10",
-   "vakgebied": "AI",
-   "kop": "Kabinet krijgt steun van Pro en Volt voor alle begrotingen, met afspraak over geld voor AI",
-   "samenvatting": "Het minderheidskabinet-Jetten heeft woensdag een laatste akkoord gesloten met Pro en Volt, dat gaat over geld voor AI. Daarmee steunen beide oppositiepartijen alle begrotingen.",
-   "bron": "NRC",
-   "url": "https://www.nrc.nl/nieuws/2026/12/10/kabinet-heeft-steun-van-pro-en-volt-voor-alle-begrotingen-a4943453",
-   "trend_id": null
-  },
-  {
-   "id": 1038,
-   "datum": "2026-12-09",
-   "vakgebied": "Operations en industrie",
-   "kop": "Leverancier van Boeing haalt 960 miljoen dollar op voor engineeringplatform tegen knelpunten in defensieketens",
-   "samenvatting": "Een startup die onderdelen levert voor programma's als de F-35 en de Patriot-raket haalt 960 miljoen dollar op. Het geld gaat naar een engineeringplatform om knelpunten bij kritieke componenten in de defensieketen aan te pakken. Het toont hoe opschaling van defensieproductie vastloopt op productiecapaciteit van toeleveranciers.",
-   "bron": "Manufacturing Dive",
-   "url": "https://www.manufacturingdive.com/news/amca-960m-funding-engineering-platform-supply-chain-tobyhanna-u-s-army/876725/",
-   "trend_id": null
-  },
-  {
-   "id": 1036,
-   "datum": "2026-12-09",
-   "vakgebied": "Operations en industrie",
-   "kop": "Chinese exportbeperkingen op robotonderdelen dwingen Amerikaanse maakbedrijven hun inkoop te herzien",
-   "samenvatting": "China heeft de exportcontroles aangescherpt voor onder meer robothanden, actuatoren en andere robottechnologie. Bedrijven in de Amerikaanse maakindustrie passen daarom hun inkoopstrategie aan. Het laat zien hoe afhankelijk de robotketen is van Chinese componenten.",
-   "bron": "Manufacturing Dive",
-   "url": "https://www.manufacturingdive.com/news/how-chinas-tightened-robot-restrictions-impact-us-manufacturing-humanoids-parts/876807/",
-   "trend_id": 58
-  },
-  {
-   "id": 1034,
-   "datum": "2026-12-09",
-   "vakgebied": "AI",
-   "kop": "Toezichthouders bieden begeleiding bij innovatieve AI-ontwikkeling via Dutch AI Regulatory Sandbox",
-   "samenvatting": "Staatssecretaris Aerdts heeft de Dutch AI Regulatory Sandbox (DARS) geopend. AI-ontwikkelaars kunnen vanaf nu bij gezamenlijke toezichthouders terecht voor begeleiding bij het ontwikkelen van innovatieve AI-systemen. Dat laat zien hoe toezicht op de AI-verordening in Nederland vorm krijgt.",
-   "bron": "Autoriteit Persoonsgegevens",
-   "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/toezichthouders-bieden-begeleiding-bij-innovatieve-ai-ontwikkeling",
-   "trend_id": 1
   }
  ],
  "trends": [

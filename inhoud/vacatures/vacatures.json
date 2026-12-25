@@ -1,7 +1,18 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-21T10:02:16+01:00",
+ "gemaakt_op": "2026-12-25T13:27:31+01:00",
  "vacatures": [
+  {
+   "id": "v-3c724fa186",
+   "titel": "Logistiek Engineer",
+   "werkgever": "Scania Production Zwolle",
+   "plaats": "Zwolle",
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://jobs.scania.com/job/Zwolle-Logistiek-Engineer-8041AL/1468340833/",
+   "geplaatst": "2026-12-21",
+   "eerst_gezien": "2026-12-25"
+  },
   {
    "id": "v-ce56561770",
    "titel": "Stage Procesverbetering",
@@ -55,6 +66,17 @@
    "soort": "werk",
    "link": "https://www.nedap.com/en/careers/vacancies/technical-adoption-engineer-a0tsl00000i5muniam",
    "geplaatst": "2026-12-03",
+   "eerst_gezien": "2026-12-11"
+  },
+  {
+   "id": "v-abef2083e3",
+   "titel": "Logistiek Planner",
+   "werkgever": "Foreco Dalfsen",
+   "plaats": null,
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://werkenbijforeco.nl/vacatures/logistiek-planner/",
+   "geplaatst": "2026-12-02",
    "eerst_gezien": "2026-12-11"
   },
   {
@@ -168,26 +190,48 @@
    "eerst_gezien": "2026-12-11"
   },
   {
-   "id": "v-d2434ade24",
-   "titel": "Projectleider",
-   "werkgever": "GMM Luchttechniek",
-   "plaats": null,
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://gmmluchttechniek.nl/vacatures/projectleider/",
-   "geplaatst": "2026-06-24",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-8770474eae",
-   "titel": "Stage HBO",
-   "werkgever": "GMM Luchttechniek",
-   "plaats": null,
+   "id": "v-45f57e06a7",
+   "titel": "Internship HR-Talent, Learning&Culture",
+   "werkgever": "Thales Nederland",
+   "plaats": "Hengelo",
    "sector": "maakindustrie",
    "soort": "stage",
-   "link": "https://gmmluchttechniek.nl/vacatures/stage-hbo/",
-   "geplaatst": "2026-06-24",
-   "eerst_gezien": "2026-12-11"
+   "link": "https://werkenbijthales.nl/vacatures/internship-hr-talent,-learning-and-culture-r0351001.html",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-25"
+  },
+  {
+   "id": "v-3119270d76",
+   "titel": "Operational Technology Engineer",
+   "werkgever": "Abbott",
+   "plaats": "Zwolle",
+   "sector": "food-productie",
+   "soort": "werk",
+   "link": "https://www.jobs.abbott/us/en/job/31153374/",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-25"
+  },
+  {
+   "id": "v-50163293b2",
+   "titel": "Senior Lean Engineer",
+   "werkgever": "Thales Nederland",
+   "plaats": "Hengelo",
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://werkenbijthales.nl/vacatures/senior-lean-engineer-r0349009.html",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-25"
+  },
+  {
+   "id": "v-2e9d57efac",
+   "titel": "System Engineering Team Manager",
+   "werkgever": "Thales Nederland",
+   "plaats": "Hengelo",
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://werkenbijthales.nl/vacatures/system-engineering-team-manager-r0349383.html",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-25"
   },
   {
    "id": "v-8c75503e57",
@@ -210,17 +254,6 @@
    "link": "https://werkenbijthales.nl/vacatures/solution-ivvq-engineer-r0351782.html",
    "geplaatst": null,
    "eerst_gezien": "2026-12-17"
-  },
-  {
-   "id": "v-276f5630f1",
-   "titel": "Afstudeeropdracht - HBO",
-   "werkgever": "Nedcargo",
-   "plaats": "Waddinxveen",
-   "sector": "logistiek",
-   "soort": "afstuderen",
-   "link": "https://werkenbijnedcargo.recruitee.com/o/afstudeeropdracht-hbo-3",
-   "geplaatst": null,
-   "eerst_gezien": "2026-12-15"
   },
   {
    "id": "v-e126578f58",
@@ -532,12 +565,12 @@
   },
   {
    "id": "v-5f8e998ae8",
-   "titel": "PCB Production Engineer",
+   "titel": "PCB Production Engineer / Technisch Werkvoorbereider",
    "werkgever": "Thales Nederland",
    "plaats": "Hengelo",
    "sector": "maakindustrie",
    "soort": "werk",
-   "link": "https://werkenbijthales.nl/vacatures/pcb-production-engineer-r0338403.html",
+   "link": "https://werkenbijthales.nl/vacatures/pcb-production-engineer-/-technisch-werkvoorbereider-r0338403.html",
    "geplaatst": null,
    "eerst_gezien": "2026-12-15"
   },

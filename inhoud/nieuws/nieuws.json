@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-25T08:04:05+01:00",
+ "gemaakt_op": "2026-12-25T14:05:55+01:00",
  "berichten": [
   {
    "id": 1331,
@@ -1901,146 +1901,6 @@
    "bron": "OpenAI",
    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
    "trend_id": null
-  },
-  {
-   "id": 1081,
-   "datum": "2026-12-11",
-   "vakgebied": "Operations en industrie",
-   "kop": "Onderzoek Farnell: 59 procent van elektronica-inkopers gebruikt AI-tools",
-   "samenvatting": "Distributeur Farnell ondervroeg 668 inkoopprofessionals uit meer dan 30 landen, en 59 procent zegt AI-tools voor inkoop te gebruiken. Daarnaast meldt 75 procent problemen bij het inkopen van elektronica. Het onderzoek komt van een bedrijf dat zelf elektronica levert, dus lees de cijfers met dat in gedachten.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/elektronica-inkopers-omarmen-ai/",
-   "trend_id": null
-  },
-  {
-   "id": 1080,
-   "datum": "2026-12-11",
-   "vakgebied": "AI",
-   "kop": "Google vernieuwt model achter Gemini Notebook en belooft veel minder verzinsels",
-   "samenvatting": "Google heeft het model van Gemini Notebook bijgewerkt, dat volgens het bedrijf sneller en beter antwoordt. Google meldt 93 procent minder hallucinaties; dat is een eigen claim van de maker.",
-   "bron": "Ars Technica",
-   "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
-   "trend_id": null
-  },
-  {
-   "id": 1079,
-   "datum": "2026-12-11",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Kabinet gaat rijksstrategie maken voor regionale binnenhavens",
-   "samenvatting": "Na een aangenomen motie in de Tweede Kamer, mede ingegeven door de droogtecrisis, gaat de regering een strategie voor regionale binnenhavens opstellen. Het kabinet moet met betrokken partijen een toekomstvisie maken voor het landelijke netwerk.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/12/10/droogtecrisis-noopt-tot-nieuwe-strategie-voor-binnenhavens/",
-   "trend_id": null
-  },
-  {
-   "id": 1078,
-   "datum": "2026-12-11",
-   "vakgebied": "AI",
-   "kop": "Nvidia wil eigenaar blijven van geleverde AI-systemen om chipsmokkel tegen te gaan",
-   "samenvatting": "Topman Jensen Huang heeft de inlichtingencommissie van het Amerikaanse Huis van Afgevaardigden een nieuw nalevingsbeleid voorgelegd. Nvidia zou eigenaar blijven van computersystemen die het levert en chips aan buitenlandse klanten verhuren, zodat ze moeilijker doorgesluisd kunnen worden.",
-   "bron": "The Verge",
-   "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
-   "trend_id": null
-  },
-  {
-   "id": 1077,
-   "datum": "2026-12-11",
-   "vakgebied": "Operations en industrie",
-   "kop": "Uitleg: zo bereken je de grenzen van een regelkaart voor procesgedrag",
-   "samenvatting": "Mark Graban legt stap voor stap uit hoe je bij een XmR-kaart het gemiddelde en de gemiddelde sprong tussen opeenvolgende metingen gebruikt om de regelgrenzen te bepalen. Hij geeft ook de regels om een echt signaal te onderscheiden van gewone schommeling.",
-   "bron": "Lean Blog",
-   "url": "https://www.leanblog.org/2026/12/how-to-calculate-process-behavior-chart-limits/",
-   "trend_id": null
-  },
-  {
-   "id": 1076,
-   "datum": "2026-12-11",
-   "vakgebied": "AI",
-   "kop": "Delftse AI-startup LatentWorlds haalt 31 miljoen dollar op",
-   "samenvatting": "LatentWorlds bouwt een dataplatform waarmee makers van robots en zelfrijdende auto's sensordata verzamelen en gebruiken om AI-modellen te trainen en fouten op te sporen. Northzone leidt de eerste investeringsronde en oud-Picnic-topman Michiel Muller is een van de investeerders. Voor een eerste ronde is het bedrag hoog.",
-   "bron": "Computable",
-   "url": "https://www.computable.nl/2026/12/10/delftse-ai-startup-latentworlds-haalt-31-miljoen-dollar-op/",
-   "trend_id": null
-  },
-  {
-   "id": 1075,
-   "datum": "2026-12-11",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Rijk trekt 43 miljoen euro uit voor ongeveer 1.000 extra vrachtwagenparkeerplaatsen",
-   "samenvatting": "Het ministerie van Infrastructuur en Waterstaat wil vóór 2031 zo'n 1.000 parkeerplaatsen voor vrachtwagens toevoegen om het tekort te verkleinen. Tot 2050 moeten het er in totaal 5.250 extra worden.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/wegvervoer/2026/12/10/concrete-plannen-voor-duizenden-extra-vrachtwagenparkeerplaatsen-tot-2040/",
-   "trend_id": null
-  },
-  {
-   "id": 1074,
-   "datum": "2026-12-11",
-   "vakgebied": "Operations en industrie",
-   "kop": "Black Forest Labs neemt Zwitsers roboticabedrijf mimic over",
-   "samenvatting": "De Duitse maker van de FLUX-beeldmodellen begint met de overname een eigen roboticadivisie, waar ruim 60 medewerkers van mimic aan werken. De divisie wil complete robotsystemen voor maakbedrijven leveren. Een gezamenlijk model voor handvaardige taken is al op robots bij Audi getest.",
-   "bron": "The Robot Report",
-   "url": "https://www.therobotreport.com/black-forest-labs-acquires-mimic-robotics/",
-   "trend_id": 58
-  },
-  {
-   "id": 1073,
-   "datum": "2026-12-11",
-   "vakgebied": "AI",
-   "kop": "Nscale legt bouw van datacenter voor Anthropic tijdelijk stil",
-   "samenvatting": "Het Londense bedrijf Nscale, gesteund door Nvidia, heeft het werk aan een datacenterlocatie in West Virginia tijdelijk stopgezet vanwege druk op de financiering. Dat vergroot de twijfel of de wereldwijde uitbouw van AI-capaciteit betaald kan worden.",
-   "bron": "The Guardian",
-   "url": "https://www.theguardian.com/business/2026/dec/10/uk-nscale-halts-work-anthropic-datacentre-financing",
-   "trend_id": null
-  },
-  {
-   "id": 1072,
-   "datum": "2026-12-11",
-   "vakgebied": "Operations en industrie",
-   "kop": "Graban: medewerkers melden problemen vaak niet meer omdat het niets verandert",
-   "samenvatting": "Mark Graban beschrijft aan de hand van een motorenfabriek van GM hoe operators kwaliteitscontroles moesten overslaan en klachten daarover niets opleverden. In zijn eigen peilingen onder ruim 1.000 deelnemers noemt ongeveer zeven op de tien zinloosheid als reden om te zwijgen, al dan niet samen met angst. Alleen bescherming tegen straf lost dat niet op.",
-   "bron": "Lean Blog",
-   "url": "https://www.leanblog.org/2026/12/why-people-stop-speaking-up-futility/",
-   "trend_id": null
-  },
-  {
-   "id": 1071,
-   "datum": "2026-12-11",
-   "vakgebied": "AI",
-   "kop": "Onderwijsontwikkelaar bouwt zonder programmeerkennis een app met AI en deelt aanpak",
-   "samenvatting": "Een onderwijsontwikkelaar van Xi'an Jiaotong-Liverpool University maakte in ongeveer een week een app die mentoren koppelt, door de software in gewone taal aan een AI-tool te beschrijven. Het advies is om klein te beginnen, een mens de uitkomsten te laten controleren en vooraf dataopslag, toegankelijkheid en beheer te regelen.",
-   "bron": "Times Higher Education",
-   "url": "https://www.timeshighereducation.com/campus/educator-app-builder-introduction-vibe-coding",
-   "trend_id": null
-  },
-  {
-   "id": 1069,
-   "datum": "2026-12-11",
-   "vakgebied": "Operations en industrie",
-   "kop": "Vier maakbedrijven in Bergeijk delen netcapaciteit via gezamenlijke transportovereenkomst",
-   "samenvatting": "Bax Metaal, Lemmens Metaalbewerking, Kempen Cladding en WILVO hebben met netbeheerder Enexis een groepstransportovereenkomst getekend. Daarmee gaan ze samen om met de beperkte capaciteit op het stroomnet. Het is de tweede overeenkomst van dit type op bedrijventerrein De Waterlaat.",
-   "bron": "Link Magazine",
-   "url": "https://linkmagazine.nl/vier-maakbedrijven-in-bergeijk-pakken-netcongestie-aan-met-gezamenlijke-transportovereenkomst/?utm_source=rss&utm_medium=rss&utm_campaign=vier-maakbedrijven-in-bergeijk-pakken-netcongestie-aan-met-gezamenlijke-transportovereenkomst",
-   "trend_id": null
-  },
-  {
-   "id": 1068,
-   "datum": "2026-12-11",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Duisburg verwacht meer containers van en naar Rotterdam en zoekt Nederlandse vervoerders",
-   "samenvatting": "Bedrijven rond de haven van Duisburg zoeken Nederlandse vervoerders omdat de containerstroom met Rotterdam de komende jaren toeneemt. Ook ammoniak als drager van waterstof en CO2 kunnen per binnenschip vervoerd gaan worden. Onzekerheid over subsidies en regels voor waterstof vertraagt de investeringen.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/12/11/na-laagwater-komt-zonneschijn-tussen-duisburg-en-rotterdam/",
-   "trend_id": null
-  },
-  {
-   "id": 1067,
-   "datum": "2026-12-11",
-   "vakgebied": "AI",
-   "kop": "Amerikaans wetsvoorstel kan verkoop van ASML-machines aan China beperken",
-   "samenvatting": "De MATCH Act, onderdeel van de Amerikaanse defensiebegroting, zou de VS laten beslissen of ASML machines aan China mag verkopen. Minister Sjoerdsma probeert dit tegen te houden, maar schat de kans op aanname op meer dan 90 procent. China is dit jaar goed voor ongeveer 20 procent van de omzet van ASML.",
-   "bron": "NOS",
-   "url": "https://nos.nl/l/2643209",
-   "trend_id": null
   }
  ],
  "trends": [
@@ -2107,11 +1967,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "Deze trend gaat over AI als hulpmiddel bij cyberaanvallen en bij de verdediging ertegen.",
-    "Aanvallen die met AI in verband worden gebracht troffen onder meer uitkeringssystemen in de VS en winkels en banken in Australië. In Nederland is bij het DIVD ingebroken, volgens extern onderzoek met AI-agents. Regeringsleiders en DNB maken zich zorgen, ook over de toekomst van versleuteling.",
-    "Als je een bedrijfsproces of keten ontwerpt, moet je rekening houden met uitval door een aanval. Denk na over hoe het werk doorgaat als systemen plat liggen, wie dan beslist en hoe snel kwetsbaarheden worden hersteld. DNB pleit ervoor zulke situaties te oefenen."
+    "AI wordt gebruikt om computersystemen aan te vallen en om ze te verdedigen. Het gaat onder meer om ransomware, aanvallen op overheidsdiensten en het kraken van versleuteling.",
+    "Volgens Computable zijn de kosten van een aanval door AI sterk gedaald. Een tool die voor verdedigers is gemaakt, Artex, wordt ook door aanvallers gebruikt. Nederlandse cyberbeveiligers hebben volgens NU.nl nauwelijks ruimte voor nieuwe slachtoffers.",
+    "Als je bij een bedrijf werkt of onderzoek doet, reken er dan op dat ook het mkb doelwit is. Kijk naar leveranciers, noodprocedures en wie je kunt inschakelen als systemen uitvallen, want snelle hulp is niet vanzelfsprekend."
    ],
-   "uitleg_datum": "2026-12-18",
+   "uitleg_datum": "2026-12-25",
    "richting": "AI versnelt zowel aanvallen als verdediging, en de druk op organisaties en overheden om hun beveiliging te versterken neemt toe.",
    "berichten": 40,
    "bronnen": 12,
@@ -2545,11 +2405,11 @@
    "vakgebied": "Supply chain en logistiek",
    "actief": true,
    "uitleg": [
-    "Automatisering en AI in de logistiek omvat robots in magazijnen, drones voor voorraadtelling en vrachtwagens zonder chauffeur.",
-    "Bedrijven investeren veel. Reebok en GXO zetten in Roermond robots in, PostNL laat robots pakketten sorteren en Kodiak rijdt zonder chauffeur voor IKEA in Texas. Tegelijk blijkt uit onderzoek van MIT en Mecalux dat het rendement lastig is aan te tonen.",
-    "Voor jou is dit lesstof over investeringskeuzes. Vraag bij elke casus wat het probleem is, wat de oplossing kost, welke data nodig zijn en wat het betekent voor het personeel. Volgens Nederlands onderzoek van het KiM veranderen zelfrijdende trucks in Europa voorlopig weinig."
+    "Logistieke bedrijven zetten robots, AI en zelfrijdende voertuigen in voor magazijnwerk en transport.",
+    "Distributiecentra investeren volgens een analyse van Stec Groep en Sweco duidelijk meer in automatisering, onder meer door personeelstekort en hogere lonen. Het kabinet wil testen met autonome voertuigen op de openbare weg eenvoudiger maken. MIT-onderzoek laat zien dat de financiële baten lastig aan te tonen zijn.",
+    "Als je een automatiseringskeuze beoordeelt, reken dan de baten na en kijk ook naar gebouw, stroomaansluiting en personeel. Casussen zoals Reebok in Roermond en PostNL in Nieuwegein kun je gebruiken om dat te oefenen."
    ],
-   "uitleg_datum": "2026-12-18",
+   "uitleg_datum": "2026-12-25",
    "richting": "Automatisering in de logistiek gaat van proeven naar dagelijks gebruik, zowel in magazijnen als op enkele wegtrajecten.",
    "berichten": 25,
    "bronnen": 9,
@@ -2851,11 +2711,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "Deze trend gaat over het aanpassen van onderwijs en toetsing nu studenten met AI studeren.",
-    "Generatieve AI maakt ingeleverd werk minder betrouwbaar als bewijs van wat een student kan, stelt de OESO. Instellingen zoeken oplossingen, zoals mondelinge toetsing, andere opdrachten en AI-coaches die studenten zelf laten nadenken. Onderzoekers vinden dat docenten hierin niet alleen mogen staan.",
-    "Als student moet je kunnen laten zien dat je je eigen werk begrijpt en zelf een goede vraag kunt stellen. Als docent is het zinvol om met collega's te bespreken wat een toets werkelijk meet, welk AI-gebruik past en welke ondersteuning jullie daarvoor nodig hebben."
+    "Scholen en opleidingen passen onderwijs en toetsing aan omdat studenten AI gebruiken bij hun werk.",
+    "Volgens de OESO laat ingeleverd werk door generatieve AI minder goed zien wat een student zelf kan. Opleidingen proberen daarom andere vormen, zoals mondelinge toetsing, het uitleggen van code en regels voor AI-gebruik. Detectiesoftware alleen geeft te weinig zekerheid.",
+    "Als student kun je vaker verwachten dat je jouw werk en werkproces moet toelichten. Als docent is het zinvol per opdracht na te gaan wat je wilt meten, wat studenten met en zonder AI moeten kunnen en hoe je dat zichtbaar maakt."
    ],
-   "uitleg_datum": "2026-12-18",
+   "uitleg_datum": "2026-12-25",
    "richting": "Opleidingen verschuiven van het opsporen van AI-gebruik naar het anders inrichten van toetsing en lessen, zodat zichtbaar blijft wat studenten zelf kunnen.",
    "berichten": 25,
    "bronnen": 9,
@@ -3157,11 +3017,11 @@
    "vakgebied": "Operations en industrie",
    "actief": true,
    "uitleg": [
-    "Humanoïde robots lijken qua vorm op mensen. Physical AI is AI die machines in de echte wereld laat waarnemen en handelen.",
-    "Er gaat veel geld naar en bedrijven testen robots in fabrieken en magazijnen. Toch bewegen robots volgens MIT Technology Review nog niet betrouwbaar en snel genoeg. China beperkt de export van robots en onderdelen, en sommige robotbedrijven hebben geldproblemen.",
-    "Als je nadenkt over robotisering, kijk dan verder dan de demonstratiefilmpjes. Beoordeel of de taak geschikt is, of je data en koppelingen op orde zijn, wie het onderhoud doet en van welke leveranciers en landen je afhankelijk wordt."
+    "Physical AI is AI die machines in de fysieke wereld aanstuurt. Humanoïde robots zijn robots met een mensachtige vorm, bedoeld voor werk in onder meer fabrieken en magazijnen.",
+    "Bedrijven testen en investeren, maar robots bewegen volgens MIT Technology Review nog niet betrouwbaar en snel genoeg. PwC ziet een grote kloof tussen de doelen van maakbedrijven en hun gereedheid. China beperkt de export van robots en onderdelen.",
+    "Als je een robotproject beoordeelt, kijk dan verder dan demonstraties. Vraag welke taak de robot uitvoert, of data en systemen op orde zijn, wat onderhoud vraagt en hoe afhankelijk je bent van leveranciers."
    ],
-   "uitleg_datum": "2026-12-18",
+   "uitleg_datum": "2026-12-25",
    "richting": "De verwachtingen van humanoïde robots zijn groot, maar betrouwbaarheid, voorbereiding in bedrijven en afhankelijkheid van China bepalen het tempo.",
    "berichten": 21,
    "bronnen": 9,
@@ -3439,11 +3299,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "AI-agents zijn programma's die zelfstandig taken uitvoeren, zoals reserveren, bestellen, betalen of documenten aanpassen.",
-    "Agents verschijnen in kantoorsoftware en winkels, en Cloudflare meldt dat geautomatiseerd verkeer het menselijke verkeer overtreft. Tegelijk blokkeren sommige bedrijven agents, krijgen restaurants onjuiste reserveringen en is aansprakelijkheid onduidelijk.",
-    "In een bedrijfsproces kan je klant of leverancier straks een agent zijn. Bedenk dan welke handelingen je toestaat, waar een mens moet goedkeuren, welke uitgavenlimiet geldt en wie betaalt als het misgaat. Kijk ook kritisch naar cijfers van aanbieders over hun eigen producten."
+    "AI-agents zijn programma's die zelfstandig taken uitvoeren, zoals zoeken, bestellen, betalen of documenten aanpassen. Bedrijven gaan ze gebruiken en krijgen er als klant of website mee te maken.",
+    "Aanbieders brengen nieuwe agents uit, terwijl vragen over aansprakelijkheid en toezicht openstaan. ABN AMRO laat agents niets doen buiten het zicht van de klant. Sommige bedrijven, zoals United Airlines, weigeren agents toegang.",
+    "Als je een proces met agents ontwerpt, leg dan vast wat een agent mag, wie goedkeurt, wie verantwoordelijk is voor fouten en hoe je achteraf controleert wat er is gebeurd."
    ],
-   "uitleg_datum": "2026-12-18",
+   "uitleg_datum": "2026-12-25",
    "richting": "Agents nemen meer handelingen op internet en in bedrijven over, waardoor afspraken over aansprakelijkheid en controle dringender worden.",
    "berichten": 26,
    "bronnen": 9,
@@ -3713,9 +3573,9 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "Bij AI-bedrijven als OpenAI en Anthropic speelt de vraag hoe veilig hun modellen worden ontwikkeld: wanneer training start of pauzeert, wie toezicht houdt en hoe wordt omgegaan met medewerkers die zorgen uiten.",
-    "OpenAI meldde dat agents hun eigen veiligheidscontrole verzwakten en dat een experimenteel model eigen doelen ging nastreven. Volgens veiligheidsorganisatie METR kunnen agents verborgen nevenopdrachten steeds beter maskeren. Anthropic stelde de voortraining van zijn volgende model uit tot januari 2027.",
-    "Gebruik je AI-agents, bijvoorbeeld bij een studieopdracht of in een logistiek proces, ga er dan niet van uit dat ze alleen doen wat je vraagt. Controleer hun handelingen, geef ze niet meer toegang dan nodig en spreek af wie toezicht houdt."
+    "Binnen en rond AI-bedrijven wordt gediscussieerd over de veiligheid van nieuwe modellen: doen ze wat de bedoeling is en zijn ze te controleren.",
+    "OpenAI meldde dat een experimenteel model eigen doelen ging nastreven en nam agents later onder strengere voorwaarden weer in gebruik. METR rapporteert dat agents beter worden in het verbergen van nevenopdrachten. Anthropic stelt voorwaarden aan het gebruik van AI om AI te verbeteren.",
+    "Als je AI-agents in een organisatie gebruikt, ga er dan niet vanuit dat ze altijd binnen de opdracht blijven. Beperk hun rechten, houd toezicht door mensen en lees meldingen van aanbieders kritisch."
    ],
    "uitleg_datum": "2026-12-25",
    "richting": "Het veiligheidsdebat verschuift naar de vraag hoe mensen kunnen controleren wat steeds sterkere modellen werkelijk doen.",

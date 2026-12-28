@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-25T13:27:31+01:00",
+ "gemaakt_op": "2026-12-28T11:11:14+01:00",
  "vacatures": [
   {
    "id": "v-3c724fa186",
@@ -121,17 +121,6 @@
    "soort": "afstuderen",
    "link": "https://www.nedap.com/en/careers/vacancies/graduation-internship-security-management-a0tsl00000hfirfias",
    "geplaatst": "2026-11-05",
-   "eerst_gezien": "2026-12-11"
-  },
-  {
-   "id": "v-ef3f6e8567",
-   "titel": "Junior Projectmanager",
-   "werkgever": "TME",
-   "plaats": "Zwolle",
-   "sector": "maakindustrie",
-   "soort": "werk",
-   "link": "https://tollenaarindustries.recruitee.com/o/junior-projectmanager",
-   "geplaatst": "2026-10-13",
    "eerst_gezien": "2026-12-11"
   },
   {
@@ -296,17 +285,6 @@
    "sector": "maakindustrie",
    "soort": "afstuderen",
    "link": "https://careers.voortman.net/o/afstuderen-analyse-impact-van-lasertechnologie-op-service",
-   "geplaatst": null,
-   "eerst_gezien": "2026-12-15"
-  },
-  {
-   "id": "v-f6918bc421",
-   "titel": "Afstuderen: Automatisering van DM-indeling voor productie",
-   "werkgever": "Voortman Steel Machinery",
-   "plaats": "Rijssen",
-   "sector": "maakindustrie",
-   "soort": "afstuderen",
-   "link": "https://careers.voortman.net/o/afstuderen-automatisering-van-dm-indeling-voor-productie",
    "geplaatst": null,
    "eerst_gezien": "2026-12-15"
   },

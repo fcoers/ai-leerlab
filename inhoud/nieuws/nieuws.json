@@ -1,7 +1,157 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-28T11:10:51+01:00",
+ "gemaakt_op": "2026-12-29T13:26:04+01:00",
  "berichten": [
+  {
+   "id": 1366,
+   "datum": "2026-12-29",
+   "vakgebied": "AI",
+   "kop": "Bartiméus wil uitzondering voor slechtzienden op verkoopverbod Meta-bril",
+   "samenvatting": "Het Bartiméus Fonds wil een oplossing waarbij mensen met een visuele beperking de camerabril als hulpmiddel kunnen blijven gebruiken, ook in het onderwijs, zonder dat de privacy in het geding komt. De rechter sloot zo'n uitzondering niet uit, maar kon die in het kort geding niet regelen.",
+   "bron": "Computable",
+   "url": "https://www.computable.nl/2026/12/29/bartimeus-wil-uitzondering-op-verbod-meta-bril-voor-slechtzienden/",
+   "trend_id": null
+  },
+  {
+   "id": 1365,
+   "datum": "2026-12-29",
+   "vakgebied": "AI",
+   "kop": "New York gaat ontwikkelaars van AI reguleren",
+   "samenvatting": "In de staat New York komen in 2027 nieuwe regels voor bedrijven die AI ontwikkelen. Daarnaast komen er regels om kinderen te beschermen die chatbots en sociale media gebruiken.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/29/nyregion/new-york-laws-2027-ai-health-insurance.html",
+   "trend_id": null
+  },
+  {
+   "id": 1364,
+   "datum": "2026-12-29",
+   "vakgebied": "Operations en industrie",
+   "kop": "Eiwitproducent Enough in Sas van Gent failliet",
+   "samenvatting": "De rechtbank sprak op 22 december het faillissement uit, een jaar nadat het bestuur al had gemeld dat het geld voor de komende twaalf maanden niet toereikend was. De fabriek had een capaciteit van 10.000 ton per jaar, maar die is volgens een medeoprichter nooit gehaald, mede door problemen met continu draaien en steriliteit.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/biotechnologie/2026/12/zeeuwse-eiwitfabriek-enough-failliet-jaar-na-waarschuwing-over-geldtekort/",
+   "trend_id": null
+  },
+  {
+   "id": 1363,
+   "datum": "2026-12-29",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Rechter: ID Logistics kon contract met Hunkemöller niet ongeldig verklaren",
+   "samenvatting": "De rechtbank Rotterdam heeft geoordeeld dat de logistiek dienstverlener de afspraak over het uitbesteden van de logistiek in Almere niet rechtsgeldig heeft vernietigd. Hunkemöller eist nu ruim 7,5 miljoen euro schadevergoeding.",
+   "bron": "Logistiek.nl",
+   "url": "https://www.logistiek.nl/213973/hunkemoller-eist-miljoenen-van-id-logistics-na-mislukte-outsourcingdeal",
+   "trend_id": null
+  },
+  {
+   "id": 1362,
+   "datum": "2026-12-29",
+   "vakgebied": "AI",
+   "kop": "Nederlandse banken schakelen systemen uit na cyberincidenten",
+   "samenvatting": "Klanten van Ayvens Bank en NIBC kunnen niet bij hun spaargeld, en ook BNG Bank kampt met een beveiligingsincident waardoor zeker zestien gemeenten uitkeringen mogelijk later betalen. Ook twee Belgische vermogensbanken haalden uit voorzorg hun apps en websites offline.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255984/klanten-ayvens-en-nibc-kunnen-niet-bij-spaargeld-door-cyberactiviteit.html",
+   "trend_id": null
+  },
+  {
+   "id": 1361,
+   "datum": "2026-12-29",
+   "vakgebied": "AI",
+   "kop": "PaperCut brengt noodpatch uit na aanvallen op printservers met hulp van AI",
+   "samenvatting": "Volgens PaperCut gebruiken aanvallers met AI ontwikkelde aanvalsketens tegen kwetsbare printservers met PaperCut NG en MF. Er zijn nieuwe versies uit, en ook organisaties die onlangs al hebben bijgewerkt moeten dat opnieuw doen.",
+   "bron": "Computable",
+   "url": "https://www.computable.nl/2026/12/29/kort-betaalverkeer-gemeenten-plat-na-cyberaanval-twentse-glasvezelfabriek-in-italiaanse-handen-en-meer/",
+   "trend_id": null
+  },
+  {
+   "id": 1359,
+   "datum": "2026-12-29",
+   "vakgebied": "Operations en industrie",
+   "kop": "DAF investeert 200 miljoen euro in motorenfabriek in Eindhoven",
+   "samenvatting": "DAF maakt de fabriek geschikt voor motoren die aan de Euro 7-norm voldoen, met onder meer 101 nieuwe machines en 24 robots. Het project begon in 2023 en is volgens het bedrijf voor 70 procent klaar.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/logistiek/2026/12/29/daf-steekt-200-miljoen-euro-in-motorenfabriek-voor-euro-7-norm/",
+   "trend_id": null
+  },
+  {
+   "id": 1358,
+   "datum": "2026-12-29",
+   "vakgebied": "AI",
+   "kop": "Zuid-Holland voorlopig tegen AI-gigafabriek in Rotterdamse haven",
+   "samenvatting": "Het provinciebestuur ziet een grote AI-fabriek van het bedrijf VOLT in de haven voorlopig niet zitten, omdat die veel ruimte en energie vraagt en de regio er vaak weinig aan heeft. Het plan gaat om ruim 20 miljard euro, 10 hectare en ongeveer 800 megawatt, en volgens de provincie moet het Rijk eerst bepalen of het van nationaal belang is.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/krapte/2026/12/zuid-holland-voorlopig-tegen-ai-gigafabriek-in-rotterdamse-haven/",
+   "trend_id": null
+  },
+  {
+   "id": 1357,
+   "datum": "2026-12-28",
+   "vakgebied": "AI",
+   "kop": "Pearle, GrandOptical en de Bijenkorf stoppen met verkoop van AI-brillen na vonnis",
+   "samenvatting": "GrandVision, het bedrijf achter Pearle en GrandOptical, en de Bijenkorf verkopen de brillen niet meer nadat de rechtbank Amsterdam vorige week de verkoop van Meta-brillen in Nederland verbood wegens schending van de privacy van omstanders. Meta gaat in hoger beroep.",
+   "bron": "AG Connect",
+   "url": "https://www.agconnect.nl/maatschappij/privacy/optiekwinkels-en-bijenkorf-halen-gluurbrillen-van-het-schap",
+   "trend_id": null
+  },
+  {
+   "id": 1355,
+   "datum": "2026-12-28",
+   "vakgebied": "AI",
+   "kop": "ZeroTier raadt klanten na hack aan een nieuw netwerk op te zetten",
+   "samenvatting": "Bij ZeroTier, een dienst voor mesh-vpn-netwerken, is data uitgelekt, en mogelijk hebben de aanvallers ook sleutels van netwerkcontrollers en wachtwoorden in gehashte vorm in handen. Klanten krijgen het advies een nieuw netwerk te maken en al hun apparaten daarheen over te zetten.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255968/mesh-vpn-dienst-zerotier-adviseert-klanten-om-nieuw-netwerk-op-te-zetten-na-hack.html",
+   "trend_id": null
+  },
+  {
+   "id": 1353,
+   "datum": "2026-12-28",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Local Green Energy ontwikkelt laadpleinen voor vrachtwagens op boerenerven",
+   "samenvatting": "Vervoerders kunnen hun elektrische vrachtwagens gaan opladen bij boerenbedrijven, waar Local Green Energy laadpleinen aanlegt. Varkensbedrijf Brand Pigs in Gilze heeft er onlangs een in gebruik genomen. Het gebruik blijft tot nu toe achter bij de verwachting.",
+   "bron": "Logistiek.nl",
+   "url": "https://www.logistiek.nl/213871/laadpleinen-op-boerenerf-transporteurs-kunnen-profiteren-van-concurrerende-tarieven",
+   "trend_id": null
+  },
+  {
+   "id": 1352,
+   "datum": "2026-12-28",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Schepen en havens doelwit in strijd tussen Houthi's en Saoedi-Arabië",
+   "samenvatting": "De Houthi's en Saoedi-Arabië hebben de afgelopen dagen bij wederzijdse aanvallen ook schepen in de Rode Zee en havens geraakt of onder vuur genomen. Op 26 december nam een coalitie onder Saoedische leiding vier voor anker liggende schepen onder vuur. Dat raakt de veiligheid van een belangrijke vaarroute.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/scheepvaart/2026/12/28/havens-en-schepen-onder-vuur-in-strijd-houthis-saoedie-arabie/",
+   "trend_id": null
+  },
+  {
+   "id": 1351,
+   "datum": "2026-12-28",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Kraan op bulkterminal van HES op de Maasvlakte voorlopig buiten gebruik na brand",
+   "samenvatting": "Door de brand van zaterdag heeft een kraan van HES op de Maasvlakte aanzienlijke schade en kan die voorlopig niet worden ingezet. Er loopt onderzoek naar de oorzaak en de precieze schade. De terminal zelf blijft open.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/havens/2026/12/28/schade-aan-kraan-is-groot-na-brand-op-bulkterminal-maasvlakte/",
+   "trend_id": null
+  },
+  {
+   "id": 1350,
+   "datum": "2026-12-28",
+   "vakgebied": "Operations en industrie",
+   "kop": "Draka Interfoam stopt definitief met schuimproductie in Hillegom",
+   "samenvatting": "Draka Interfoam maakt in Hillegom geen polyurethaanschuim meer en heeft de grondstoftanks geleegd en schoongemaakt, waardoor de locatie niet meer onder de Seveso-regels valt. Het bedrijf wil later ook de andere activiteiten daar beëindigen.",
+   "bron": "Industrielinqs",
+   "url": "https://www.industrielinqs.nl/chemie/2026/12/draka-interfoam-stopt-definitief-met-schuimproductie-in-hillegom/",
+   "trend_id": null
+  },
+  {
+   "id": 1349,
+   "datum": "2026-12-28",
+   "vakgebied": "AI",
+   "kop": "Sony kan gegevens van PlayStation-gebruikers gebruiken om AI te trainen",
+   "samenvatting": "Volgens zijn privacybeleid mag Sony persoonlijke informatie van PlayStation-gebruikers inzetten voor het trainen van AI-modellen. Het beleid is al op 29 september aangepast, maar gebruikers krijgen daar nu pas per e-mail bericht over.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255970/sony-kan-persoonlijke-data-playstation-gebruikers-inzetten-om-ai-te-trainen.html",
+   "trend_id": null
+  },
   {
    "id": 1348,
    "datum": "2026-12-28",
@@ -1511,216 +1661,6 @@
    "bron": "Manufacturing Dive",
    "url": "https://www.manufacturingdive.com/news/survey-shows-70-gap-between-manufacturers-physical-ai-goals-and-readiness/877362/",
    "trend_id": 58
-  },
-  {
-   "id": 1146,
-   "datum": "2026-12-15",
-   "vakgebied": "AI",
-   "kop": "Onderzoek Ithaka S+R: studenten en docenten in California State University vullen AI-geletterdheid verschillend in",
-   "samenvatting": "Onderzoekers van Ithaka S+R vroegen tientallen studenten en docenten van het Californische Cal State-systeem wat AI-geletterdheid voor hen betekent. De antwoorden hadden een praktische kern gemeen, maar verschilden in diepgang. Dat is relevant voor wie AI-geletterdheid in het onderwijs wil vastleggen.",
-   "bron": "Inside Higher Ed",
-   "url": "https://www.insidehighered.com/news/tech-innovation/artificial-intelligence/2026/12/15/what-does-ai-literacy-mean",
-   "trend_id": 49
-  },
-  {
-   "id": 1144,
-   "datum": "2026-12-15",
-   "vakgebied": "Operations en industrie",
-   "kop": "Anduril zet lasrobots van Path Robotics in voor bouw van onderzeeërs voor de Amerikaanse marine",
-   "samenvatting": "Anduril en Path Robotics willen autonome lastechniek opschalen op de toekomstige werf Arsenal-2. Die werf, een investering van meerdere miljarden dollars, richt zich op onderdelen voor onderzeeërs van de Virginia-klasse.",
-   "bron": "Manufacturing Dive",
-   "url": "https://www.manufacturingdive.com/news/anduril-path-robotics-us-navy-welding-submarine-arsenal-2/877217/",
-   "trend_id": null
-  },
-  {
-   "id": 1143,
-   "datum": "2026-12-15",
-   "vakgebied": "Operations en industrie",
-   "kop": "ISO 9001:2026: certificeren kan tot 30 september 2029",
-   "samenvatting": "ISO heeft zijn richtlijnen voor kwaliteitsmanagement bijgewerkt. Organisaties die zich willen certificeren volgens ISO 9001:2026 hebben daarvoor tot 30 september 2029. Plant Services bespreekt wat dit betekent voor betrouwbaarheids- en onderhoudsprofessionals.",
-   "bron": "Plant Services",
-   "url": "https://www.plantservices.com/asset-management/software/article/55424485/iso-updated-its-quality-management-guidance-what-does-this-mean-for-reliability-and-maintenance-professionals",
-   "trend_id": null
-  },
-  {
-   "id": 1142,
-   "datum": "2026-12-15",
-   "vakgebied": "Operations en industrie",
-   "kop": "Robots kunnen plannen maar nog niet betrouwbaar en snel genoeg bewegen",
-   "samenvatting": "MIT Technology Review beschrijft dat robots goed zijn in plannen maken, maar die niet betrouwbaar of snel genoeg uitvoeren. Internetdata, video's en semantisch begrip lossen dat volgens het stuk niet op. Elke taak moet op het eigen robotlichaam worden geoefend.",
-   "bron": "MIT Technology Review",
-   "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
-   "trend_id": 58
-  },
-  {
-   "id": 1141,
-   "datum": "2026-12-15",
-   "vakgebied": "Operations en industrie",
-   "kop": "Andon: waarom niemand aan het koord trekt",
-   "samenvatting": "Een artikel in IndustryWeek gaat over de andon, het signaal waarmee medewerkers een probleem melden. Het succes hangt ervan af of het team constructieve en snelle reacties krijgt.",
-   "bron": "IndustryWeek",
-   "url": "https://www.industryweek.com/operations/article/55425029/andon-we-have-a-problem-why-no-ones-pulling-the-cord",
-   "trend_id": null
-  },
-  {
-   "id": 1140,
-   "datum": "2026-12-15",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Spoorsector vreest fikse schade na drie blokkades op één dag",
-   "samenvatting": "Afgelopen zaterdag werd het spoorgoederenvervoer door actievoerders harder getroffen dan ooit, met drie blokkades op drie plekken. De directeur van de sector zegt dat het bedrijfsleven er weinig aan kan doen en vraagt om duidelijke besluiten in Den Haag.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/spoorvervoer/2026/12/14/spoorsector-vreest-fikse-schade-na-weekend-vol-blokkades-geen-halfbakken-haagse-besluiten-meer/",
-   "trend_id": null
-  },
-  {
-   "id": 1139,
-   "datum": "2026-12-15",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Kodiak rijdt voor IKEA zonder chauffeur over de snelweg tussen Dallas en Houston",
-   "samenvatting": "Kodiak AI haalde op 5 december de chauffeur uit de cabine. Het bedrijf rijdt nu dagelijks IKEA-vracht over een traject van 219 mijl tussen Dallas en Houston. Het is de eerste dienst zonder chauffeur op een openbare snelweg, na jaren in het Permian-gebied.",
-   "bron": "FreightWaves",
-   "url": "https://www.freightwaves.com/news/kodiak-ikea-driverless-highway-launch",
-   "trend_id": 11
-  },
-  {
-   "id": 1138,
-   "datum": "2026-12-15",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Flexibele slottijden verkorten wachttijden bij warehouses: Van Duuren boekt 81 procent verbetering",
-   "samenvatting": "Distributiecentra kunnen met flexibele slottijden de wachttijden van vrachtwagens flink verkorten. Dat verbetert ook de inzet van personeel en materieel. Transportbedrijf Van Duuren meldt een verbetering van 81 procent.",
-   "bron": "Warehouse Totaal",
-   "url": "https://www.warehousetotaal.nl/nieuws/flexibele-slottijden-dringen-wachttijden-bij-warehouses-terug-van-duuren-boekt-81-procent-verbetering/146854/",
-   "trend_id": null
-  },
-  {
-   "id": 1137,
-   "datum": "2026-12-15",
-   "vakgebied": "AI",
-   "kop": "EU wil grenzen stellen aan AI die het werk aanstuurt",
-   "samenvatting": "De Europese Unie bespreekt nieuwe maatregelen die moeten zorgen dat mensen de baas blijven op de werkvloer. Aanleiding is de zorg dat AI de arbeidsmarkt sterk verandert of mensen zelfs helemaal vervangt.",
-   "bron": "Politico Europe",
-   "url": "https://www.politico.eu/article/eu-seeks-limits-ai-running-workplace/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "trend_id": null
-  },
-  {
-   "id": 1135,
-   "datum": "2026-12-15",
-   "vakgebied": "AI",
-   "kop": "Universiteit in Singapore zet AI-coach in die studenten zelf laat programmeren",
-   "samenvatting": "Nanyang Technological University gebruikt de AI-programmeercoach AlgoGPT in een cursus voor 977 studenten. In de ene modus schrijven studenten zelf code met begeleiding in vragen, in de andere moeten ze bewust foute AI-code analyseren. Studenten bleven langer aan opdrachten werken, 87 procent van de sessies verliep zonder hint en het aantal pogingen per goede oplossing daalde van 12,8 naar twee.",
-   "bron": "Times Higher Education",
-   "url": "https://www.timeshighereducation.com/campus/using-ai-foster-productive-struggle-technical-education",
-   "trend_id": 49
-  },
-  {
-   "id": 1134,
-   "datum": "2026-12-15",
-   "vakgebied": "AI",
-   "kop": "Ransomwaregroep n0n wordt in twee maanden de actiefste ter wereld door AI",
-   "samenvatting": "Volgens Check Point Research was de groep n0n in twee maanden tijd de actiefste ransomwaregroep ter wereld. Het securitybedrijf ziet hierin dat AI het werk van cybercriminelen versnelt.",
-   "bron": "Computable",
-   "url": "https://www.computable.nl/2026/12/14/record-voor-ransomware-door-ai-bende/",
-   "trend_id": 5
-  },
-  {
-   "id": 1133,
-   "datum": "2026-12-15",
-   "vakgebied": "AI",
-   "kop": "Gartner: slechts 41 procent van de organisaties heeft AI-governance formeel geregeld",
-   "samenvatting": "Volgens een enquête van Gartner heeft 41 procent van de organisaties een formeel kader voor AI-governance. Het grootste knelpunt is een tekort aan mensen die zulke programma's kunnen ontwerpen, uitvoeren en verbeteren.",
-   "bron": "AG Connect",
-   "url": "https://www.agconnect.nl/business/artificial-intelligence/gartner-41percent-van-organisaties-regelt-ai-governance-formeel",
-   "trend_id": null
-  },
-  {
-   "id": 1132,
-   "datum": "2026-12-15",
-   "vakgebied": "AI",
-   "kop": "OpenAI lanceert Skydive: ChatGPT bedient je Mac in real time",
-   "samenvatting": "OpenAI brengt Skydive uit, een functie in de ChatGPT-app voor macOS waarmee de AI de computer van de gebruiker bedient. Gebruikers geven getypte of gesproken opdrachten en kunnen tijdens het werk bijsturen. OpenAI zegt dat dit veel sneller gaat dan wanneer een mens het zelf doet.",
-   "bron": "OpenAI",
-   "url": "https://openai.com/index/meet-skydive",
-   "trend_id": 4
-  },
-  {
-   "id": 1131,
-   "datum": "2026-12-15",
-   "vakgebied": "AI",
-   "kop": "Nvidia zet levering van vier soorten AI-chips aan China stil",
-   "samenvatting": "Nvidia heeft volgens bronnen van Reuters de export van vier typen AI-chips naar China opgeschort. De chips mogen volgens de Amerikaanse regels wel worden uitgevoerd, maar worden in elk geval deze maand niet geleverd. De reden is niet bekend.",
-   "bron": "NOS",
-   "url": "https://nos.nl/l/2643894",
-   "trend_id": null
-  },
-  {
-   "id": 1128,
-   "datum": "2026-12-14",
-   "vakgebied": "Operations en industrie",
-   "kop": "Toyota voegt personeelszaken en boekhouding samen in nieuwe groep die de werkvloer moet ondersteunen",
-   "samenvatting": "Toyota heft per 1 januari 2027 de aparte groepen voor algemene zaken en personeel en voor boekhouding op en brengt ze onder in een nieuwe Kanri Group, die dichter bij de werkvloer moet werken. Volgens de auteur waren de staffuncties te veel gericht op controle en stuurden ze op gemiddelden, enquêtes en informatie uit de tweede hand. De auteur raadt aan te volgen hoe Toyota dit bijstuurt in plaats van het nieuwe organogram te kopiëren.",
-   "bron": "Lean Enterprise Institute",
-   "url": "https://www.lean.org/the-lean-post/articles/toyotas-new-kanri-learn-from-the-move-not-the-model/",
-   "trend_id": null
-  },
-  {
-   "id": 1127,
-   "datum": "2026-12-14",
-   "vakgebied": "AI",
-   "kop": "OESO: door generatieve AI is ingeleverd werk minder betrouwbaar bewijs van wat studenten kunnen",
-   "samenvatting": "De OESO adviseert opleidingen hun toetsing opnieuw in te richten, omdat ingeleverd werk door generatieve AI minder goed laat zien wat een student zelf kan. Detectiesoftware, logboeken en surveillance geven elk afzonderlijk te weinig zekerheid. De organisatie wil dat instellingen, overheden, toezichthouders en kwaliteitsorganisaties samen de waarde van diploma's beschermen.",
-   "bron": "ScienceGuide",
-   "url": "https://www.scienceguide.nl/2026/12/oeso-ai-zet-betrouwbaarheid-toetsing-en-diplomas-onder-druk/",
-   "trend_id": 49
-  },
-  {
-   "id": 1126,
-   "datum": "2026-12-14",
-   "vakgebied": "Operations en industrie",
-   "kop": "Eerste Nederlandse patiënt in reguliere zorg krijgt 3D-geprinte medicijnen",
-   "samenvatting": "Het Maasstad Ziekenhuis in Rotterdam print voor een patiënt tabletten hydrocortison in de dosis die op het digitale recept staat, met een printer die onder meer TNO en Erasmus MC ontwikkelden. De volgende stap is het productieproces automatiseren en opschalen, zodat meer patiënten medicijnen op maat kunnen krijgen.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/nederlandse-patient-krijgt-3d-geprinte-medicijnen-op-maat/",
-   "trend_id": null
-  },
-  {
-   "id": 1125,
-   "datum": "2026-12-14",
-   "vakgebied": "AI",
-   "kop": "AI zet het systeem van peer review in de wetenschap onder druk",
-   "samenvatting": "Times Higher Education beschrijft dat het aantal inzendingen snel groeit, bij de AI-conferentie ICLR van 19.500 naar ruim 62.000 samenvattingen in een jaar. Volgens een onderzoek uit 2025 gebruikt 53 procent van de ondervraagde beoordelaars al AI, en er wordt gewerkt aan hulpmiddelen die een deel van de beoordeling overnemen.",
-   "bron": "Times Higher Education",
-   "url": "https://www.timeshighereducation.com/depth/where-does-ai-leave-peer-review",
-   "trend_id": null
-  },
-  {
-   "id": 1124,
-   "datum": "2026-12-14",
-   "vakgebied": "Operations en industrie",
-   "kop": "Britse zorginstelling krijgt onvoldoende voor leiderschap, ook om omgang met zorgen van personeel",
-   "samenvatting": "De Britse toezichthouder beoordeelde het leiderschap van Northern Care Alliance als onvoldoende. Meldingen van medewerkers bleven soms meer dan 300 dagen open en in een peiling geloofde 67 procent van 426 medisch specialisten niet dat de top naar zorgen luistert of er iets mee doet. Mark Graban gebruikt de casus om te laten zien wat er misgaat als meldingen niet tot verbetering leiden.",
-   "bron": "Lean Blog",
-   "url": "https://www.leanblog.org/2026/12/freedom-to-speak-up-guardians-expediters/",
-   "trend_id": null
-  },
-  {
-   "id": 1123,
-   "datum": "2026-12-14",
-   "vakgebied": "AI",
-   "kop": "Amerikaanse studie: districten met AI-chatbots voor docenten halen iets hogere toetsscores",
-   "samenvatting": "Economen onderzochten meer dan 350 schooldistricten (groep 5 tot en met de tweede klas, omgerekend) die licenties kochten voor AI-hulpmiddelen voor docenten, zoals MagicSchool en Diffit. Twee jaar later lagen de scores voor rekenen en lezen gemiddeld 0,07 standaarddeviatie hoger dan in districten zonder licentie. Districten kozen zelf of ze die kochten en niet elke docent gebruikte ze, dus het effect van het gebruik zelf is niet bewezen.",
-   "bron": "The Hechinger Report",
-   "url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers/",
-   "trend_id": null
-  },
-  {
-   "id": 1122,
-   "datum": "2026-12-14",
-   "vakgebied": "AI",
-   "kop": "Overzicht 2026: hogeronderwijsinstellingen vaker doelwit van hacks, AI verlaagt de drempel",
-   "samenvatting": "Inside Higher Ed zet de hacks van dit jaar bij onder meer Canvas, Turnitin en verschillende Amerikaanse universiteiten op een rij; volgens cijfers van Comparitech steeg het aantal ransomware-aanvallen op hoger onderwijs van het tweede naar het derde kwartaal met 88 procent. Deskundigen zeggen dat AI het aanvallen makkelijker maakt en dat instellingen zich minder snel aanpassen dan de aanvallers.",
-   "bron": "Inside Higher Ed",
-   "url": "https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/12/14/2026-year-higher-ed-cyber-hack",
-   "trend_id": null
   }
  ],
  "trends": [

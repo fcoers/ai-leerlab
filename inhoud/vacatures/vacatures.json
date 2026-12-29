@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-28T11:11:14+01:00",
+ "gemaakt_op": "2026-12-29T13:26:02+01:00",
  "vacatures": [
   {
    "id": "v-3c724fa186",
@@ -179,6 +179,17 @@
    "eerst_gezien": "2026-12-11"
   },
   {
+   "id": "v-f74f507776",
+   "titel": "Transportplanner",
+   "werkgever": "Baks Loon- en grondverzetbedrijf",
+   "plaats": "Borculo",
+   "sector": "bouwtechniek",
+   "soort": "werk",
+   "link": "https://www.baks.nl/vacatures/transportplanner/",
+   "geplaatst": null,
+   "eerst_gezien": "2026-12-29"
+  },
+  {
    "id": "v-45f57e06a7",
    "titel": "Internship HR-Talent, Learning&Culture",
    "werkgever": "Thales Nederland",
@@ -351,17 +362,6 @@
    "sector": "food-productie",
    "soort": "werk",
    "link": "https://www.jobs.abbott/us/en/job/31166898/",
-   "geplaatst": null,
-   "eerst_gezien": "2026-12-15"
-  },
-  {
-   "id": "v-f18783a0c1",
-   "titel": "Gezocht: Transportplanner !",
-   "werkgever": "Beimer Meat",
-   "plaats": null,
-   "sector": "food-productie",
-   "soort": "werk",
-   "link": "https://www.beimermeat.nl/vacatures/gezocht-transportplanner/",
    "geplaatst": null,
    "eerst_gezien": "2026-12-15"
   },

@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-29T13:26:02+01:00",
+ "gemaakt_op": "2026-12-30T10:36:48+01:00",
  "vacatures": [
   {
    "id": "v-3c724fa186",
@@ -45,17 +45,6 @@
    "link": "https://www.werkenbijforfarmers.nl/vacatures/transportplanner-van-triest-cirqlar",
    "geplaatst": "2026-12-16",
    "eerst_gezien": "2026-12-17"
-  },
-  {
-   "id": "v-820eebcfed",
-   "titel": "Business Intelligence Specialist",
-   "werkgever": "Zwanenberg Food Group, lokatie Zwanenberg Lichtenvoorde",
-   "plaats": null,
-   "sector": "food-productie",
-   "soort": "werk",
-   "link": "https://www.werkenbijzwanenberg.nl/vacatures/394240-business-intelligence-specialist/",
-   "geplaatst": "2026-12-07",
-   "eerst_gezien": "2026-12-11"
   },
   {
    "id": "v-974da5b568",
@@ -472,17 +461,6 @@
    "sector": "maakindustrie",
    "soort": "afstuderen",
    "link": "https://werkenbijthales.nl/vacatures/internship/graduation-assignment-vsm-portal-r0345542.html",
-   "geplaatst": null,
-   "eerst_gezien": "2026-12-15"
-  },
-  {
-   "id": "v-c2d271e710",
-   "titel": "Kalibratie Engineer – Abbott Laboratories Zwolle",
-   "werkgever": "Abbott",
-   "plaats": "Zwolle",
-   "sector": "food-productie",
-   "soort": "werk",
-   "link": "https://www.jobs.abbott/us/en/job/31163947/",
    "geplaatst": null,
    "eerst_gezien": "2026-12-15"
   },

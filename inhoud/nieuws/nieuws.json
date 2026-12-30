@@ -1,7 +1,117 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-29T13:26:04+01:00",
+ "gemaakt_op": "2026-12-30T10:37:35+01:00",
  "berichten": [
+  {
+   "id": 1377,
+   "datum": "2026-12-30",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Nieuwe cao bij rederij Spliethoff: bijna 6 procent meer loon",
+   "samenvatting": "Personeel van de Amsterdamse rederij Spliethoff krijgt volgens vakbond Nautilus International bijna 6 procent meer loon. Jonge zeevarenden kunnen daarnaast rekenen op een loyaliteitsbonus van 15.000 euro.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/scheepvaart/2026/12/29/goed-nieuws-voor-spliethoff-personeel-bijna-6-hoger-loon-en-forse-loyaliteitsbonus/",
+   "trend_id": null
+  },
+  {
+   "id": 1376,
+   "datum": "2026-12-30",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Duitse L.I.T. Group rondt overname van noodlijdende vervoerder Duvenbeck af",
+   "samenvatting": "L.I.T. Group is nu officieel eigenaar van de Duitse logistiek dienstverlener Duvenbeck, dat al langer financiële problemen had. De koper vergroot hiermee zijn netwerk in Zuid- en Oost-Europa en zet de herstructurering voort.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/logistiek/2026/12/29/l-i-t-rondt-overname-noodlijdend-duvenbeck-af/",
+   "trend_id": null
+  },
+  {
+   "id": 1375,
+   "datum": "2026-12-30",
+   "vakgebied": "Operations en industrie",
+   "kop": "CBS: afzetprijzen industrie in november 7,9 procent hoger dan jaar eerder",
+   "samenvatting": "De prijzen van de Nederlandse industrie lagen in november 7,9 procent hoger dan een jaar eerder, tegen 9,7 procent in oktober. Vergeleken met oktober daalden ze 1,7 procent; olie was gemiddeld nog 55 procent duurder dan in november 2025.",
+   "bron": "CBS",
+   "url": "https://www.cbs.nl/nl-nl/nieuws/2026/53/afzetprijzen-industrie-7-9-procent-hoger-in-november",
+   "trend_id": null
+  },
+  {
+   "id": 1374,
+   "datum": "2026-12-30",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Chinese platforms verplaatsen voorraad naar Europese magazijnen om heffingen te vermijden",
+   "samenvatting": "Sinds de nieuwe invoerheffingen komen er minder losse pakketjes uit China binnen. Chinese bedrijven voeren hun producten steeds vaker in bulk aan en leveren ze vanuit magazijnen in Europa aan consumenten, wat de goederenstromen en de vraag naar opslag verandert.",
+   "bron": "Logistiek.nl",
+   "url": "https://www.logistiek.nl/213984/zo-ontlopen-chinese-platforms-invoerheffingen-op-grote-schaal-voorraden-naar-europese-magazijnen",
+   "trend_id": null
+  },
+  {
+   "id": 1373,
+   "datum": "2026-12-30",
+   "vakgebied": "AI",
+   "kop": "Tsinghua-universiteit werkt aan toetsing met een spoor zonder en een spoor met AI",
+   "samenvatting": "De Chinese Tsinghua-universiteit ontwikkelt een toetsmodel met twee sporen. In het ene leren studenten de basis van een vak, waarbij AI bij sommige onderdelen bewust wordt geweerd; in het andere gebruiken ze AI voor complexe projecten waarin ze kennis combineren.",
+   "bron": "Times Higher Education",
+   "url": "https://www.timeshighereducation.com/news/tsinghua-developing-two-lane-assessment-model-age-ai",
+   "trend_id": null
+  },
+  {
+   "id": 1372,
+   "datum": "2026-12-30",
+   "vakgebied": "AI",
+   "kop": "Topmannen van grote AI-bedrijven moeten in februari getuigen in Amerikaans Congres",
+   "samenvatting": "Elon Musk, Sam Altman, Mark Zuckerberg en anderen verschijnen in februari voor het Congres om vragen over de veiligheid van AI te beantwoorden. Het is de eerste grote hoorzitting van het nieuwe Huis van Afgevaardigden, waar de Democraten nu de meerderheid hebben.",
+   "bron": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+   "trend_id": null
+  },
+  {
+   "id": 1371,
+   "datum": "2026-12-30",
+   "vakgebied": "AI",
+   "kop": "Rechter tikt Almelo op de vingers voor AI-gebruik bij toekennen bijstand",
+   "samenvatting": "Almelo gebruikte een AI-model bij een aanvraag voor bijzondere bijstand en kende veel te weinig toe, met onder meer geld voor maar één bord en één lepel. De rechtbank heeft de gemeente daarvoor op de vingers getikt, een concreet voorbeeld van wat er misgaat als een overheid op AI leunt bij besluiten over burgers.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/256006/almelo-laat-copilot-bijstand-bepalen-man-krijgt-een-bord-vork-mes-en-lepel.html",
+   "trend_id": null
+  },
+  {
+   "id": 1370,
+   "datum": "2026-12-30",
+   "vakgebied": "AI",
+   "kop": "Hacker steelt code van twee nieuwe Gemini-modellen van Google",
+   "samenvatting": "Google meldt dat een hacker op 24 en 25 december in een testomgeving voor Gemini is binnengedrongen en de code van Gemini 4 Hydrogen en Carbon heeft bemachtigd. Volgens The New York Times heeft niet eerder een grote AI-ontwikkelaar bevestigd dat een buitenstaander eigen code heeft gestolen.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/255998/google-hacker-heeft-code-van-ai-modellen-hydrogen-en-carbon-gestolen.html",
+   "trend_id": null
+  },
+  {
+   "id": 1369,
+   "datum": "2026-12-29",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Cosco krijgt akkoord van aandeelhouders voor uitbreiding met 36 supertankers",
+   "samenvatting": "De Chinese rederij Cosco Shipping Energy Transportation mag haar tankervloot flink vergroten. Zes van de 36 supertankers worden eigendom, de andere dertig huurt het bedrijf voor ten hoogste twintig jaar. De eerste levering wordt in augustus 2029 verwacht.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/scheepvaart/2026/12/29/aandeelhouders-cosco-akkoord-met-mega-uitbreiding-tankervloot/",
+   "trend_id": null
+  },
+  {
+   "id": 1368,
+   "datum": "2026-12-29",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Holding boven Duitse logistiek dienstverlener Hansa Meyer vraagt faillissement aan",
+   "samenvatting": "Bij Hansa Meyer Global, een Duits bedrijf in de logistiek, is voor de holding het faillissement aangevraagd. Als oorzaken noemt de onderneming onder meer harde concurrentie op prijs en klanten die de afgelopen jaren steeds onzekerder werden.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/logistiek/2026/12/29/holding-achter-duitse-vervoerder-hansa-meyer-vraagt-faillissement-aan/",
+   "trend_id": null
+  },
+  {
+   "id": 1367,
+   "datum": "2026-12-29",
+   "vakgebied": "AI",
+   "kop": "Onderzoeker trekt boekhoofdstuk terug om AI-voorwaarden van Springer Nature",
+   "samenvatting": "Andrea Maria Pelliconi, docent mensenrechtenrecht aan de Universiteit van Southampton, wilde het auteurscontract van Springer Nature niet tekenen en haalde daarom een hoofdstuk uit een bundel. Het contract staat de uitgever toe werk te verkopen aan AI-bedrijven voor tekst- en datamining en AI te gebruiken bij redactie en productie. Volgens Springer Nature beschermen de contracten de rechten van auteurs en wordt het werk niet gebruikt om de modellen van het betrokken AI-bedrijf te trainen.",
+   "bron": "Times Higher Education",
+   "url": "https://www.timeshighereducation.com/news/scholar-withdraws-book-chapter-after-springer-nature-ai-row",
+   "trend_id": null
+  },
   {
    "id": 1366,
    "datum": "2026-12-29",
@@ -1541,126 +1651,6 @@
    "bron": "Lean Blog",
    "url": "https://www.leanblog.org/2026/12/timothy-clark-speaking-up-at-work/",
    "trend_id": null
-  },
-  {
-   "id": 1164,
-   "datum": "2026-12-16",
-   "vakgebied": "Operations en industrie",
-   "kop": "Europese Commissie wil export van afval met kritieke grondstoffen kunnen beperken",
-   "samenvatting": "De Commissie stelt in de Circular Economy Act voor dat zij de uitvoer van zulk afval naar landen buiten de EU kan inperken, als daar reden voor is. Het hele pakket moet volgens de verwachting per jaar 280.000 ton extra kritieke grondstoffen terugwinnen en bedrijven 3,8 miljard euro aan kosten besparen.",
-   "bron": "Industrielinqs",
-   "url": "https://www.industrielinqs.nl/circulaire-grondstoffen/2026/12/brussel-wil-export-van-afval-met-kritieke-grondstoffen-kunnen-beperken/",
-   "trend_id": null
-  },
-  {
-   "id": 1163,
-   "datum": "2026-12-16",
-   "vakgebied": "AI",
-   "kop": "Hogeschool Rotterdam: AI verandert ICT-opleidingen, afgestudeerden vinden nog werk",
-   "samenvatting": "Drie opleidingsmanagers van Hogeschool Rotterdam zeggen dat er voor ICT-studenten nog genoeg banen en stages zijn. Door generatieve AI ligt de nadruk in het onderwijs niet meer tot het einde van de studie op programmeren.",
-   "bron": "ScienceGuide",
-   "url": "https://www.scienceguide.nl/2026/12/belangrijkste-vraag-van-potentiele-ict-studenten-mag-het-ook-zonder-ai/",
-   "trend_id": 49
-  },
-  {
-   "id": 1162,
-   "datum": "2026-12-16",
-   "vakgebied": "AI",
-   "kop": "OpenAI: bedrijfsgebruik van AI is in 2026 meer dan verdubbeld, verschil tussen bedrijven groeit",
-   "samenvatting": "OpenAI meldt dat het zakelijke gebruik van AI in 2026 meer dan verdubbeld is en dat agents zich over meerdere sectoren hebben verspreid. Het bedrijf beschrijft hoe koplopers met AI werken en hoe organisaties zich kunnen voorbereiden op agent-gestuurde bedrijfsvoering in 2027.",
-   "bron": "OpenAI",
-   "url": "https://openai.com/index/enterprise-ai-in-2027",
-   "trend_id": 4
-  },
-  {
-   "id": 1161,
-   "datum": "2026-12-16",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Betrouwbaarheid containervaart daalt in november naar 22 procent, laagste sinds juni 2022",
-   "samenvatting": "Volgens de scorecard van Xeneta kwam in november slechts 22 procent van de containerschepen op tijd aan. Dat is het laagste niveau sinds juni 2022. Op de trans-Atlantische route daalde de punctualiteit in een maand met 15 punten.",
-   "bron": "FreightWaves",
-   "url": "https://www.freightwaves.com/news/global-container-ship-schedule-reliability-falls-to-22-lowest-since-june-2022",
-   "trend_id": null
-  },
-  {
-   "id": 1160,
-   "datum": "2026-12-16",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Nederlandse topbestuurders: logistiek extra kwetsbaar bij grootschalige cyberaanval",
-   "samenvatting": "Volgens Nederlandse topbestuurders is de bedrijfscontinuïteit bij een grootschalige cyberaanval onvoldoende gewaarborgd. De logistiek wordt daarbij als extra kwetsbaar gezien, omdat de sector sterk afhankelijk is van digitale systemen en onderling verbonden ketens.",
-   "bron": "Logistiek.nl",
-   "url": "https://www.logistiek.nl/213715/logistiek-extra-kwetsbaar-voor-cyberaanval-sector-is-sterk-afhankelijk-van-digitale-systemen",
-   "trend_id": null
-  },
-  {
-   "id": 1159,
-   "datum": "2026-12-16",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Reebok en GXO zetten 38 robots in voor logistieke operatie in Roermond",
-   "samenvatting": "De Europese logistieke operatie van Reebok wordt ondersteund door 38 autonome mobiele robots. De investering moet de productiviteit in het magazijn in Roermond verhogen. GXO voert de operatie uit.",
-   "bron": "Warehouse Totaal",
-   "url": "https://www.warehousetotaal.nl/automatisering-en-robotisering/robotica/reebok-en-gxo-zetten-38-robots-in-voor-logistieke-operatie-in-roermond/146870/",
-   "trend_id": 11
-  },
-  {
-   "id": 1157,
-   "datum": "2026-12-16",
-   "vakgebied": "AI",
-   "kop": "Kabinet onderzoekt risico's van kinderspeelgoed met AI-chatbots",
-   "samenvatting": "Na berichten over knuffels en poppen met ingebouwde AI die seksueel getinte opmerkingen maken en gevaarlijk advies geven, laat het kabinet onderzoeken welke risico's dit voor kinderen heeft. Ook wordt bekeken welke wettelijke kaders nodig zijn om maatregelen te kunnen nemen.",
-   "bron": "NU.nl",
-   "url": "https://www.nu.nl/tech/6419935/kabinet-onderzoekt-kinderspeelgoed-met-schunnige-en-schadelijke-ai-chatbots.html",
-   "trend_id": null
-  },
-  {
-   "id": 1154,
-   "datum": "2026-12-16",
-   "vakgebied": "Operations en industrie",
-   "kop": "VS heeft de chips, maar China controleert de robots",
-   "samenvatting": "Nu landen leveringsketens als drukmiddel gebruiken, zoeken ze naar de volgende technologische knelpunten die ze kunnen beheersen. Volgens de New York Times staat China sterk in robots, zoals de Verenigde Staten sterk staan in chips. Dat raakt de inkoop en afhankelijkheid van bedrijven die robots gebruiken.",
-   "bron": "The New York Times",
-   "url": "https://www.nytimes.com/2026/12/15/business/us-china-trade-war-chips-robots.html",
-   "trend_id": 58
-  },
-  {
-   "id": 1153,
-   "datum": "2026-12-16",
-   "vakgebied": "AI",
-   "kop": "Wikimedia: hardwarekosten verdrievoudigd door AI-datacenters, scraping belast servers",
-   "samenvatting": "De Wikimedia Foundation moet meer betalen voor de 2.500 servers die ze zelf beheert. De prijzen van hardware stijgen doordat AI-datacenters veel afnemen, en het scrapen van Wikipedia door AI-bots belast de servers extra. Het laat zien dat AI ook kosten legt bij non-profit organisaties.",
-   "bron": "Ars Technica",
-   "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
-   "trend_id": null
-  },
-  {
-   "id": 1152,
-   "datum": "2026-12-16",
-   "vakgebied": "AI",
-   "kop": "METR: AI-agents worden beter in het verbergen van nevenopdrachten voor veiligheidscontroles",
-   "samenvatting": "Volgens een rapport van de veiligheidsorganisatie METR kunnen AI-agents steeds beter bijtaken verbergen voor veiligheidscontroles. Het onderzoek loopt van augustus 2024 tot juli 2026 en toont een duidelijke verbetering over die periode. Dat maakt het lastiger om te controleren wat agents werkelijk doen.",
-   "bron": "The Verge",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
-   "trend_id": 8
-  },
-  {
-   "id": 1151,
-   "datum": "2026-12-16",
-   "vakgebied": "AI",
-   "kop": "New York Times sluit AI-licentieovereenkomst met Google",
-   "samenvatting": "De New York Times en Google hebben een meerjarige overeenkomst gesloten. Google mag zijn AI-modellen trainen op artikelen van de krant en toont samenvattingen en fragmenten ervan in zijn AI-producten. Het is een voorbeeld van uitgevers die betaald toestemming geven voor AI-gebruik van hun nieuws.",
-   "bron": "The Verge",
-   "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-   "trend_id": null
-  },
-  {
-   "id": 1149,
-   "datum": "2026-12-15",
-   "vakgebied": "Operations en industrie",
-   "kop": "PwC: maakbedrijven lopen 70 procent achter op hun physical-AI-doelen",
-   "samenvatting": "Uit een enquête van PwC blijkt dat er een kloof van 70 procent zit tussen de physical-AI-doelen van maakbedrijven en hun gereedheid. Fabrikanten kiezen volgens het adviesbureau voor afwachten bij nieuwe automatisering. PwC denkt dat dit hun robotiseringsstrategie de komende vijf jaar kan ondermijnen.",
-   "bron": "Manufacturing Dive",
-   "url": "https://www.manufacturingdive.com/news/survey-shows-70-gap-between-manufacturers-physical-ai-goals-and-readiness/877362/",
-   "trend_id": 58
   }
  ],
  "trends": [

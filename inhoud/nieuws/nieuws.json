@@ -1,7 +1,97 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-30T10:37:35+01:00",
+ "gemaakt_op": "2026-12-31T08:02:31+01:00",
  "berichten": [
+  {
+   "id": 1387,
+   "datum": "2026-12-31",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "ANWB: filezwaarte in 2026 met 3 procent gestegen, in de ochtendspits met 8 procent",
+   "samenvatting": "De files in Nederland waren dit jaar zwaarder dan in 2025, vooral 's ochtends. Het verbod voor vrachtwagens op de Merwedebrug leidde tot extra drukte op de A2, A16 en A50.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/wegvervoer/2026/12/30/filedruk-neemt-toe-in-2026-ook-door-vrachtwagenverbod-merwedebrug/",
+   "trend_id": null
+  },
+  {
+   "id": 1386,
+   "datum": "2026-12-31",
+   "vakgebied": "AI",
+   "kop": "Alibaba brengt Qwen Image 3.5 en Qwen Audio 4 uit, niet langer als open modellen",
+   "samenvatting": "Alibaba heeft een nieuw beeldmodel en een nieuw spraakmodel uitgebracht, die volgens Latent Space respectievelijk als derde en als eerste in hun categorie staan. Anders dan voorheen zijn de modellen niet vrij beschikbaar.",
+   "bron": "Latent Space",
+   "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+   "trend_id": null
+  },
+  {
+   "id": 1385,
+   "datum": "2026-12-31",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "Diesel in Duitsland naar verwachting 25 tot 30 cent per liter duurder vanaf 1 januari",
+   "samenvatting": "Een vereniging van Duitse tankstations verwacht een flinke prijsstijging doordat de tijdelijke korting stopt en er meer biobrandstof in de brandstof moet. Dat raakt de kosten van vervoerders die in Duitsland tanken.",
+   "bron": "Nieuwsblad Transport",
+   "url": "https://www.nt.nl/wegvervoer/2026/12/30/tanken-in-duitsland-na-jaarwisseling-fors-duurder/",
+   "trend_id": null
+  },
+  {
+   "id": 1384,
+   "datum": "2026-12-31",
+   "vakgebied": "Supply chain en logistiek",
+   "kop": "America Today en MS Mode hadden leveringsproblemen na verhuizing dc naar DSV Moerdijk",
+   "samenvatting": "De twee modeketens kregen dit jaar te maken met haperende leveringen nadat hun distributiecentrum was overgebracht naar DSV in Moerdijk. Over een vergoeding van de schade zijn ze nog in gesprek met de logistiek dienstverlener.",
+   "bron": "Logistiek.nl",
+   "url": "https://www.logistiek.nl/214002/verhuizing-dc-verstoort-leveringen-verlieslatend-america-today-logistiek-grotere-kostenpost",
+   "trend_id": null
+  },
+  {
+   "id": 1383,
+   "datum": "2026-12-31",
+   "vakgebied": "AI",
+   "kop": "Anthropic sluit medewerkers van SpaceX en Tesla af van zijn AI-modellen",
+   "samenvatting": "Volgens The New York Times gebruikten medewerkers van SpaceX heimelijk modellen van Anthropic om chatbot Grok te trainen. Anthropic heeft daarom de toegang voor personeel van SpaceX en Tesla ingetrokken, wat laat zien dat AI-bedrijven optreden als een concurrent hun modellen zo benut.",
+   "bron": "NU.nl",
+   "url": "https://www.nu.nl/tech/6421410/anthropic-weert-spacex-en-tesla-personeel-van-ai-model-omdat-grok-meekijkt.html",
+   "trend_id": null
+  },
+  {
+   "id": 1381,
+   "datum": "2026-12-30",
+   "vakgebied": "AI",
+   "kop": "Oorzaak van cyberincidenten bij banken nog onduidelijk, JBoss mogelijk betrokken",
+   "samenvatting": "Het Nationaal Cyber Security Centrum onderzoekt of de storingen bij meerdere banken met elkaar te maken hebben, en heeft een lek in het Red Hat-platform JBoss niet als oorzaak aangewezen. IT-dienstverlener Centric noemt een fout in JBoss, maar Ayvens Bank en NIBC zeggen die software niet te gebruiken.",
+   "bron": "Computable",
+   "url": "https://www.computable.nl/2026/12/30/oorzaak-cyberincidenten-bij-banken-nog-niet-duidelijk/",
+   "trend_id": null
+  },
+  {
+   "id": 1380,
+   "datum": "2026-12-30",
+   "vakgebied": "Operations en industrie",
+   "kop": "SK Hynix bestelt voor ruim 6,5 miljard euro aan chipmachines bij ASML",
+   "samenvatting": "Het Zuid-Koreaanse SK Hynix koopt voor meer dan 6,5 miljard euro apparatuur bij ASML om meer chips voor AI te kunnen maken. De machines komen in de komende twee jaar en worden per stuk bij ontvangst betaald. Een voorgestelde Amerikaanse wet, de Match Act, kan ASML wel raken in de verkoop aan China.",
+   "bron": "AG Connect",
+   "url": "https://www.agconnect.nl/business/finance/miljardenbestelling-bij-chipmachinemaker-asml",
+   "trend_id": null
+  },
+  {
+   "id": 1379,
+   "datum": "2026-12-30",
+   "vakgebied": "Operations en industrie",
+   "kop": "Podcast: hoe cijfers in de zorglogistiek wel tot verbetering leiden",
+   "samenvatting": "Suzi Collins, leidinggevende in de zorglogistiek, vertelt bij Mark Graban dat cijfers pas helpen als iemand uitlegt wat ze betekenen en welke actie nodig is. Een van de voorbeelden is het samenvoegen van de sterilisatie van enkele ziekenhuizen om geld te besparen: door langere en wisselende doorlooptijden waren meer instrumenten nodig en vielen operaties uit.",
+   "bron": "Lean Blog",
+   "url": "https://www.leanblog.org/2026/12/healthcare-supply-chain-analytics/",
+   "trend_id": null
+  },
+  {
+   "id": 1378,
+   "datum": "2026-12-30",
+   "vakgebied": "AI",
+   "kop": "Overheidsorganisaties moeten eind 2027 een actieplan voor digitale autonomie hebben",
+   "samenvatting": "Een routekaart voor 2026 tot 2030 moet Rijk, gemeenten, provincies, waterschappen en publieke dienstverleners helpen om minder te leunen op een klein aantal techbedrijven. Elke organisatie moet er een eigen plan op baseren; het Digitale Autonomie Competence Center werkt met de VNG aan een eenvoudige manier om dat op te stellen.",
+   "bron": "Digitale Overheid",
+   "url": "https://www.digitaleoverheid.nl/nieuws-nds/routekaart-digitale-autonomie-stappen-naar-actie/",
+   "trend_id": null
+  },
   {
    "id": 1377,
    "datum": "2026-12-30",
@@ -1600,56 +1690,6 @@
    "samenvatting": "In het derde kwartaal van 2026 kochten Nederlandse consumenten 2,1 miljoen keer iets bij een Chinese webshop, tegen 3,7 miljoen keer een jaar eerder. De daling is groot voor de pakketstroom die vanuit China binnenkomt.",
    "bron": "Logistiek.nl",
    "url": "https://www.logistiek.nl/213721/nederlander-laat-chinese-webshop-vaker-links-liggen-forse-afname-aantal-bestellingen",
-   "trend_id": null
-  },
-  {
-   "id": 1171,
-   "datum": "2026-12-16",
-   "vakgebied": "AI",
-   "kop": "Google laat scholen AI-functies in Search uitschakelen en schikt met FTC voor 1 miljard dollar",
-   "samenvatting": "Beheerders van basis- en middelbare scholen wereldwijd kunnen in de komende maanden kiezen voor een zoekmachine van Google zonder AI Overviews, AI Mode en Lens, en ouders kunnen dat via Family Link ook voor hun kind instellen. Google betaalt daarnaast 1 miljard dollar om een zaak van de Amerikaanse toezichthouder FTC te schikken over kinderprivacy, omdat Gemini voor kinderen standaard aanstond.",
-   "bron": "EdSurge",
-   "url": "https://www.edsurge.com/news/google-reverses-course-and-will-allow-schools-to-separate-ai-from-search",
-   "trend_id": null
-  },
-  {
-   "id": 1169,
-   "datum": "2026-12-16",
-   "vakgebied": "Operations en industrie",
-   "kop": "North Sea Port gaat drones boven het havengebied realtime volgen",
-   "samenvatting": "North Sea Port (Vlissingen, Terneuzen en Gent) voert een systeem in dat alle drones boven de haven detecteert en ook niet-aangemelde vluchten zichtbaar maakt, na een proef van drie maanden. De haven haalt zelf geen drones neer of uit de lucht; bij verdachte vluchten waarschuwt zij de bevoegde instanties.",
-   "bron": "Industrielinqs",
-   "url": "https://www.industrielinqs.nl/north-sea-port/2026/12/north-sea-port-brengt-droneverkeer-boven-haven-in-realtime-in-beeld/",
-   "trend_id": null
-  },
-  {
-   "id": 1168,
-   "datum": "2026-12-16",
-   "vakgebied": "Operations en industrie",
-   "kop": "Europese Commissie wil minder afhankelijk worden van buitenlandse omvormers",
-   "samenvatting": "Met het pakket DiversifyEU wil de Europese Commissie risicovolle afhankelijkheden in strategische ketens terugdringen, te beginnen bij omvormers voor zonnepanelen en batterijopslag. Voor zonnepanelen komt 80 procent van de omvormers van buiten de EU, voor batterijopslag 60 procent. Mogelijke maatregelen zijn strengere eisen bij EU-geld, gebundelde inkoop en, als dat te weinig oplevert, handelsbeperkingen.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/eu-wil-afhankelijkheid-van-buitenlandse-omvormerleveranciers-verminderen-met-diversifyeu-plan/",
-   "trend_id": null
-  },
-  {
-   "id": 1167,
-   "datum": "2026-12-16",
-   "vakgebied": "Operations en industrie",
-   "kop": "MIT laat robot zonder GPS zijn positie bepalen met satellietbeelden",
-   "samenvatting": "MIT-onderzoekers hebben met Meridian een algoritme gemaakt dat wat een robot vanaf de grond ziet vergelijkt met lucht- en satellietfoto's. In tests in parken en bosgebied zat een rijdende robot er ongeveer twee meter naast, ook als de luchtfoto's uit een ander seizoen kwamen. Dat is van belang voor autonome robots op plekken waar geen GPS is.",
-   "bron": "Engineers Online",
-   "url": "https://engineersonline.nl/robot-vindt-zijn-weg-zonder-gps-met-behulp-van-satellietbeelden/",
-   "trend_id": null
-  },
-  {
-   "id": 1166,
-   "datum": "2026-12-16",
-   "vakgebied": "Operations en industrie",
-   "kop": "Timothy R. Clark: als je moed nodig hebt om je uit te spreken, ligt dat aan het management",
-   "samenvatting": "In de podcast van Mark Graban stelt Timothy R. Clark dat medewerkers eerst hun eigen risico afwegen, zodat oproepen om problemen te melden niet werken als melden niet wordt beloond. Hij verbindt dit ook met fysieke veiligheid: een gevaar wordt pas weggenomen als iemand het benoemt.",
-   "bron": "Lean Blog",
-   "url": "https://www.leanblog.org/2026/12/timothy-clark-speaking-up-at-work/",
    "trend_id": null
   }
  ],

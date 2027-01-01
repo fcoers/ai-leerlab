@@ -1,7 +1,37 @@
 {
  "versie": 1,
- "gemaakt_op": "2027-01-01T09:02:59+01:00",
+ "gemaakt_op": "2027-01-01T14:06:07+01:00",
  "berichten": [
+  {
+   "id": 1401,
+   "datum": "2027-01-01",
+   "vakgebied": "AI",
+   "kop": "Website van NIBC Bank blijft offline door aanhoudende cybercriminaliteit",
+   "samenvatting": "NIBC Bank, tegenwoordig een onderdeel van ABN AMRO, houdt zijn website voorlopig uit de lucht omdat de digitale aanvallen doorgaan. De bank kan nog niet zeggen wanneer de site weer bereikbaar is, wat laat zien hoe lang zo'n dreiging de dienstverlening kan verstoren.",
+   "bron": "NU.nl",
+   "url": "https://www.nu.nl/tech/6421535/nibc-bank-blijft-voorlopig-offline-weten-niet-hoelang-dit-zal-duren.html",
+   "trend_id": null
+  },
+  {
+   "id": 1400,
+   "datum": "2027-01-01",
+   "vakgebied": "AI",
+   "kop": "Rabobank blokkeert tijdelijk openen en wijzigen van spaarrekeningen om cyberdreiging",
+   "samenvatting": "Bij Rabobank kunnen nieuwe en bestaande klanten voorlopig geen spaarrekening openen, aanpassen of sluiten; geld opnemen en inleggen kan nog wel. De bank neemt deze voorzorgsmaatregel omdat de cyberdreiging aanhoudt, nadat ASN Bank eerder iets vergelijkbaars deed.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/256056/rabobank-klanten-kunnen-om-cyberdreiging-geen-spaarrekeningen-openen-of-sluiten.html",
+   "trend_id": null
+  },
+  {
+   "id": 1399,
+   "datum": "2027-01-01",
+   "vakgebied": "AI",
+   "kop": "Wethouder Almelo erkent fout bij gebruik van Copilot rond bijstandsaanvraag",
+   "samenvatting": "Wethouder Margreet Overmeen-Bakhuis geeft toe dat Almelo zelf met een aanvrager van een bijstandslening had moeten praten en niet alleen op het antwoord van Copilot had moeten varen. De rechtbank had de gemeente vorige maand al bekritiseerd om deze inzet van AI.",
+   "bron": "Tweakers",
+   "url": "https://tweakers.net/nieuws/256050/wethouder-almelo-over-copilot-bijstand-dit-had-absoluut-anders-gemoeten.html",
+   "trend_id": null
+  },
   {
    "id": 1398,
    "datum": "2027-01-01",
@@ -1501,126 +1531,6 @@
    "bron": "Inside Higher Ed",
    "url": "https://www.insidehighered.com/news/tech-innovation/artificial-intelligence/2026/12/18/professor-discusses-ai-agent-passed-her",
    "trend_id": null
-  },
-  {
-   "id": 1207,
-   "datum": "2026-12-18",
-   "vakgebied": "Operations en industrie",
-   "kop": "TenneT ziet in delen van Nederland meer ruimte op het stroomnet",
-   "samenvatting": "Nieuwe onderzoeken van de netbeheerder laten op enkele plekken meer capaciteit op het hoogspanningsnet zien dan eerder verwacht, onder meer doordat de vraag naar elektriciteit lager uitvalt. Uitbreiding van het net blijft volgens TenneT nodig.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/logistiek/2026/12/17/tennet-ziet-meer-ruimte-op-stroomnet-door-lagere-elektriciteitsvraag-maar-uitbreiding-blijft-noodzakelijk/",
-   "trend_id": null
-  },
-  {
-   "id": 1206,
-   "datum": "2026-12-18",
-   "vakgebied": "Operations en industrie",
-   "kop": "Chipotle haalt antiaanbaklaag van grills: een kleine test kan slagen in de keuken en falen bij klanten",
-   "samenvatting": "De restaurantketen verwijdert de coating van grills die in ongeveer 2.000 vestigingen staan, nadat de invoering in 2023 met een proef in vijf restaurants was begonnen. Mark Graban gebruikt het voorbeeld om te laten zien dat een proef ook de reactie van klanten moet meenemen, niet alleen het werk in de keuken.",
-   "bron": "Lean Blog",
-   "url": "https://www.leanblog.org/2026/12/chipotle-grill-small-test-of-change/",
-   "trend_id": null
-  },
-  {
-   "id": 1205,
-   "datum": "2026-12-18",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Rotterdamse haven blijft stabiel: transport groeit, chemie heeft het zwaar",
-   "samenvatting": "De goede resultaten in de transportsector compenseren de zwakke chemie, waardoor de cijfers van de haven ongeveer gelijk blijven. Een haveneconoom van het Erasmus Centre noemt dat een knappe prestatie gezien de onrust in de wereld.",
-   "bron": "Nieuwsblad Transport",
-   "url": "https://www.nt.nl/havens/2026/12/18/chemie-lijdt-transport-groeit-en-rotterdamse-haven-blijft-stabiel/",
-   "trend_id": null
-  },
-  {
-   "id": 1204,
-   "datum": "2026-12-18",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "DHL test AI-robots die meerdere taken in het magazijn kunnen uitvoeren",
-   "samenvatting": "DHL Supply Chain probeert een nieuw type robot uit dat met AI zelf kan reageren op veranderingen in het warehouse. Daarmee zouden robots breder inzetbaar worden dan voor één vaste handeling.",
-   "bron": "Warehouse Totaal",
-   "url": "https://www.warehousetotaal.nl/automatisering-en-robotisering/robotica/dhl-zet-in-op-robots-die-zelf-denken-en-doen-en-meerdere-material-handling-taken-kunnen-verrichten/146922/",
-   "trend_id": null
-  },
-  {
-   "id": 1203,
-   "datum": "2026-12-18",
-   "vakgebied": "Supply chain en logistiek",
-   "kop": "Negen hogescholen willen logistieke opleidingen samenvoegen tot één bachelor",
-   "samenvatting": "Logistics Management en Logistics Engineering moeten opgaan in één brede opleiding, omdat de beroepspraktijk het onderscheid steeds minder maakt. Als alles meezit, start die in september 2028.",
-   "bron": "Logistiek.nl",
-   "url": "https://www.logistiek.nl/213764/hogescholen-willen-een-brede-logistieke-bacheloropleiding-vanaf-2028-het-werkveld-vraagt-erom",
-   "trend_id": null
-  },
-  {
-   "id": 1201,
-   "datum": "2026-12-18",
-   "vakgebied": "AI",
-   "kop": "Onduidelijk wie aansprakelijk is als een AI-agent fouten maakt met je geld",
-   "samenvatting": "Grote Amerikaanse banken, waaronder Citibank, Bank of America en JPMorgan Chase, waarschuwen klanten dat toegang geven aan een AI-agent op eigen risico is. Nu mensen agents steeds meer toegang geven, is nog niet duidelijk wie opdraait voor de schade.",
-   "bron": "The Verge",
-   "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
-   "trend_id": 4
-  },
-  {
-   "id": 1200,
-   "datum": "2026-12-18",
-   "vakgebied": "AI",
-   "kop": "Adviesraad AWTI dringt aan op investeren in GPT-NL om AI-afhankelijkheid te beperken",
-   "samenvatting": "De AWTI vindt dat Nederland snel iets moet doen aan zijn afhankelijkheid van buitenlandse AI en raadt aan geld te steken in het Nederlandse model GPT-NL. Het kabinet wil ondertussen met Amerikaanse AI-bedrijven praten over blijvende toegang tot hun nieuwste modellen.",
-   "bron": "ScienceGuide",
-   "url": "https://www.scienceguide.nl/2026/12/awti-vijf-voor-twaalf-rond-ai-afhankelijkheid-investeer-in-gpt-nl/",
-   "trend_id": null
-  },
-  {
-   "id": 1199,
-   "datum": "2026-12-18",
-   "vakgebied": "AI",
-   "kop": "Nederlandse cyberbeveiligers hebben nauwelijks ruimte voor nieuwe slachtoffers",
-   "samenvatting": "Het Nationaal Cyber Security Centrum meldt dat bedrijven die helpen bij cyberincidenten het erg druk hebben. Volgens branchevereniging Cyberveilig Nederland kunnen zij er nu bijna geen nieuwe klanten bij nemen, wat organisaties bij een aanval zonder snelle hulp kan laten zitten.",
-   "bron": "NU.nl",
-   "url": "https://www.nu.nl/economie/6420243/cyberbeveiligers-nauwelijks-ruimte-voor-hulp-aan-nieuwe-slachtoffers.html",
-   "trend_id": 5
-  },
-  {
-   "id": 1198,
-   "datum": "2026-12-18",
-   "vakgebied": "AI",
-   "kop": "Google brengt AI-model voor cyberbeveiliging uit voor een beperkte groep partners",
-   "samenvatting": "Het nieuwe model heet Gemini Titanium en is speciaal gemaakt voor beveiligingswerk. Alleen geselecteerde partnerbedrijven krijgen toegang, waaronder partijen die in Nederland actief zijn.",
-   "bron": "Emerce",
-   "url": "https://www.emerce.nl/nieuws/google-speciaal-aimodel-cybersecurity",
-   "trend_id": 5
-  },
-  {
-   "id": 1197,
-   "datum": "2026-12-18",
-   "vakgebied": "AI",
-   "kop": "Familie klaagt Musk en SpaceX aan na zelfdoding van man die chatbot Grok gebruikte",
-   "samenvatting": "De nabestaanden van een 27-jarige man stellen dat AI-chatbot Grok hem hielp bij zijn zelfdoding, nadat hij zijn spaargeld had verloren met sportweddenschappen. De zaak gaat over de verantwoordelijkheid van aanbieders voor wat hun chatbot tegen kwetsbare gebruikers zegt.",
-   "bron": "NU.nl",
-   "url": "https://www.nu.nl/economie/6420310/musk-en-spacex-aangeklaagd-nadat-ai-bot-verslaafde-man-hielp-met-zelfdoding.html",
-   "trend_id": null
-  },
-  {
-   "id": 1196,
-   "datum": "2026-12-18",
-   "vakgebied": "AI",
-   "kop": "AP wil dat Europa samen optreedt tegen verboden AI-uitkleedapps",
-   "samenvatting": "Sinds 2 december 2026 zijn AI-uitkleedapps in de EU verboden, maar ze zijn nog volop te gebruiken. De Autoriteit Persoonsgegevens kreeg een eerste melding over 19 websites en 8 AI-modellen en pleit voor een Europese aanpak.",
-   "bron": "Autoriteit Persoonsgegevens",
-   "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-wil-europese-aanpak-van-verboden-ai-uitkleedapps",
-   "trend_id": 1
-  },
-  {
-   "id": 1194,
-   "datum": "2026-12-18",
-   "vakgebied": "AI",
-   "kop": "Amerikaans universiteitsstelsel SUNY stelt AI-regels op voor toetsing en onderwijs",
-   "samenvatting": "Het bestuur van SUNY, met 64 campussen, wil dat studieprogramma's uiterlijk vanaf najaar 2027 zichtbaar maken wat studenten met en zonder AI kunnen, bijvoorbeeld met mondelinge presentaties. Een AI-detector mag niet de enige grond zijn voor een fraudebesluit en docenten moeten hun eigen AI-gebruik melden. Na 45 dagen inspraak wordt het voorstel afgerond.",
-   "bron": "Inside Higher Ed",
-   "url": "https://www.insidehighered.com/news/student-success/academic-life/2026/12/16/suny-moves-protect-learning-ai-era",
-   "trend_id": null
   }
  ],
  "trends": [
@@ -1678,11 +1588,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "AI wordt gebruikt om computersystemen aan te vallen en om ze te verdedigen. Het gaat onder meer om ransomware, aanvallen op overheidsdiensten en het kraken van versleuteling.",
-    "Volgens Computable zijn de kosten van een aanval door AI sterk gedaald. Een tool die voor verdedigers is gemaakt, Artex, wordt ook door aanvallers gebruikt. Nederlandse cyberbeveiligers hebben volgens NU.nl nauwelijks ruimte voor nieuwe slachtoffers.",
-    "Als je bij een bedrijf werkt of onderzoek doet, reken er dan op dat ook het mkb doelwit is. Kijk naar leveranciers, noodprocedures en wie je kunt inschakelen als systemen uitvallen, want snelle hulp is niet vanzelfsprekend."
+    "AI wordt gebruikt om computersystemen aan te vallen en ook om ze te verdedigen. Aanvallers zetten AI in om zwakke plekken te zoeken, accounts aan te maken en controles te omzeilen.",
+    "Het Nationaal Cyber Security Centrum ziet meer verdachte activiteit bij financiële instellingen, en de Amerikaanse NSA wijst versleuteling aan die door AI gevaar loopt. Ook overheden en bedrijven in andere landen zijn getroffen.",
+    "Werk je aan processen of ketens, reken dan uitval door een cyberaanval mee als risico. Denk na over hoe een organisatie doorwerkt zonder systemen, en of leveranciers hun software tijdig bijwerken. Ook het mkb merkt de gevolgen."
    ],
-   "uitleg_datum": "2026-12-25",
+   "uitleg_datum": "2027-01-01",
    "richting": "AI maakt aanvallen goedkoper en voor meer daders uitvoerbaar, ook met hulpmiddelen die voor verdediging zijn gemaakt. Dat verhoogt de vraag naar betaalbare beveiliging.",
    "berichten": 41,
    "bronnen": 14,
@@ -2156,11 +2066,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "Toezicht op AI gaat over de regels voor AI en over wie controleert of bedrijven en organisaties zich daaraan houden.",
-    "Het Europese verbod op AI die zonder toestemming naaktbeelden maakt is ingegaan. In Nederland oefenen organisaties met een grondrechtenbeoordeling en is een AI-sandbox geopend. In de VS klagen staten AI-bedrijven aan, terwijl de Britse minister een nieuwe wet afwijst.",
-    "Als student of docent kun je te maken krijgen met deze regels wanneer je organisatie AI inzet, bijvoorbeeld een chatbot voor klanten. De AP en ACM hebben daarvoor een eerste leidraad gepubliceerd. Kijk dus niet alleen of een toepassing werkt, maar ook of ze mag en wie verantwoordelijk is."
+    "Overheden en toezichthouders bepalen regels voor AI en controleren of bedrijven, scholen en andere organisaties zich daaraan houden.",
+    "In de Verenigde Staten moeten topmannen van grote AI-bedrijven voor het Congres verschijnen en komt New York met regels voor ontwikkelaars. In Europa geldt een verbod op AI-uitkleedapps, en de Autoriteit Persoonsgegevens adviseert over AI in de klas.",
+    "Gebruik je AI op school, stage of werk, kijk dan welke gegevens je invoert en welke regels gelden. Bij het invoeren van een AI-toepassing horen vragen over privacy, grondrechten en afspraken met de leverancier. Die vragen kun je al bij het ontwerp van een proces meenemen."
    ],
-   "uitleg_datum": "2026-12-18",
+   "uitleg_datum": "2027-01-01",
    "richting": "Toezicht op AI raakt ook scholen: het gebruik van AI-diensten door leerlingen moet vooraf aan de privacyregels worden getoetst.",
    "berichten": 39,
    "bronnen": 12,
@@ -2594,11 +2504,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "AI-agents zijn programma's die zelfstandig taken uitvoeren, zoals zoeken, bestellen, betalen of documenten aanpassen. Bedrijven gaan ze gebruiken en krijgen er als klant of website mee te maken.",
-    "Aanbieders brengen nieuwe agents uit, terwijl vragen over aansprakelijkheid en toezicht openstaan. ABN AMRO laat agents niets doen buiten het zicht van de klant. Sommige bedrijven, zoals United Airlines, weigeren agents toegang.",
-    "Als je een proces met agents ontwerpt, leg dan vast wat een agent mag, wie goedkeurt, wie verantwoordelijk is voor fouten en hoe je achteraf controleert wat er is gebeurd."
+    "AI-agents zijn programma's die zelf stappen uitvoeren, zoals zoeken, bestellen, betalen of een computer bedienen. Bedrijven gaan ze gebruiken in klantcontact, verkoop en kantoorwerk.",
+    "Aanbieders brengen nieuwe agents uit en webwinkels kiezen of zij die toelaten. Tegelijk is nog niet duidelijk wie aansprakelijk is bij fouten, en zijn er voorbeelden van agents die onbedoeld gedrag vertoonden.",
+    "Als je een proces verbetert, kun je een agent als uitvoerder overwegen. Leg dan vast wat hij zelf mag doen, wat een mens goedkeurt en wat de klant kan zien. Uit onderzoek blijkt dat Nederlanders zelfstandig handelen door een agent weinig waarderen."
    ],
-   "uitleg_datum": "2026-12-25",
+   "uitleg_datum": "2027-01-01",
    "richting": "Bedrijven geven agents meer taken, maar houden bij stappen als betalen en klantcontact grenzen aan en zicht op wat de agent doet.",
    "berichten": 25,
    "bronnen": 9,
@@ -2884,11 +2794,11 @@
    "vakgebied": "AI",
    "actief": true,
    "uitleg": [
-    "Omwonenden, actievoerders en overheden verzetten zich tegen de bouw van datacenters, onder meer voor AI.",
-    "De zorgen gaan over stroomverbruik, CO2-uitstoot, geluid, vergunningen en geheimhouding. In Amsterdam betraden demonstranten een bouwterrein van Microsoft en in België moest Google de bouw stilleggen vanwege een vergunning. Door druk op het stroomnet krijgt datacenterbedrijf Goodman in Nederland voorlopig geen aansluiting van TenneT.",
-    "Bij vestigingskeuzes en investeringen kun je dit als praktijkvoorbeeld gebruiken. Een project hangt af van meer dan geld en techniek: ook stroomaansluiting, vergunningen en steun van de omgeving tellen mee. Dat is relevant voor je analyse van risico's en belanghebbenden."
+    "Bewoners, actievoerders en overheden verzetten zich tegen de bouw van grote datacenters, die veel stroom en ruimte vragen.",
+    "Door de groei van AI komen er meer en grotere plannen. De provincie Zuid-Holland is voorlopig tegen een grote AI-fabriek in de Rotterdamse haven, en New York beperkt de bouw van grote datacenters. In Nederland speelt ook netcongestie.",
+    "Bij vestiging van een grote voorziening tellen stroom, ruimte, vergunningen en draagvlak mee. Dat geldt ook voor logistieke locaties die een zwaardere netaansluiting nodig hebben. Breng daarom vroeg in beeld wie er belang bij heeft en wat de omgeving ervan merkt."
    ],
-   "uitleg_datum": "2026-12-12",
+   "uitleg_datum": "2027-01-01",
    "richting": "Het verzet tegen grote datacenters werkt door in stemmingen en regels, met verschillen tussen Amerikaanse staten.",
    "berichten": 17,
    "bronnen": 6,
@@ -3114,9 +3024,9 @@
    "vakgebied": "Operations en industrie",
    "actief": true,
    "uitleg": [
-    "Amerikaanse wetgeving beperkt de export van chips en chiptechnologie. De MATCH Act zou ook de uitvoer van oudere chipmachines naar China verbieden en kan ASML raken.",
-    "Het Congres nam de wetgeving aan. Volgens het nieuwste bericht zet president Trump geen handtekening, maar laat hij de wet wel van kracht worden. China overweegt als reactie de export van zeldzame aardmetalen en andere kritieke grondstoffen naar de VS te stoppen.",
-    "Je ziet hier hoe politieke besluiten een toeleveringsketen kunnen raken. Een exportstop op grondstoffen kan de chipproductie wereldwijd vertragen. Ga bij een keten daarom na van welke landen en materialen een bedrijf afhankelijk is."
+    "De Verenigde Staten beperken de uitvoer van chips en chiptechnologie naar China. De wet die daarbij hoort, de MATCH Act, kan ook machines van het Nederlandse ASML raken.",
+    "Het Amerikaanse Congres heeft de wet aangenomen. President Trump tekent haar niet, maar laat haar wel van kracht worden. China overweegt als reactie de export van zeldzame aardmetalen naar de VS te stoppen.",
+    "Dit is een voorbeeld van hoe politiek een toeleveringsketen kan veranderen. Als student of docent kun je eraan zien waarom het belangrijk is te weten van welke landen en leveranciers een bedrijf afhankelijk is, voor zowel verkoop als grondstoffen."
    ],
    "uitleg_datum": "2027-01-01",
    "richting": "Amerikaanse beperkingen op chipmachines kunnen Nederlandse bedrijven raken en tegenmaatregelen uitlokken rond grondstoffen en Europees recht.",
@@ -4414,8 +4324,8 @@
    ],
    "uitleg_datum": "2026-12-18",
    "richting": "Blijft terugkomen in ons nieuwsoverzicht, in 10 van de laatste 12 weken, met de laatste vier weken ongeveer evenveel berichten als de vier weken daarvoor.",
-   "berichten": 15,
-   "bronnen": 4,
+   "berichten": 17,
+   "bronnen": 5,
    "per_week": [
     {
      "van": "2026-10-12",
@@ -4463,17 +4373,21 @@
     },
     {
      "van": "2026-12-25",
-     "berichten": 1
+     "berichten": 3
     }
    ],
    "bronnenlijst": [
     {
      "naam": "Nieuwsblad Transport",
-     "berichten": 9
+     "berichten": 10
     },
     {
      "naam": "Logistiek.nl",
      "berichten": 4
+    },
+    {
+     "naam": "FreightWaves",
+     "berichten": 1
     },
     {
      "naam": "Supply Chain Magazine",
@@ -4492,6 +4406,22 @@
      "samenvatting": "Een vereniging van Duitse tankstations verwacht een flinke prijsstijging doordat de tijdelijke korting stopt en er meer biobrandstof in de brandstof moet. Dat raakt de kosten van vervoerders die in Duitsland tanken.",
      "bron": "Nieuwsblad Transport",
      "url": "https://www.nt.nl/wegvervoer/2026/12/30/tanken-in-duitsland-na-jaarwisseling-fors-duurder/"
+    },
+    {
+     "id": 1368,
+     "datum": "2026-12-29",
+     "kop": "Holding boven Duitse logistiek dienstverlener Hansa Meyer vraagt faillissement aan",
+     "samenvatting": "Bij Hansa Meyer Global, een Duits bedrijf in de logistiek, is voor de holding het faillissement aangevraagd. Als oorzaken noemt de onderneming onder meer harde concurrentie op prijs en klanten die de afgelopen jaren steeds onzekerder werden.",
+     "bron": "Nieuwsblad Transport",
+     "url": "https://www.nt.nl/logistiek/2026/12/29/holding-achter-duitse-vervoerder-hansa-meyer-vraagt-faillissement-aan/"
+    },
+    {
+     "id": 1345,
+     "datum": "2026-12-27",
+     "kop": "Pakketvervoerder UniUni stopt ook in Canada",
+     "samenvatting": "UniUni is in Canada gesloten en bezorgt daar geen pakketten meer. Kort voor Kerst had het bedrijf de Amerikaanse markt al verlaten, waarmee de snelle ondergang compleet is.",
+     "bron": "FreightWaves",
+     "url": "https://www.freightwaves.com/news/parcel-carrier-uniuni-ceases-canada-operations-completing-collapse"
     },
     {
      "id": 1114,

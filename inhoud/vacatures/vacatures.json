@@ -1,7 +1,18 @@
 {
  "versie": 1,
- "gemaakt_op": "2026-12-31T08:03:05+01:00",
+ "gemaakt_op": "2027-01-01T08:03:19+01:00",
  "vacatures": [
+  {
+   "id": "v-a110d71f98",
+   "titel": "Director Engineering",
+   "werkgever": "Stork IMM",
+   "plaats": "Hengelo",
+   "sector": "maakindustrie",
+   "soort": "werk",
+   "link": "https://www.storkimm.nl/vacatures",
+   "geplaatst": "2026-12-31",
+   "eerst_gezien": "2026-12-11"
+  },
   {
    "id": "v-3c724fa186",
    "titel": "Logistiek Engineer",
@@ -807,6 +818,6 @@
   }
  ],
  "vermeldingen": [
-  "© 2026 Abbott"
+  "© 2027 Abbott"
  ]
 }
